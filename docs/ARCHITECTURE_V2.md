@@ -214,3 +214,4 @@
 - v2.2.5-dev：催办补强——行动指令后仅回“好的/收到/行/可以/OK”等纯确认且零工具调用也催办（闲聊不触发）；635 tests。
 - v2.3.0-dev：不再催办，改为强制工具回退规划器——实时零工具文字回合→离线 qwen3.8-omni-flash `tool_choice=required`+截图/上下文→返回真实工具→引擎直接执行→通知实时模型继续/finish；每轮最多4步；旧催办删除；641 tests。
 - v2.3.1-dev：修复回退真实错误——扁平Realtime tools→Chat Completions嵌套function schema（normalize_tools）避免HTTP400；拒绝规划器误选Luozi悬浮窗/停止按钮；`_expected_launch_app`收紧防误启动；真实API带图+真机回退e2e成功；643 tests。
+- v0.5-snapshot：版本号重置为 0.5 快照版（正式版目标 1.0）；功能与上一版相同（API-only / Luozi 品牌 / 643 tests）。

@@ -1,8 +1,10 @@
-# 落子 Luozi v2.3.1-dev
+# 落子 Luozi v0.5-snapshot
+
+> **版本策略（2026-12-17）**：当前对外发布版本为 **0.5-snapshot（快照版）**；正式版目标为 **1.0**。此前 `2.x-dev` 为内部开发迭代号，仅保留在 CHANGELOG / 历史文档中作为记录；当前安装包、桌面版本、Git 标签与 Release 统一使用 `v0.5-snapshot`。
 
 > **Git 仓库 / 推送 / 环境 / 测试说明**：[docs/GIT_WORKFLOW.md](docs/GIT_WORKFLOW.md)（含 `.env`、API Key、远程推送、大文件/密钥忽略规则）
 
-> **Windows 安装包**：GitHub Releases → `luozi-v2.3.1-dev-windows-installer.zip`。解压后双击 `install.cmd`（自动创建 `.venv`、安装依赖、隐私输入 API Key、创建桌面快捷方式），然后双击 `start.cmd`。详见 [INSTALL.md](INSTALL.md)。
+> **Windows 安装包**：GitHub Releases → `luozi-v0.5-snapshot-windows-installer.zip`。解压后双击 `install.cmd`（自动创建 `.venv`、安装依赖、隐私输入 API Key、创建桌面快捷方式），然后双击 `start.cmd`。详见 [INSTALL.md](INSTALL.md)。
 
 > **2026-12-17 恢复后：仅 API 快眼（API-only）**：本地快眼模型/权重、wheels、CUDA/torch 依赖与模型下载脚本已删除；`use-local.cmd`、`requirements-grounding.txt`、`research/grounding/{download_model,fetch_wheels,run_ablation,run_grounding_eval}.py` 不再存在。现在只使用在线 `qwen3-vl-plus` 快眼 + Qwen Realtime + 强制回退规划器；历史章节中的本地模式说明仅作研究归档。
 

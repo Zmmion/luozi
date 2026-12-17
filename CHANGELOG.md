@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.5-snapshot — 2026-12-17 — 版本号重置为 0.5 快照版（正式版目标 1.0）
+
+- 版本策略：对外版本从内部迭代号 `2.3.1-dev` 统一改为 **0.5-snapshot（快照版）**；正式版目标 **1.0**。此前 `2.x-dev` 记录保留在本文历史中，仅作开发记录，不再作为当前发布版本。
+- 同步更新：`VERSION`、README/INSTALL/使用说明/GIT_WORKFLOW、`install.ps1`、桌面版本目录与快捷方式、安装包/源码包/bundle/校验值、Git 标签与 GitHub Release。
+- 代号变更：本快照起安装包/桌面目录统一命名 `v0.5-snapshot`；功能与代码与上一版一致（API-only、Luozi 品牌统一、643 tests OK）。
+
 ## v2.3.1-dev 品牌统一 — 2026-12-17 — Freefall Realtime Deck → Luozi（落子）
 
 - 用户确认：项目是独立自研实现，不是 Freefall fork；将自用品牌从早期代号 **Freefall Realtime Deck** 统一改为 **Luozi（落子）**。
