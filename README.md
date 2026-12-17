@@ -11,7 +11,7 @@
 > ② **语义审查 `ActionCritic`（默认开启）**：对“画面变了、verified=true 但可能点错”的视觉动作（click/drag/scroll/type_text/press_key），用 Qwen 视觉模型对比前/后截图 + 用户目标，判断是否点错按钮/进错页面/选错对象/输入错位置；判定 `wrong`/`uncertain` 时同样触发反思。实测把“目标是打开记事本，却仍停留在助手/浏览器界面”的点击判为 wrong（0.95 置信度，约 3.7s）并给出纠正建议。  
 > ③ **有限自我纠错**：默认每轮最多 2 次纠正提示（`LUOZI_RECOVERY_MAX`）；仍不通过则升级为只允许 `ask_user` / `finish(success=false)`，并阻止继续动作、阻止虚假 `finish(success=true)`。修正后动作被画面验证则自动恢复并继续；`finish` 被拒也会转为自检提示。  
 > ④ **可关闭/可调**：`LUOZI_ACTION_CRITIC=0` 关闭语义审查（只保留零成本的确定性监控）；语义审查会增加约每次视觉动作 1–4s 延迟与少量 token。  
-> 全仓 **956 tests OK（3 skipped）**；详见 [docs/SELF_CORRECTION.md](docs/SELF_CORRECTION.md)。
+> 全仓 **994 tests OK（3 skipped）**；详见 [docs/SELF_CORRECTION.md](docs/SELF_CORRECTION.md)。
 
 > **v0.6 新增：长文本对话 + 长文本写入 + 结构化系统工具**：  
 > ① **长文本对话面板**：独立于实时语音的文本模型通道（`qwen3.8-omni-flash` / Chat Completions，流式输出，默认 `max_tokens=4096`，聊天记录本地保存，支持复制、停止生成、清空/新对话）；无需启动实时监听即可使用。  
