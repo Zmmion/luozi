@@ -1,10 +1,17 @@
-# 落子 Luozi v0.6-snapshot
+# 落子 Luozi v0.6.1-snapshot
 
-> **版本策略（2026-12-17）**：当前快照版本为 **0.6-snapshot**；正式版目标为 **1.0**。此前 `2.x-dev` 为内部开发迭代号、`0.5-snapshot` 为上一快照，仅保留在 CHANGELOG / 历史文档中作为记录；当前安装包、桌面版本、Git 标签与 Release 统一使用 `v0.6-snapshot`。
+> **版本策略（2026-12-17）**：当前快照版本为 **0.6.1-snapshot**；正式版目标为 **1.0**。此前 `2.x-dev` 为内部开发迭代号、`0.5-snapshot`/`0.6-snapshot` 为历史快照，仅保留在 CHANGELOG / 历史文档中作为记录；当前安装包、桌面版本、Git 标签与 Release 统一使用 `v0.6.1-snapshot`。
 
 > **Git 仓库 / 推送 / 环境 / 测试说明**：[docs/GIT_WORKFLOW.md](docs/GIT_WORKFLOW.md)（含 `.env`、API Key、远程推送、大文件/密钥忽略规则）
 
-> **Windows 安装包**：GitHub Releases → `luozi-v0.6-snapshot-windows-installer.zip`。解压后双击 `install.cmd`（自动创建 `.venv`、安装依赖、隐私输入 API Key、创建桌面快捷方式），然后双击 `start.cmd`。详见 [INSTALL.md](INSTALL.md)。
+> **Windows 安装包**：GitHub Releases → `luozi-v0.6.1-snapshot-windows-installer.zip`。解压后双击 `install.cmd`（自动创建 `.venv`、安装依赖、隐私输入 API Key、创建桌面快捷方式），然后双击 `start.cmd`。详见 [INSTALL.md](INSTALL.md)。
+
+> **v0.6.1 新增：实时自检监控 + 语义纠错（不再做错还一路执行到底）**：  
+> ① **确定性监控 `ActionMonitor`**：每次动作后检查 `ok=false`、画面未变化/未验证、重复点击拦截、打开错误应用、`finish` 被拒等异常；异常时不再让实时模型按旧计划继续，而是注入「自检监控提示」要求它先复盘最新截图、禁止原样重复失败动作、选择纠正动作并重新验证。  
+> ② **语义审查 `ActionCritic`（默认开启）**：对“画面变了、verified=true 但可能点错”的视觉动作（click/drag/scroll/type_text/press_key），用 Qwen 视觉模型对比前/后截图 + 用户目标，判断是否点错按钮/进错页面/选错对象/输入错位置；判定 `wrong`/`uncertain` 时同样触发反思。实测把“目标是打开记事本，却仍停留在助手/浏览器界面”的点击判为 wrong（0.95 置信度，约 3.7s）并给出纠正建议。  
+> ③ **有限自我纠错**：默认每轮最多 2 次纠正提示（`LUOZI_RECOVERY_MAX`）；仍不通过则升级为只允许 `ask_user` / `finish(success=false)`，并阻止继续动作、阻止虚假 `finish(success=true)`。修正后动作被画面验证则自动恢复并继续；`finish` 被拒也会转为自检提示。  
+> ④ **可关闭/可调**：`LUOZI_ACTION_CRITIC=0` 关闭语义审查（只保留零成本的确定性监控）；语义审查会增加约每次视觉动作 1–4s 延迟与少量 token。  
+> 全仓 **956 tests OK（3 skipped）**；详见 [docs/SELF_CORRECTION.md](docs/SELF_CORRECTION.md)。
 
 > **v0.6 新增：长文本对话 + 长文本写入 + 结构化系统工具**：  
 > ① **长文本对话面板**：独立于实时语音的文本模型通道（`qwen3.8-omni-flash` / Chat Completions，流式输出，默认 `max_tokens=4096`，聊天记录本地保存，支持复制、停止生成、清空/新对话）；无需启动实时监听即可使用。  

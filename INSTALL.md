@@ -1,6 +1,6 @@
-# 落子 Luozi Windows 安装说明（v0.6-snapshot 快照版；正式版目标 1.0）
+# 落子 Luozi Windows 安装说明（v0.6.1-snapshot 快照版；正式版目标 1.0）
 
-本说明对应 GitHub Releases 里的安装包 `luozi-v0.6-snapshot-windows-installer.zip`。它包含完整源码、启动脚本、`install.cmd` / `install.ps1` 与说明；**不包含** `.venv`、模型权重和 API Key。当前为 **0.6 快照版**（新增长文本对话、长文本写入、结构化系统工具），正式版目标 **1.0**。
+本说明对应 GitHub Releases 里的安装包 `luozi-v0.6.1-snapshot-windows-installer.zip`。它包含完整源码、启动脚本、`install.cmd` / `install.ps1` 与说明；**不包含** `.venv`、模型权重和 API Key。当前为 **0.6.1 快照版**（在 0.6 的长文本对话、长文本写入、结构化系统工具之上，新增加实时自检监控与语义纠错），正式版目标 **1.0**。
 
 ## 1. 系统要求
 
@@ -14,7 +14,7 @@
 
 ## 2. 安装步骤
 
-1. 从 GitHub Release 下载 `luozi-v0.6-snapshot-windows-installer.zip`，解压到一个**不含空格/中文也可**的目录（例如 `D:\Apps\luozi`）。不要直接在压缩包里双击。
+1. 从 GitHub Release 下载 `luozi-v0.6.1-snapshot-windows-installer.zip`，解压到一个**不含空格/中文也可**的目录（例如 `D:\Apps\luozi`）。不要直接在压缩包里双击。
 2. 双击 **`install.cmd`**。
    - 脚本会：查找 Python 3.12 → 创建 `.venv` → 安装 `requirements.txt` 依赖 → 隐私输入 `DASHSCOPE_API_KEY` 并写入 **Windows 用户环境变量**（不写入仓库文件）→ 创建桌面快捷方式 `落子 Luozi.lnk` → 设置 API 快眼模式。
    - 需要联网；pip 安装可能需要几分钟。

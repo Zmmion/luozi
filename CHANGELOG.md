@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.6.1-snapshot — 2026-12-17 — 实时自检监控 + 语义纠错（不再错了还执行到底）
+
+- **问题**：动作失败/画面未变化/点错按钮/打开错应用后，实时模型仍可能按原计划一路执行到底；仅靠 `finish` 门控太晚，且“画面变了”不等于“做对了”。
+- **确定性自检 `action_monitor.py`**：每个工具结果进入 `ActionMonitor.observe()`；识别 `ok=false`、视觉动作未验证/无变化、重复点击拦截、错应用、`finish` 被拒。异常时产生中文「自检监控提示」并计入有限纠错预算（`LUOZI_RECOVERY_MAX` 默认 2）；未恢复前不允许成功 `finish`；预算耗尽后 `_apply_tool` 阻止继续动作，只允许 `ask_user` / `finish(success=false)`（`recovery_exhausted`）；新用户回合 `reset_turn()` 复位。
+- **语义审查 `action_critic.py`**：默认开启（`LUOZI_ACTION_CRITIC=0` 可关）。对 `verified=true` 的视觉动作（click/drag/scroll/type_text/press_key），把动作前/后截图 + 用户目标 + 动作/结果交给 `qwen3.8-omni-flash` 做严格 JSON 审查（`wrong`/`uncertain` 视为可疑）；异常/超时/坏 JSON 全部 fail-open，不阻断任务、不泄露 API Key。真实 smoke：目标是“打开记事本并输入 hello”但截图仍在助手/浏览器界面，判为 `wrong`（confidence 0.95，约 3.7s），并给出改用 Win+R `notepad` 的纠正建议；0.95 wrong 触发反思提示（单次真实调用约3.9s，无普通 `request_response`）。
+- **引擎接入 `engine.py`**：`_handle_tool_calls` 对每个动作执行 `observe + ActionCritic`；发现异常时**不直接 `request_response()` 让模型续跑**，而是 `send_text(自检监控提示)` 要求先复盘最新截图、禁止原样重复失败动作/目标/坐标、换策略纠正、每步重验、无法确认则 `ask_user` 或 `finish(false)`；修正后动作被画面验证 → `recovered` 并恢复；`finish` 被拒也触发自检；`finish` 成功后清除 pending；fallback planner 路径同样观察、在结果 note 附加自检提示，并把 `planner_guidance()` 注入 planner 上下文；广播 transcript「【自我纠错】…」、reflection 事件、`self_check` action（现有 dashboard 实时对话/事件区可见）。
+- **边界**：语义审查为模型判断，仍可能误判/漏判；默认增加每次视觉动作约 1–4s 延迟与少量 token；`uncertain` 也会触发反思；不是万能 oracle。高风险任务仍需用户盯着。
+- **测试**：新增 `tests/test_action_monitor.py` 63、`tests/test_action_critic.py` 65、`tests/test_self_correction_integration.py` 12；全仓 **994 tests OK（3 skipped）**；真实 ActionCritic smoke 通过；既有 919 tests 不回归。
+
 ## v0.6-snapshot — 2026-12-17 — 长文本对话 + 长文本写入 + 结构化系统工具
 
 - **长文本对话面板**：新增独立文本模型通道 `chat_brain.py`（`qwen3.8-omni-flash` / Chat Completions，SSE 流式，`max_tokens=4096`、`enable_thinking=false`）；不依赖实时语音监听；聊天记录本地 JSON 持久化（约 60000 字符上限裁剪最旧对话对），支持复制、停止生成、清空/新对话；真实接口实测 984 字中文回答流式完成 13.2s（单次开发实测）。

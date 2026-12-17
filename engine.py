@@ -157,6 +157,23 @@ class RealtimeDeckEngine:
         self._audio_capture: AudioCapture | None = None
         self._screen = ScreenGrabber()
         self.executor = WindowsActionExecutor()
+        # v0.7 self-correction: deterministic failure monitor + optional
+        # vision critic. Lazily imported so older isolated tests / stripped
+        # installs never fail to start if the optional modules are absent.
+        self._action_monitor: Any = None
+        self._action_critic: Any = None
+        try:
+            from action_monitor import ActionMonitor
+
+            self._action_monitor = ActionMonitor()
+        except Exception:
+            self._action_monitor = None
+        try:
+            from action_critic import ActionCritic
+
+            self._action_critic = ActionCritic(api_key) if api_key else None
+        except Exception:
+            self._action_critic = None
         self._abort = threading.Event()
         self.actions: list[dict[str, Any]] = []
         self.finish_summary: str | None = None
@@ -306,6 +323,11 @@ class RealtimeDeckEngine:
         text = text.strip()
         if not text:
             return
+        if self._action_monitor is not None:
+            try:
+                self._action_monitor.reset_turn()
+            except Exception:
+                pass
         # v0.6: explicit clipboard / window / URL instructions can run through
         # the structured tools without needing the realtime voice session (and
         # without asking a vision model to guess where things are on screen).
@@ -592,6 +614,11 @@ class RealtimeDeckEngine:
         }
         self.executor.actions_done = 0
         self.executor.last_action = ""
+        if self._action_monitor is not None:
+            try:
+                self._action_monitor.reset_turn()
+            except Exception:
+                pass
 
     async def stop_session(self) -> None:
         self._running = False
@@ -1064,6 +1091,14 @@ class RealtimeDeckEngine:
         import vision_prompt
 
         tools = getattr(self.qwen, "tools", None) or vision_prompt.TOOLS
+        monitor = getattr(self, "_action_monitor", None)
+        if monitor is not None:
+            try:
+                guidance = str(monitor.planner_guidance() or "").strip()
+                if guidance:
+                    context_text = (context_text + "\n\n" + guidance)[-7000:]
+            except Exception:
+                pass
         return action_planner.plan_action(
             user_text, context_text, jpeg, tools, self.api_key, timeout=30.0,
         )
@@ -1128,7 +1163,10 @@ class RealtimeDeckEngine:
                 "model": plan.get("model"),
                 "step": self._fallback_steps,
             }
+            before_b64 = self.last_frame_b64
             result = await self._apply_tool(name, args)
+            entry = self.actions[-1] if self.actions else None
+            decision = await self._observe_action_result(name, args, result, entry, before_b64)
             ok = bool(result.get("ok"))
             if ok:
                 self._fallback_stats["ok"] = int(self._fallback_stats.get("ok", 0)) + 1
@@ -1149,6 +1187,10 @@ class RealtimeDeckEngine:
                 "屏幕已更新。请根据结果继续：需要下一步就直接调用工具；若已完成立即调用 finish；"
                 "若失败请修正，不要只重复承诺或“好的/开始”。"
             )
+            if decision is not None and getattr(decision, "should_reflect", False):
+                prompt = str(getattr(decision, "prompt", "") or "").strip()
+                if prompt:
+                    note += "\n\n" + prompt
             try:
                 await self.qwen.send_text(note)
             except Exception as exc:  # noqa: BLE001
@@ -1196,6 +1238,11 @@ class RealtimeDeckEngine:
             self._nudge_exhausted_reported = False
             self._response_tool_calls = 0
             self._fallback_steps = 0
+            if self._action_monitor is not None:
+                try:
+                    self._action_monitor.reset_turn()
+                except Exception:
+                    pass
             self.phase = "listening"
             await self.broadcast({"type": "activity", "active": True})
             await self._status()
@@ -1370,21 +1417,213 @@ class RealtimeDeckEngine:
         if self._speech_stopped_at is not None:
             self.last_response_latency_ms = int((time.monotonic() - self._speech_stopped_at) * 1000)
 
+    # ------------------------------------------- v0.7 self-correction loop
+    def _monitor_user_goal(self) -> str:
+        try:
+            return str(self._latest_user_text() or "").strip()[:1200]
+        except Exception:
+            return ""
+
+    async def _critic_review_action(
+        self,
+        name: str,
+        args: dict[str, Any],
+        result: dict[str, Any],
+        entry: dict[str, Any] | None,
+        before_b64: str | None,
+    ) -> dict[str, Any] | None:
+        """Semantic review for visually 'verified' actions (wrong button/page)."""
+        critic = getattr(self, "_action_critic", None)
+        if critic is None or not isinstance(entry, dict):
+            return None
+        if name not in {"visual_click", "drag", "scroll", "type_text", "press_key"}:
+            return None
+        if not result.get("ok") or not entry.get("evidence_relevant") or not entry.get("verified"):
+            return None
+        after_b64 = self.last_frame_b64
+        if not after_b64:
+            return None
+        try:
+            after_jpeg = base64.b64decode(after_b64)
+            before_jpeg = base64.b64decode(before_b64) if before_b64 else None
+        except Exception:
+            return None
+        try:
+            review = await asyncio.to_thread(
+                critic.review,
+                self._monitor_user_goal(),
+                name,
+                args,
+                result,
+                after_jpeg=after_jpeg,
+                before_jpeg=before_jpeg,
+                context=self._fallback_context_text()[:1500],
+            )
+        except Exception:
+            return None
+        return review if isinstance(review, dict) else None
+
+    async def _observe_action_result(
+        self,
+        name: str,
+        args: dict[str, Any],
+        result: dict[str, Any],
+        entry: dict[str, Any] | None,
+        before_b64: str | None = None,
+    ) -> Any:
+        """Run deterministic monitor + optional vision critic, then announce it."""
+        monitor = getattr(self, "_action_monitor", None)
+        if monitor is None:
+            return None
+        if isinstance(result, dict) and str(result.get("error") or "") == "recovery_exhausted":
+            # The tool gate already blocked another blind action; do not count
+            # this as a fresh attempt or re-trigger the same reflection.
+            return None
+        review: dict[str, Any] | None = None
+        try:
+            review = await self._critic_review_action(name, args, result, entry, before_b64)
+        except Exception:
+            review = None
+        monitor_result: dict[str, Any] = result if isinstance(result, dict) else {}
+        monitor_entry: dict[str, Any] | None = dict(entry) if isinstance(entry, dict) else None
+        if review is not None:
+            try:
+                from action_critic import is_suspect
+
+                suspect = bool(is_suspect(review))
+            except Exception:
+                suspect = str(review.get("verdict") or "") in {"wrong", "uncertain"}
+            if suspect:
+                verdict = str(review.get("verdict") or "uncertain")
+                monitor_result = dict(monitor_result)
+                monitor_result["verified"] = False
+                monitor_result["reason"] = f"critic_{verdict}"
+                monitor_result["critic"] = review
+                if monitor_entry is not None:
+                    monitor_entry["verified"] = False
+                    monitor_entry["reason"] = f"critic_{verdict}"
+        try:
+            decision = monitor.observe(
+                name,
+                args,
+                monitor_result,
+                monitor_entry,
+                user_text=self._monitor_user_goal(),
+                context=self._fallback_context_text()[:1500],
+            )
+        except Exception:
+            return None
+        if getattr(decision, "should_reflect", False):
+            await self._announce_monitor_reflection(decision, review)
+        elif getattr(decision, "resolved", False):
+            await self._announce_monitor_recovered(decision)
+        return decision
+
+    async def _announce_monitor_reflection(self, decision: Any, review: dict[str, Any] | None = None) -> None:
+        try:
+            diagnosis = str(getattr(decision, "diagnosis", "") or getattr(decision, "reason", "") or "上一步动作未通过自检")[:300]
+            escalate = bool(getattr(decision, "escalate", False))
+            if escalate:
+                text = f"【自我纠错】连续纠正仍未通过自检（{diagnosis}）。我先停下来向你确认，不再盲目继续。"
+            else:
+                text = f"【自我纠错】{diagnosis}。我会先重新核对画面，再修正上一步，不会继续原计划硬做。"
+            key = f"monitor:{time.time_ns()}"
+            self.transcripts[key] = {
+                "id": key,
+                "role": "assistant",
+                "text": text,
+                "final": True,
+                "ts": time.time(),
+                "source": "monitor",
+            }
+            await self.broadcast({"type": "transcript", **self.transcripts[key]})
+            event: dict[str, Any] = {}
+            try:
+                event = decision.to_event()
+            except Exception:
+                event = {
+                    "status": str(getattr(decision, "status", "unknown")),
+                    "diagnosis": diagnosis,
+                    "attempt": int(getattr(decision, "attempt", 0) or 0),
+                    "max_attempts": int(getattr(decision, "max_attempts", 0) or 0),
+                }
+            event = dict(event)
+            event["active"] = True
+            event["ts"] = time.time()
+            if isinstance(review, dict):
+                event["critic"] = {
+                    "verdict": review.get("verdict"),
+                    "diagnosis": str(review.get("diagnosis") or "")[:300],
+                    "correction": str(review.get("correction") or "")[:300],
+                    "confidence": review.get("confidence"),
+                }
+            await self.broadcast({"type": "reflection", "active": True, "decision": event, "ts": time.time()})
+            action_entry = {
+                "name": "self_check",
+                "ok": False,
+                "detail": f"自检发现异常：{diagnosis}"[:240],
+                "ts": time.time(),
+                "source": "monitor",
+                "escalate": escalate,
+            }
+            await self.broadcast({"type": "action", "action": action_entry})
+        except Exception:
+            pass
+
+    async def _announce_monitor_recovered(self, decision: Any) -> None:
+        try:
+            key = f"monitor-ok:{time.time_ns()}"
+            self.transcripts[key] = {
+                "id": key,
+                "role": "assistant",
+                "text": "【自我纠错】修正后的动作已通过验证，已从异常状态恢复。",
+                "final": True,
+                "ts": time.time(),
+                "source": "monitor",
+            }
+            await self.broadcast({"type": "transcript", **self.transcripts[key]})
+            await self.broadcast(
+                {
+                    "type": "reflection",
+                    "active": False,
+                    "resolved": True,
+                    "decision": {"status": str(getattr(decision, "status", "recovered"))},
+                    "ts": time.time(),
+                }
+            )
+        except Exception:
+            pass
+
     # ------------------------------------------------------------------- tools
     async def _handle_tool_calls(self, calls: list[dict[str, Any]]) -> None:
         assert self.qwen is not None
         self._suspend_audio = True
+        reflection_prompts: list[str] = []
         try:
             for call in calls:
                 name = call["name"]
                 args = call["args"]
+                before_b64 = self.last_frame_b64
                 result = await self._apply_tool(name, args)
+                entry = self.actions[-1] if self.actions else None
+                decision = await self._observe_action_result(name, args, result, entry, before_b64)
+                if decision is not None and getattr(decision, "should_reflect", False):
+                    prompt = str(getattr(decision, "prompt", "") or "").strip()
+                    if prompt:
+                        reflection_prompts.append(prompt)
                 try:
                     await self.qwen.send_tool_result(call["call_id"], name, result)
                 except Exception as exc:
                     await self.broadcast({"type": "error", "message": f"返回工具结果失败：{exc}"})
             try:
-                await self.qwen.request_response()
+                if reflection_prompts:
+                    # Instead of letting the realtime model immediately proceed
+                    # with its old plan, inject a system self-check note. The note
+                    # explains what looked wrong, forbids repeating the same
+                    # failed action, and requires diagnosis/correction first.
+                    await self.qwen.send_text("\n\n".join(reflection_prompts))
+                else:
+                    await self.qwen.request_response()
             except Exception as exc:
                 await self._fail(f"请求模型继续回答失败：{exc}")
         finally:
@@ -2604,6 +2843,18 @@ class RealtimeDeckEngine:
         return observation
 
     async def _apply_tool(self, name: str, args: dict[str, Any]) -> dict[str, Any]:
+        monitor = getattr(self, "_action_monitor", None)
+        if (
+            monitor is not None
+            and getattr(monitor, "exhausted", False)
+            and name not in {"finish", "ask_user", "propose_plan", "predict_next"}
+        ):
+            return {
+                "ok": False,
+                "error": "recovery_exhausted",
+                "message": "已连续自我纠正仍未通过验证，不能再继续盲目执行。",
+                "hint": "请调用 ask_user 向用户说明当前情况并询问下一步，或如实 finish(success=false) 结束；不要重复旧动作，也不要宣称成功。",
+            }
         if self.vision_mode == "pure":
             if name in {"visual_click", "visual_move", "ask_user"}:
                 return await self._apply_vision_tool(name, args)
@@ -2727,6 +2978,22 @@ class RealtimeDeckEngine:
                                 "foregroundWindow": title,
                                 "expectedApp": guard.get("app"),
                             }
+                if monitor is not None:
+                    try:
+                        allowed, info = monitor.finish_gate()
+                    except Exception:
+                        allowed, info = True, None
+                    if not allowed:
+                        rejection: dict[str, Any] = {
+                            "ok": False,
+                            "error": "finish_rejected_unresolved_error",
+                            "message": "最近的动作异常/可疑尚未通过重新验证，不能直接判定任务成功。",
+                            "hint": "请先重新观察画面：若上一步做错了，先纠正并确认目标状态真正达成；无法确认或已重试耗尽时请 ask_user 或如实 finish(success=false)。",
+                        }
+                        if isinstance(info, dict):
+                            rejection.update(info)
+                            rejection["ok"] = False
+                        return rejection
             if not success:
                 self.last_error = "任务未完成：" + summary
             self.finish_summary = summary

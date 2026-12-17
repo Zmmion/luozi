@@ -12,7 +12,7 @@ param(
 # optionally starts the app. Local GPU grounding is optional and not bundled.
 $ErrorActionPreference = "Stop"
 $Root = Split-Path -Parent $MyInvocation.MyCommand.Path
-Write-Host "== Luozi Windows installer (v0.6-snapshot) =="
+Write-Host "== Luozi Windows installer (v0.6.1-snapshot) =="
 Write-Host "Install folder: $Root"
 
 function Resolve-Python {
@@ -137,7 +137,7 @@ if (-not $NoShortcut) {
             $lnk = $ws.CreateShortcut((Join-Path $desktop $name))
             $lnk.TargetPath = Join-Path $Root "start.cmd"
             $lnk.WorkingDirectory = $Root
-            $lnk.Description = "Luozi v0.6-snapshot"
+            $lnk.Description = "Luozi v0.6.1-snapshot"
             $lnk.IconLocation = "C:\Windows\System32\shell32.dll,137"
             $lnk.Save()
             Write-Host "[OK] Desktop shortcut: $name"
