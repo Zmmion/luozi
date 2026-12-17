@@ -1,0 +1,537 @@
+{
+ "run_id": "20261217_main_10fps_color_green_0",
+ "t0_definition": "relative seconds from audio feed start t0",
+ "events": [
+  {
+   "t": -0.172,
+   "type": "session.created",
+   "event": {
+    "event_id": "event_WyTXOepQ9Ism9NxhdXZRL",
+    "type": "session.created",
+    "session": {
+     "id": "sess_IzrQqTHYKMSqssC7HpN7u",
+     "model": "qwen3.8-omni-flash-realtime",
+     "voice": "Tina",
+     "input_audio_format": "pcm",
+     "turn_detection": {
+      "type": "server_vad",
+      "interrupt_response": true,
+      "create_response": true,
+      "prefix_padding_ms": 300,
+      "silence_duration_ms": 800,
+      "threshold": 0.5
+     },
+     "input_audio_transcription": {
+      "model": "qwen3-asr-flash-realtime"
+     },
+     "modalities": [
+      "text",
+      "audio"
+     ],
+     "object": "realtime.session",
+     "output_audio_format": "pcm"
+    }
+   }
+  },
+  {
+   "t": -0.094,
+   "type": "session.updated",
+   "event": {
+    "event_id": "event_Zib4GKyCoAfPysrmjqTjH",
+    "type": "session.updated",
+    "session": {
+     "id": "sess_IzrQqTHYKMSqssC7HpN7u",
+     "object": "realtime.session",
+     "model": "qwen3.8-omni-flash-realtime",
+     "modalities": [
+      "text"
+     ],
+     "instructions": "你是视觉问答评测助手。你会同时收到用户的实时语音提问和持续更新的屏幕画面。请只根据最新画面和听到的问题，用简短中文回答；只回答所问的内容，不要解释，不要调用任何工具。",
+     "voice": "Tina",
+     "input_audio_format": "pcm16",
+     "output_audio_format": "pcm16",
+     "input_audio_transcription": {
+      "model": "qwen3-asr-flash-realtime"
+     },
+     "turn_detection": {
+      "type": "server_vad",
+      "threshold": 0.2,
+      "prefix_padding_ms": 300,
+      "silence_duration_ms": 1500,
+      "create_response": true,
+      "interrupt_response": true
+     }
+    }
+   }
+  },
+  {
+   "t": 0.594,
+   "type": "input_audio_buffer.speech_started",
+   "event": {
+    "event_id": "event_RhPHZeOo44cprg1btf2Dt",
+    "type": "input_audio_buffer.speech_started",
+    "audio_start_ms": 140,
+    "item_id": "item_OQnVZ5xdAzKlSJ5oM5ZWT"
+   }
+  },
+  {
+   "t": 0.984,
+   "type": "conversation.item.created",
+   "event": {
+    "event_id": "event_UY3dxwi73VzT9QxWfKlIq",
+    "type": "conversation.item.created",
+    "item": {
+     "id": "item_OQnVZ5xdAzKlSJ5oM5ZWT",
+     "object": "realtime.item",
+     "type": "message",
+     "status": "in_progress",
+     "role": "user",
+     "content": [
+      {
+       "type": "input_audio"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "t": 0.984,
+   "type": "conversation.item.input_audio_transcription.delta",
+   "event": {
+    "event_id": "event_DSPuvZRMg53oHotqOGHSQ",
+    "type": "conversation.item.input_audio_transcription.delta",
+    "item_id": "item_OQnVZ5xdAzKlSJ5oM5ZWT",
+    "content_index": 0,
+    "text": "",
+    "stash": "画",
+    "language": "zh",
+    "emotion": "neutral",
+    "obfuscation": "T4ZvdSxqvB2w9Z"
+   }
+  },
+  {
+   "t": 0.984,
+   "type": "conversation.item.input_audio_transcription.delta",
+   "event": {
+    "event_id": "event_WsrPvJ2CklZ64TXhKZDsD",
+    "type": "conversation.item.input_audio_transcription.delta",
+    "item_id": "item_OQnVZ5xdAzKlSJ5oM5ZWT",
+    "content_index": 0,
+    "text": "",
+    "stash": "画。",
+    "language": "zh",
+    "emotion": "neutral",
+    "obfuscation": "WEQlehHl1AJeVQ"
+   }
+  },
+  {
+   "t": 1.203,
+   "type": "conversation.item.input_audio_transcription.delta",
+   "event": {
+    "event_id": "event_OaC6ReujTdUDbPBVAFMA3",
+    "type": "conversation.item.input_audio_transcription.delta",
+    "item_id": "item_OQnVZ5xdAzKlSJ5oM5ZWT",
+    "content_index": 0,
+    "text": "",
+    "stash": "画面",
+    "language": "zh",
+    "emotion": "neutral",
+    "obfuscation": "Y87IVJ48D2zKUU"
+   }
+  },
+  {
+   "t": 1.203,
+   "type": "conversation.item.input_audio_transcription.delta",
+   "event": {
+    "event_id": "event_LDAH5fZucM5FTvMNv8LYV",
+    "type": "conversation.item.input_audio_transcription.delta",
+    "item_id": "item_OQnVZ5xdAzKlSJ5oM5ZWT",
+    "content_index": 0,
+    "text": "",
+    "stash": "画面。",
+    "language": "zh",
+    "emotion": "neutral",
+    "obfuscation": "WBEG2UOo4tPFm5"
+   }
+  },
+  {
+   "t": 1.609,
+   "type": "conversation.item.input_audio_transcription.delta",
+   "event": {
+    "event_id": "event_PUPS6LfjvcPzBDQudUDL7",
+    "type": "conversation.item.input_audio_transcription.delta",
+    "item_id": "item_OQnVZ5xdAzKlSJ5oM5ZWT",
+    "content_index": 0,
+    "text": "",
+    "stash": "画面中",
+    "language": "zh",
+    "emotion": "neutral",
+    "obfuscation": "ETInGlbHlYsUBp"
+   }
+  },
+  {
+   "t": 1.609,
+   "type": "conversation.item.input_audio_transcription.delta",
+   "event": {
+    "event_id": "event_KQaibiDHu6XKGDekcfB4q",
+    "type": "conversation.item.input_audio_transcription.delta",
+    "item_id": "item_OQnVZ5xdAzKlSJ5oM5ZWT",
+    "content_index": 0,
+    "text": "",
+    "stash": "画面中左边",
+    "language": "zh",
+    "emotion": "neutral",
+    "obfuscation": "ZBgxNRKNMRoUPK"
+   }
+  },
+  {
+   "t": 1.609,
+   "type": "conversation.item.input_audio_transcription.delta",
+   "event": {
+    "event_id": "event_HThOktMNGNzWg7toa9RK3",
+    "type": "conversation.item.input_audio_transcription.delta",
+    "item_id": "item_OQnVZ5xdAzKlSJ5oM5ZWT",
+    "content_index": 0,
+    "text": "",
+    "stash": "画面中左边。",
+    "language": "zh",
+    "emotion": "neutral",
+    "obfuscation": "TcMAYsZPkes5MK"
+   }
+  },
+  {
+   "t": 2.484,
+   "type": "conversation.item.input_audio_transcription.delta",
+   "event": {
+    "event_id": "event_T4NOwHtBDw6SqiXoTu1uL",
+    "type": "conversation.item.input_audio_transcription.delta",
+    "item_id": "item_OQnVZ5xdAzKlSJ5oM5ZWT",
+    "content_index": 0,
+    "text": "",
+    "stash": "画面中左边的",
+    "language": "zh",
+    "emotion": "neutral",
+    "obfuscation": "XgGUH3423e83H6"
+   }
+  },
+  {
+   "t": 2.484,
+   "type": "conversation.item.input_audio_transcription.delta",
+   "event": {
+    "event_id": "event_WXm1S6u6CgpgFwFserQj7",
+    "type": "conversation.item.input_audio_transcription.delta",
+    "item_id": "item_OQnVZ5xdAzKlSJ5oM5ZWT",
+    "content_index": 0,
+    "text": "",
+    "stash": "画面中左边的按钮",
+    "language": "zh",
+    "emotion": "neutral",
+    "obfuscation": "MyUsqeevcHyDl3"
+   }
+  },
+  {
+   "t": 2.484,
+   "type": "conversation.item.input_audio_transcription.delta",
+   "event": {
+    "event_id": "event_F7TlhFPWQ13KY3AuX2duW",
+    "type": "conversation.item.input_audio_transcription.delta",
+    "item_id": "item_OQnVZ5xdAzKlSJ5oM5ZWT",
+    "content_index": 0,
+    "text": "",
+    "stash": "画面中左边的按钮。",
+    "language": "zh",
+    "emotion": "neutral",
+    "obfuscation": "UfW1gvInDeGAEj"
+   }
+  },
+  {
+   "t": 4.625,
+   "type": "conversation.item.input_audio_transcription.delta",
+   "event": {
+    "event_id": "event_IYxL2w5zIOHZgaOtkF4lz",
+    "type": "conversation.item.input_audio_transcription.delta",
+    "item_id": "item_OQnVZ5xdAzKlSJ5oM5ZWT",
+    "content_index": 0,
+    "text": "",
+    "stash": "画面中左边的按钮是什么",
+    "language": "zh",
+    "emotion": "neutral",
+    "obfuscation": "JOzjmkW27UKnge"
+   }
+  },
+  {
+   "t": 4.625,
+   "type": "conversation.item.input_audio_transcription.delta",
+   "event": {
+    "event_id": "event_ZenBgeDLdVOSEdwY2Tdep",
+    "type": "conversation.item.input_audio_transcription.delta",
+    "item_id": "item_OQnVZ5xdAzKlSJ5oM5ZWT",
+    "content_index": 0,
+    "text": "",
+    "stash": "画面中左边的按钮是什么颜色",
+    "language": "zh",
+    "emotion": "neutral",
+    "obfuscation": "FEaTUFK4bOa2wl"
+   }
+  },
+  {
+   "t": 4.656,
+   "type": "conversation.item.input_audio_transcription.delta",
+   "event": {
+    "event_id": "event_HxH88T7NwTt6oSO3OhlRv",
+    "type": "conversation.item.input_audio_transcription.delta",
+    "item_id": "item_OQnVZ5xdAzKlSJ5oM5ZWT",
+    "content_index": 0,
+    "text": "",
+    "stash": "画面中左边的按钮是什么颜色？",
+    "language": "zh",
+    "emotion": "neutral",
+    "obfuscation": "WAO3BgnK6HYJqV"
+   }
+  },
+  {
+   "t": 6.687,
+   "type": "input_audio_buffer.speech_stopped",
+   "event": {
+    "event_id": "event_WtWgRutoNAHVkcWXgKWbQ",
+    "type": "input_audio_buffer.speech_stopped",
+    "audio_end_ms": 5400,
+    "item_id": "item_OQnVZ5xdAzKlSJ5oM5ZWT"
+   }
+  },
+  {
+   "t": 6.687,
+   "type": "input_audio_buffer.committed",
+   "event": {
+    "event_id": "event_YF7wUNeYfs2VIeHLDopKP",
+    "type": "input_audio_buffer.committed",
+    "item_id": "item_OQnVZ5xdAzKlSJ5oM5ZWT"
+   }
+  },
+  {
+   "t": 7.047,
+   "type": "conversation.item.input_audio_transcription.delta",
+   "event": {
+    "event_id": "event_IJF2CtXkzm9qQDzuNr3Sn",
+    "type": "conversation.item.input_audio_transcription.delta",
+    "item_id": "item_OQnVZ5xdAzKlSJ5oM5ZWT",
+    "content_index": 0,
+    "text": "画面中左边的",
+    "stash": "按钮是什么颜色？只回答颜色",
+    "language": "zh",
+    "emotion": "neutral",
+    "obfuscation": "ALSFLCwbTmRQgb"
+   }
+  },
+  {
+   "t": 7.047,
+   "type": "conversation.item.input_audio_transcription.delta",
+   "event": {
+    "event_id": "event_ANGQIHOL2DzLja2cwtzyx",
+    "type": "conversation.item.input_audio_transcription.delta",
+    "item_id": "item_OQnVZ5xdAzKlSJ5oM5ZWT",
+    "content_index": 0,
+    "text": "画面中左边的按钮",
+    "stash": "是什么颜色？只回答颜色。",
+    "language": "zh",
+    "emotion": "neutral",
+    "obfuscation": "KJuMIo8ashscZn"
+   }
+  },
+  {
+   "t": 7.047,
+   "type": "conversation.item.input_audio_transcription.completed",
+   "event": {
+    "event_id": "event_FfGB45mNpqtxKPLmY6R9A",
+    "type": "conversation.item.input_audio_transcription.completed",
+    "item_id": "item_OQnVZ5xdAzKlSJ5oM5ZWT",
+    "content_index": 0,
+    "transcript": "画面中左边的按钮是什么颜色？只回答颜色。",
+    "language": "zh",
+    "emotion": "neutral"
+   }
+  },
+  {
+   "t": 7.156,
+   "type": "response.created",
+   "event": {
+    "event_id": "event_YKJbjJNCXHS1ObdTAEQI1",
+    "type": "response.created",
+    "response": {
+     "id": "resp_Oaq6OLIn1XpyZfXQs4J2W",
+     "object": "realtime.response",
+     "conversation_id": "conv_WDHNPW3l8uMFeN1THFNzR",
+     "status": "in_progress",
+     "modalities": [
+      "text"
+     ],
+     "voice": "Tina",
+     "output_audio_format": "pcm",
+     "output": []
+    }
+   }
+  },
+  {
+   "t": 7.156,
+   "type": "response.output_item.added",
+   "event": {
+    "event_id": "event_BQ4T98PCII3X1P6Cx8p2P",
+    "type": "response.output_item.added",
+    "response_id": "resp_Oaq6OLIn1XpyZfXQs4J2W",
+    "output_index": 0,
+    "item": {
+     "id": "item_ZDpEzDVhwUj4unXMUjOxU",
+     "object": "realtime.item",
+     "type": "message",
+     "status": "in_progress",
+     "role": "assistant",
+     "content": []
+    }
+   }
+  },
+  {
+   "t": 7.156,
+   "type": "conversation.item.created",
+   "event": {
+    "event_id": "event_GsN6TnhbzP6p9kwjvUJpf",
+    "type": "conversation.item.created",
+    "previous_item_id": "item_OQnVZ5xdAzKlSJ5oM5ZWT",
+    "item": {
+     "id": "item_ZDpEzDVhwUj4unXMUjOxU",
+     "object": "realtime.item",
+     "type": "message",
+     "status": "in_progress",
+     "role": "assistant",
+     "content": []
+    }
+   }
+  },
+  {
+   "t": 7.156,
+   "type": "response.content_part.added",
+   "event": {
+    "event_id": "event_Dqx3HAhD6o7LebZbwXQXu",
+    "type": "response.content_part.added",
+    "response_id": "resp_Oaq6OLIn1XpyZfXQs4J2W",
+    "item_id": "item_ZDpEzDVhwUj4unXMUjOxU",
+    "output_index": 0,
+    "content_index": 0,
+    "part": {
+     "type": "text",
+     "text": ""
+    }
+   }
+  },
+  {
+   "t": 7.156,
+   "type": "response.text.delta",
+   "event": {
+    "delta": "绿色",
+    "event_id": "event_G2bm3yHnsmAFurMgsU3Ua",
+    "type": "response.text.delta",
+    "response_id": "resp_Oaq6OLIn1XpyZfXQs4J2W",
+    "item_id": "item_ZDpEzDVhwUj4unXMUjOxU",
+    "output_index": 0,
+    "content_index": 0
+   }
+  },
+  {
+   "t": 7.172,
+   "type": "response.text.done",
+   "event": {
+    "text": "绿色",
+    "event_id": "event_D8cRjfvhRZ4Xaat4UxpXr",
+    "type": "response.text.done",
+    "response_id": "resp_Oaq6OLIn1XpyZfXQs4J2W",
+    "item_id": "item_ZDpEzDVhwUj4unXMUjOxU",
+    "output_index": 0,
+    "content_index": 0
+   }
+  },
+  {
+   "t": 7.172,
+   "type": "response.content_part.done",
+   "event": {
+    "event_id": "event_Sfv8qSLBTZXFj4O3GJD2k",
+    "type": "response.content_part.done",
+    "response_id": "resp_Oaq6OLIn1XpyZfXQs4J2W",
+    "item_id": "item_ZDpEzDVhwUj4unXMUjOxU",
+    "output_index": 0,
+    "content_index": 0,
+    "part": {
+     "type": "text",
+     "text": "绿色"
+    }
+   }
+  },
+  {
+   "t": 7.172,
+   "type": "response.output_item.done",
+   "event": {
+    "event_id": "event_Wbpy7VsfCbEK1NvKzN29J",
+    "type": "response.output_item.done",
+    "response_id": "resp_Oaq6OLIn1XpyZfXQs4J2W",
+    "output_index": 0,
+    "item": {
+     "id": "item_ZDpEzDVhwUj4unXMUjOxU",
+     "object": "realtime.item",
+     "type": "message",
+     "status": "completed",
+     "role": "assistant",
+     "content": [
+      {
+       "type": "text"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "t": 7.172,
+   "type": "response.done",
+   "event": {
+    "event_id": "event_CRatE6oy3UrSfV8DqLSQa",
+    "type": "response.done",
+    "response": {
+     "id": "resp_Oaq6OLIn1XpyZfXQs4J2W",
+     "object": "realtime.response",
+     "conversation_id": "conv_WDHNPW3l8uMFeN1THFNzR",
+     "status": "completed",
+     "modalities": [
+      "text"
+     ],
+     "voice": "Tina",
+     "output_audio_format": "pcm",
+     "output": [
+      {
+       "id": "item_ZDpEzDVhwUj4unXMUjOxU",
+       "object": "realtime.item",
+       "type": "message",
+       "status": "completed",
+       "role": "assistant",
+       "content": [
+        {
+         "type": "text",
+         "text": "绿色"
+        }
+       ]
+      }
+     ],
+     "usage": {
+      "total_tokens": 2040,
+      "input_tokens": 2038,
+      "output_tokens": 2,
+      "input_tokens_details": {
+       "text_tokens": 76,
+       "audio_tokens": 42,
+       "video_tokens": 1920
+      },
+      "output_tokens_details": {
+       "text_tokens": 2
+      }
+     }
+    }
+   }
+  }
+ ]
+}

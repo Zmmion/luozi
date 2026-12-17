@@ -1,0 +1,999 @@
+{
+  "schema_version": "1.0",
+  "name": "oracle_predictions",
+  "kind": "oracle",
+  "model": "ORACLE — ground-truth centers/bboxes (synthetic upper-bound baseline, NOT a model)",
+  "latency_source": "not_measured",
+  "note": "Oracle baseline generated from ground_truth.json. Only validates the scorer; NOT a model result.",
+  "bbox_format": "xywh",
+  "predictions": [
+    {
+      "target_id": "light_web_article__nav_finance",
+      "point": [
+        266.0,
+        37.0
+      ],
+      "bbox": [
+        238,
+        22,
+        56,
+        30
+      ]
+    },
+    {
+      "target_id": "light_web_article__nav_tech",
+      "point": [
+        332.0,
+        39.0
+      ],
+      "bbox": [
+        304,
+        24,
+        56,
+        30
+      ]
+    },
+    {
+      "target_id": "light_web_article__nav_home",
+      "point": [
+        398.0,
+        40.0
+      ],
+      "bbox": [
+        370,
+        25,
+        56,
+        30
+      ]
+    },
+    {
+      "target_id": "light_web_article__search_input",
+      "point": [
+        723.0,
+        36.0
+      ],
+      "bbox": [
+        609,
+        18,
+        228,
+        36
+      ]
+    },
+    {
+      "target_id": "light_web_article__search_button",
+      "point": [
+        866.0,
+        37.0
+      ],
+      "bbox": [
+        847,
+        18,
+        38,
+        38
+      ]
+    },
+    {
+      "target_id": "light_web_article__bell_button",
+      "point": [
+        936.0,
+        37.0
+      ],
+      "bbox": [
+        916,
+        17,
+        40,
+        40
+      ]
+    },
+    {
+      "target_id": "light_web_article__user_button",
+      "point": [
+        986.0,
+        37.0
+      ],
+      "bbox": [
+        966,
+        17,
+        40,
+        40
+      ]
+    },
+    {
+      "target_id": "light_web_article__inline_link",
+      "point": [
+        219.0,
+        498.0
+      ],
+      "bbox": [
+        150,
+        482,
+        138,
+        32
+      ]
+    },
+    {
+      "target_id": "light_web_article__action_star",
+      "point": [
+        122.0,
+        554.0
+      ],
+      "bbox": [
+        72,
+        532,
+        100,
+        44
+      ]
+    },
+    {
+      "target_id": "light_web_article__action_share",
+      "point": [
+        234.0,
+        554.0
+      ],
+      "bbox": [
+        184,
+        532,
+        100,
+        44
+      ]
+    },
+    {
+      "target_id": "light_web_article__action_like",
+      "point": [
+        538.0,
+        554.0
+      ],
+      "bbox": [
+        518,
+        534,
+        40,
+        40
+      ]
+    },
+    {
+      "target_id": "light_web_article__action_comment",
+      "point": [
+        590.0,
+        554.0
+      ],
+      "bbox": [
+        570,
+        534,
+        40,
+        40
+      ]
+    },
+    {
+      "target_id": "light_web_article__action_more",
+      "point": [
+        642.0,
+        554.0
+      ],
+      "bbox": [
+        622,
+        534,
+        40,
+        40
+      ]
+    },
+    {
+      "target_id": "light_web_article__hot_workplace",
+      "point": [
+        864.0,
+        188.0
+      ],
+      "bbox": [
+        760,
+        170,
+        208,
+        36
+      ]
+    },
+    {
+      "target_id": "light_web_article__hot_battery",
+      "point": [
+        864.0,
+        244.0
+      ],
+      "bbox": [
+        760,
+        226,
+        208,
+        36
+      ]
+    },
+    {
+      "target_id": "light_web_article__hot_opensource",
+      "point": [
+        864.0,
+        300.0
+      ],
+      "bbox": [
+        760,
+        282,
+        208,
+        36
+      ]
+    },
+    {
+      "target_id": "light_web_article__subscribe_button",
+      "point": [
+        860.0,
+        529.0
+      ],
+      "bbox": [
+        760,
+        506,
+        200,
+        46
+      ]
+    },
+    {
+      "target_id": "dark_web_console__rail_home",
+      "point": [
+        39.0,
+        128.0
+      ],
+      "bbox": [
+        17,
+        106,
+        44,
+        44
+      ]
+    },
+    {
+      "target_id": "dark_web_console__rail_chart",
+      "point": [
+        39.0,
+        186.0
+      ],
+      "bbox": [
+        17,
+        164,
+        44,
+        44
+      ]
+    },
+    {
+      "target_id": "dark_web_console__rail_settings",
+      "point": [
+        39.0,
+        240.0
+      ],
+      "bbox": [
+        17,
+        218,
+        44,
+        44
+      ]
+    },
+    {
+      "target_id": "dark_web_console__rail_user",
+      "point": [
+        39.0,
+        296.0
+      ],
+      "bbox": [
+        17,
+        274,
+        44,
+        44
+      ]
+    },
+    {
+      "target_id": "dark_web_console__search_input",
+      "point": [
+        461.0,
+        35.0
+      ],
+      "bbox": [
+        337,
+        16,
+        248,
+        38
+      ]
+    },
+    {
+      "target_id": "dark_web_console__refresh_button",
+      "point": [
+        616.0,
+        34.0
+      ],
+      "bbox": [
+        597,
+        15,
+        38,
+        38
+      ]
+    },
+    {
+      "target_id": "dark_web_console__bell_button",
+      "point": [
+        664.0,
+        34.0
+      ],
+      "bbox": [
+        645,
+        15,
+        38,
+        38
+      ]
+    },
+    {
+      "target_id": "dark_web_console__tab_overview",
+      "point": [
+        875.0,
+        111.0
+      ],
+      "bbox": [
+        838,
+        92,
+        74,
+        38
+      ]
+    },
+    {
+      "target_id": "dark_web_console__tab_alerts",
+      "point": [
+        955.0,
+        111.0
+      ],
+      "bbox": [
+        918,
+        92,
+        74,
+        38
+      ]
+    },
+    {
+      "target_id": "dark_web_console__filter_button",
+      "point": [
+        769.0,
+        301.0
+      ],
+      "bbox": [
+        692,
+        282,
+        154,
+        38
+      ]
+    },
+    {
+      "target_id": "dark_web_console__export_button",
+      "point": [
+        913.0,
+        301.0
+      ],
+      "bbox": [
+        858,
+        282,
+        110,
+        38
+      ]
+    },
+    {
+      "target_id": "dark_web_console__alert_link_1",
+      "point": [
+        929.0,
+        382.0
+      ],
+      "bbox": [
+        900,
+        366,
+        58,
+        32
+      ]
+    },
+    {
+      "target_id": "dark_web_console__alert_link_2",
+      "point": [
+        929.0,
+        426.0
+      ],
+      "bbox": [
+        900,
+        410,
+        58,
+        32
+      ]
+    },
+    {
+      "target_id": "dark_web_console__alert_link_3",
+      "point": [
+        929.0,
+        470.0
+      ],
+      "bbox": [
+        900,
+        454,
+        58,
+        32
+      ]
+    },
+    {
+      "target_id": "light_desktop_files__desktop_projects",
+      "point": [
+        81.0,
+        90.0
+      ],
+      "bbox": [
+        32,
+        42,
+        98,
+        96
+      ]
+    },
+    {
+      "target_id": "light_desktop_files__desktop_design",
+      "point": [
+        81.0,
+        204.0
+      ],
+      "bbox": [
+        32,
+        156,
+        98,
+        96
+      ]
+    },
+    {
+      "target_id": "light_desktop_files__desktop_trash",
+      "point": [
+        81.0,
+        322.0
+      ],
+      "bbox": [
+        32,
+        274,
+        98,
+        96
+      ]
+    },
+    {
+      "target_id": "light_desktop_files__task_home",
+      "point": [
+        425.0,
+        615.0
+      ],
+      "bbox": [
+        405,
+        595,
+        40,
+        40
+      ]
+    },
+    {
+      "target_id": "light_desktop_files__task_browser",
+      "point": [
+        483.0,
+        615.0
+      ],
+      "bbox": [
+        463,
+        595,
+        40,
+        40
+      ]
+    },
+    {
+      "target_id": "light_desktop_files__task_settings",
+      "point": [
+        541.0,
+        615.0
+      ],
+      "bbox": [
+        521,
+        595,
+        40,
+        40
+      ]
+    },
+    {
+      "target_id": "light_desktop_files__task_mail",
+      "point": [
+        599.0,
+        615.0
+      ],
+      "bbox": [
+        579,
+        595,
+        40,
+        40
+      ]
+    },
+    {
+      "target_id": "light_desktop_files__title_search",
+      "point": [
+        913.0,
+        68.0
+      ],
+      "bbox": [
+        896,
+        51,
+        34,
+        34
+      ]
+    },
+    {
+      "target_id": "light_desktop_files__title_close",
+      "point": [
+        957.0,
+        68.0
+      ],
+      "bbox": [
+        940,
+        51,
+        34,
+        34
+      ]
+    },
+    {
+      "target_id": "light_desktop_files__toolbar_back",
+      "point": [
+        204.0,
+        120.0
+      ],
+      "bbox": [
+        186,
+        102,
+        36,
+        36
+      ]
+    },
+    {
+      "target_id": "light_desktop_files__toolbar_refresh",
+      "point": [
+        248.0,
+        120.0
+      ],
+      "bbox": [
+        230,
+        102,
+        36,
+        36
+      ]
+    },
+    {
+      "target_id": "light_desktop_files__new_folder_button",
+      "point": [
+        882.0,
+        118.0
+      ],
+      "bbox": [
+        806,
+        100,
+        152,
+        36
+      ]
+    },
+    {
+      "target_id": "light_desktop_files__side_docs",
+      "point": [
+        262.0,
+        215.0
+      ],
+      "bbox": [
+        198,
+        196,
+        128,
+        38
+      ]
+    },
+    {
+      "target_id": "light_desktop_files__side_pics",
+      "point": [
+        262.0,
+        261.0
+      ],
+      "bbox": [
+        198,
+        242,
+        128,
+        38
+      ]
+    },
+    {
+      "target_id": "light_desktop_files__side_downloads",
+      "point": [
+        262.0,
+        307.0
+      ],
+      "bbox": [
+        198,
+        288,
+        128,
+        38
+      ]
+    },
+    {
+      "target_id": "light_desktop_files__file_report",
+      "point": [
+        481.0,
+        230.0
+      ],
+      "bbox": [
+        366,
+        210,
+        230,
+        40
+      ]
+    },
+    {
+      "target_id": "light_desktop_files__file_budget",
+      "point": [
+        481.0,
+        282.0
+      ],
+      "bbox": [
+        366,
+        262,
+        230,
+        40
+      ]
+    },
+    {
+      "target_id": "dark_web_settings__back_button",
+      "point": [
+        52.0,
+        40.0
+      ],
+      "bbox": [
+        32,
+        20,
+        40,
+        40
+      ]
+    },
+    {
+      "target_id": "dark_web_settings__search_button",
+      "point": [
+        968.0,
+        40.0
+      ],
+      "bbox": [
+        948,
+        20,
+        40,
+        40
+      ]
+    },
+    {
+      "target_id": "dark_web_settings__nav_general",
+      "point": [
+        159.0,
+        177.0
+      ],
+      "bbox": [
+        58,
+        156,
+        202,
+        42
+      ]
+    },
+    {
+      "target_id": "dark_web_settings__nav_appearance",
+      "point": [
+        159.0,
+        229.0
+      ],
+      "bbox": [
+        58,
+        208,
+        202,
+        42
+      ]
+    },
+    {
+      "target_id": "dark_web_settings__nav_notifications",
+      "point": [
+        159.0,
+        281.0
+      ],
+      "bbox": [
+        58,
+        260,
+        202,
+        42
+      ]
+    },
+    {
+      "target_id": "dark_web_settings__nav_security",
+      "point": [
+        159.0,
+        333.0
+      ],
+      "bbox": [
+        58,
+        312,
+        202,
+        42
+      ]
+    },
+    {
+      "target_id": "dark_web_settings__nav_privacy",
+      "point": [
+        159.0,
+        385.0
+      ],
+      "bbox": [
+        58,
+        364,
+        202,
+        42
+      ]
+    },
+    {
+      "target_id": "dark_web_settings__display_name_input",
+      "point": [
+        782.0,
+        240.0
+      ],
+      "bbox": [
+        612,
+        218,
+        340,
+        44
+      ]
+    },
+    {
+      "target_id": "dark_web_settings__language_dropdown",
+      "point": [
+        782.0,
+        320.0
+      ],
+      "bbox": [
+        612,
+        298,
+        340,
+        44
+      ]
+    },
+    {
+      "target_id": "dark_web_settings__auto_update_toggle",
+      "point": [
+        913.0,
+        411.0
+      ],
+      "bbox": [
+        886,
+        396,
+        54,
+        30
+      ]
+    },
+    {
+      "target_id": "dark_web_settings__telemetry_toggle",
+      "point": [
+        913.0,
+        477.0
+      ],
+      "bbox": [
+        886,
+        462,
+        54,
+        30
+      ]
+    },
+    {
+      "target_id": "dark_web_settings__changelog_link",
+      "point": [
+        377.0,
+        540.0
+      ],
+      "bbox": [
+        330,
+        524,
+        94,
+        32
+      ]
+    },
+    {
+      "target_id": "dark_web_settings__logout_button",
+      "point": [
+        717.0,
+        554.0
+      ],
+      "bbox": [
+        640,
+        532,
+        154,
+        44
+      ]
+    },
+    {
+      "target_id": "dark_web_settings__save_button",
+      "point": [
+        877.0,
+        554.0
+      ],
+      "bbox": [
+        800,
+        532,
+        154,
+        44
+      ]
+    },
+    {
+      "target_id": "light_web_login__account_input",
+      "point": [
+        489.0,
+        213.0
+      ],
+      "bbox": [
+        332,
+        190,
+        314,
+        46
+      ]
+    },
+    {
+      "target_id": "light_web_login__password_input",
+      "point": [
+        489.0,
+        269.0
+      ],
+      "bbox": [
+        332,
+        246,
+        314,
+        46
+      ]
+    },
+    {
+      "target_id": "light_web_login__password_eye",
+      "point": [
+        674.0,
+        269.0
+      ],
+      "bbox": [
+        654,
+        248,
+        40,
+        42
+      ]
+    },
+    {
+      "target_id": "light_web_login__remember_checkbox",
+      "point": [
+        378.0,
+        320.0
+      ],
+      "bbox": [
+        332,
+        306,
+        92,
+        28
+      ]
+    },
+    {
+      "target_id": "light_web_login__forgot_link",
+      "point": [
+        661.5,
+        320.0
+      ],
+      "bbox": [
+        621,
+        304,
+        81,
+        32
+      ]
+    },
+    {
+      "target_id": "light_web_login__login_button",
+      "point": [
+        513.0,
+        378.0
+      ],
+      "bbox": [
+        332,
+        354,
+        362,
+        48
+      ]
+    },
+    {
+      "target_id": "light_web_login__social_chat",
+      "point": [
+        443.0,
+        481.0
+      ],
+      "bbox": [
+        420,
+        458,
+        46,
+        46
+      ]
+    },
+    {
+      "target_id": "light_web_login__social_globe",
+      "point": [
+        513.0,
+        481.0
+      ],
+      "bbox": [
+        490,
+        458,
+        46,
+        46
+      ]
+    },
+    {
+      "target_id": "light_web_login__social_mail",
+      "point": [
+        583.0,
+        481.0
+      ],
+      "bbox": [
+        560,
+        458,
+        46,
+        46
+      ]
+    },
+    {
+      "target_id": "light_web_login__register_link",
+      "point": [
+        553.0,
+        545.0
+      ],
+      "bbox": [
+        519,
+        529,
+        68,
+        32
+      ]
+    },
+    {
+      "target_id": "dark_web_modal__modal_close",
+      "point": [
+        722.0,
+        158.0
+      ],
+      "bbox": [
+        704,
+        140,
+        36,
+        36
+      ]
+    },
+    {
+      "target_id": "dark_web_modal__plan_details_link",
+      "point": [
+        512.0,
+        404.0
+      ],
+      "bbox": [
+        463,
+        389,
+        98,
+        30
+      ]
+    },
+    {
+      "target_id": "dark_web_modal__modal_cancel",
+      "point": [
+        397.0,
+        463.0
+      ],
+      "bbox": [
+        302,
+        440,
+        190,
+        46
+      ]
+    },
+    {
+      "target_id": "dark_web_modal__modal_confirm",
+      "point": [
+        627.0,
+        463.0
+      ],
+      "bbox": [
+        532,
+        440,
+        190,
+        46
+      ]
+    }
+  ]
+}

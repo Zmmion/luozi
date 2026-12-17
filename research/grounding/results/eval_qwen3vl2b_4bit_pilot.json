@@ -1,0 +1,562 @@
+{
+  "tag": "qwen3vl2b_4bit_pilot",
+  "started": "2026-12-17T13:10:05",
+  "finished": "2026-12-17T13:10:33",
+  "model": {
+    "backend": "hf:qwen3vl:Qwen3-VL-2B-Instruct",
+    "model_path": "research/grounding/models/Qwen3-VL-2B-Instruct",
+    "family": "qwen3vl",
+    "loaded": true,
+    "device": "cuda:0",
+    "dtype": "bfloat16",
+    "quantization": "4bit",
+    "coord_space": "auto",
+    "profile_coord_space": "norm_1000",
+    "max_new_tokens": 64,
+    "load_ms": 10205.914099991787,
+    "load_warnings": [],
+    "local_files_only": false
+  },
+  "warmup": {
+    "ok": true,
+    "x": null,
+    "y": null,
+    "bbox": null,
+    "confidence": null,
+    "raw": null,
+    "backend": "hf:qwen3vl:Qwen3-VL-2B-Instruct",
+    "latency_ms": 10211.13590002642,
+    "error": null,
+    "coord_space": "screen_px",
+    "target": null,
+    "request_id": null,
+    "extra": {
+      "loaded_now": true,
+      "load_ms": 10205.914099991787,
+      "device": "cuda:0",
+      "dtype": "bfloat16",
+      "quantization": "4bit"
+    }
+  },
+  "gpu_after_load": {
+    "device": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "total_mib": 6140,
+    "free_mib_at_sample": 3044,
+    "torch_allocated_mib": 1507,
+    "torch_reserved_mib": 2024,
+    "torch_max_allocated_mib": 1926
+  },
+  "gpu_after_eval": {
+    "device": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "total_mib": 6140,
+    "free_mib_at_sample": 2986,
+    "torch_allocated_mib": 1515,
+    "torch_reserved_mib": 2064,
+    "torch_max_allocated_mib": 1787
+  },
+  "dataset": "datasets\\synth_grounding",
+  "n": 6,
+  "summary": {
+    "n": 6,
+    "ok": 6,
+    "parse_or_infer_failures": 0,
+    "hit": 6,
+    "hit_rate": 1.0,
+    "center_hit": 6,
+    "center_hit_rate": 1.0,
+    "center_hit_radius_px": 16.0,
+    "center_distance_px": {
+      "count": 6,
+      "mean": 7.71,
+      "p50": 7.38,
+      "p95": 14.22,
+      "max": 15.6
+    },
+    "iou": {
+      "evaluated": 6,
+      "mean": 0.6797,
+      "iou_ge_0.5": 5,
+      "iou_hit_rate": 0.8333
+    },
+    "latency_ms_all_calls": {
+      "count": 6,
+      "mean": 2853.61,
+      "min": 2468.15,
+      "p50": 2766.23,
+      "p95": 3413.77,
+      "max": 3517.26
+    },
+    "latency_ms_warm_excl_first": {
+      "count": 5,
+      "mean": 2720.88,
+      "min": 2468.15,
+      "p50": 2605.65,
+      "p95": 3067.98,
+      "max": 3103.27
+    },
+    "infer_ms_only": {
+      "count": 6,
+      "mean": 2852.21,
+      "min": 2467.93,
+      "p50": 2766.09,
+      "p95": 3408.03,
+      "max": 3509.67
+    },
+    "by_kind": {
+      "icon_label": {
+        "n": 1,
+        "hit": 1,
+        "hit_rate": 1.0
+      },
+      "icon_only": {
+        "n": 3,
+        "hit": 3,
+        "hit_rate": 1.0
+      },
+      "input": {
+        "n": 1,
+        "hit": 1,
+        "hit_rate": 1.0
+      },
+      "text_link": {
+        "n": 1,
+        "hit": 1,
+        "hit_rate": 1.0
+      }
+    },
+    "by_text_group": {
+      "with_text": {
+        "n": 3,
+        "hit": 3,
+        "hit_rate": 1.0
+      },
+      "no_text": {
+        "n": 3,
+        "hit": 3,
+        "hit_rate": 1.0
+      }
+    },
+    "by_image": {
+      "dark_web_console.png": {
+        "n": 1,
+        "hit": 1,
+        "hit_rate": 1.0
+      },
+      "dark_web_modal.png": {
+        "n": 1,
+        "hit": 1,
+        "hit_rate": 1.0
+      },
+      "dark_web_settings.png": {
+        "n": 1,
+        "hit": 1,
+        "hit_rate": 1.0
+      },
+      "light_desktop_files.png": {
+        "n": 1,
+        "hit": 1,
+        "hit_rate": 1.0
+      },
+      "light_web_article.png": {
+        "n": 1,
+        "hit": 1,
+        "hit_rate": 1.0
+      },
+      "light_web_login.png": {
+        "n": 1,
+        "hit": 1,
+        "hit_rate": 1.0
+      }
+    },
+    "errors": {},
+    "avg_confidence": 0.8199,
+    "checkpoint": "Qwen3-VL-2B-Instruct + infer 权重 bf16 → 4bit NF4；单次 greedy；合成基准，非真实桌面",
+    "total_wall_s": 17.2
+  },
+  "rows": [
+    {
+      "id": "light_web_article__nav_finance",
+      "image": "light_web_article.png",
+      "kind": "text_link",
+      "has_text": true,
+      "instruction": "点击顶部导航栏中的「财经」链接",
+      "gt_bbox_xyxy": [
+        238.0,
+        22.0,
+        294.0,
+        52.0
+      ],
+      "gt_center": [
+        266.0,
+        37.0
+      ],
+      "ok": true,
+      "x": 275.96799999999996,
+      "y": 35.52,
+      "bbox": [
+        246.784,
+        19.84,
+        305.152,
+        51.2
+      ],
+      "confidence": 0.7963982203374679,
+      "raw": "```json\n{\n  \"bbox_2d\": [241, 31, 298, 80],\n  \"label\": \"点击顶部导航栏中的「财经」链接\"\n}\n```",
+      "error": null,
+      "latency_ms": 3517.26,
+      "infer_ms": 3509.67,
+      "hit": true,
+      "center_hit": true,
+      "center_distance": 10.08,
+      "iou": 0.6468,
+      "extra": {
+        "stage": "done",
+        "infer_ms": 3509.665799996583,
+        "load_ms_this_call": null,
+        "load_ms_total": 10205.914099991787,
+        "device": "cuda:0",
+        "dtype": "bfloat16",
+        "quantization": "4bit",
+        "input_mode": null,
+        "generated_tokens": null,
+        "mean_token_prob": null,
+        "prompt_chars": 0,
+        "frame_size": [
+          1024,
+          640
+        ],
+        "screen_origin": [
+          0,
+          0
+        ],
+        "screen_size": [
+          1024,
+          640
+        ],
+        "confidence_source": "mean_token_prob",
+        "coord_source": "json:bbox_2d",
+        "parsed_coord_space": "norm_1000",
+        "candidate_count": 1
+      }
+    },
+    {
+      "id": "dark_web_console__rail_home",
+      "image": "dark_web_console.png",
+      "kind": "icon_only",
+      "has_text": false,
+      "instruction": "点击左侧导航栏的主页图标，回到服务概览",
+      "gt_bbox_xyxy": [
+        17.0,
+        106.0,
+        61.0,
+        150.0
+      ],
+      "gt_center": [
+        39.0,
+        128.0
+      ],
+      "ok": true,
+      "x": 46.08,
+      "y": 134.4,
+      "bbox": [
+        22.528,
+        112.0,
+        69.632,
+        156.8
+      ],
+      "confidence": 0.8213099663777705,
+      "raw": "```json\n{\"bbox_2d\": [22, 175, 68, 245], \"label\": \"点击左侧导航栏的主页图标，回到服务概览\"}\n```",
+      "error": null,
+      "latency_ms": 2468.15,
+      "infer_ms": 2467.93,
+      "hit": true,
+      "center_hit": true,
+      "center_distance": 9.54,
+      "iou": 0.5657,
+      "extra": {
+        "stage": "done",
+        "infer_ms": 2467.9332000087015,
+        "load_ms_this_call": null,
+        "load_ms_total": 10205.914099991787,
+        "device": "cuda:0",
+        "dtype": "bfloat16",
+        "quantization": "4bit",
+        "input_mode": null,
+        "generated_tokens": null,
+        "mean_token_prob": null,
+        "prompt_chars": 0,
+        "frame_size": [
+          1024,
+          640
+        ],
+        "screen_origin": [
+          0,
+          0
+        ],
+        "screen_size": [
+          1024,
+          640
+        ],
+        "confidence_source": "mean_token_prob",
+        "coord_source": "json:bbox_2d",
+        "parsed_coord_space": "norm_1000",
+        "candidate_count": 1
+      }
+    },
+    {
+      "id": "light_desktop_files__desktop_projects",
+      "image": "light_desktop_files.png",
+      "kind": "icon_label",
+      "has_text": true,
+      "instruction": "双击桌面左侧的「项目资料」文件夹图标，打开该项目目录",
+      "gt_bbox_xyxy": [
+        32.0,
+        42.0,
+        130.0,
+        138.0
+      ],
+      "gt_center": [
+        81.0,
+        90.0
+      ],
+      "ok": true,
+      "x": 82.432,
+      "y": 93.76,
+      "bbox": [
+        31.744,
+        43.52,
+        133.12,
+        144.0
+      ],
+      "confidence": 0.7595165380694874,
+      "raw": "```json\n{\n  \"bbox_2d\": [31, 68, 130, 225],\n  \"label\": \"项目资料文件夹图标\"\n}\n```",
+      "error": null,
+      "latency_ms": 2500.53,
+      "infer_ms": 2500.36,
+      "hit": true,
+      "center_hit": true,
+      "center_distance": 4.02,
+      "iou": 0.8959,
+      "extra": {
+        "stage": "done",
+        "infer_ms": 2500.36179999006,
+        "load_ms_this_call": null,
+        "load_ms_total": 10205.914099991787,
+        "device": "cuda:0",
+        "dtype": "bfloat16",
+        "quantization": "4bit",
+        "input_mode": null,
+        "generated_tokens": null,
+        "mean_token_prob": null,
+        "prompt_chars": 0,
+        "frame_size": [
+          1024,
+          640
+        ],
+        "screen_origin": [
+          0,
+          0
+        ],
+        "screen_size": [
+          1024,
+          640
+        ],
+        "confidence_source": "mean_token_prob",
+        "coord_source": "json:bbox_2d",
+        "parsed_coord_space": "norm_1000",
+        "candidate_count": 1
+      }
+    },
+    {
+      "id": "dark_web_settings__back_button",
+      "image": "dark_web_settings.png",
+      "kind": "icon_only",
+      "has_text": false,
+      "instruction": "点击左上角的返回箭头图标，返回上一页",
+      "gt_bbox_xyxy": [
+        32.0,
+        20.0,
+        72.0,
+        60.0
+      ],
+      "gt_center": [
+        52.0,
+        40.0
+      ],
+      "ok": true,
+      "x": 67.584,
+      "y": 39.36,
+      "bbox": [
+        37.888,
+        24.32,
+        97.28,
+        54.400000000000006
+      ],
+      "confidence": 0.8154964640497453,
+      "raw": "```json\n{\"bbox_2d\": [37, 38, 95, 85], \"label\": \"点击左上角的返回箭头图标，返回上一页\"}\n```",
+      "error": null,
+      "latency_ms": 2605.65,
+      "infer_ms": 2605.5,
+      "hit": true,
+      "center_hit": true,
+      "center_distance": 15.6,
+      "iou": 0.4347,
+      "extra": {
+        "stage": "done",
+        "infer_ms": 2605.501199985156,
+        "load_ms_this_call": null,
+        "load_ms_total": 10205.914099991787,
+        "device": "cuda:0",
+        "dtype": "bfloat16",
+        "quantization": "4bit",
+        "input_mode": null,
+        "generated_tokens": null,
+        "mean_token_prob": null,
+        "prompt_chars": 0,
+        "frame_size": [
+          1024,
+          640
+        ],
+        "screen_origin": [
+          0,
+          0
+        ],
+        "screen_size": [
+          1024,
+          640
+        ],
+        "confidence_source": "mean_token_prob",
+        "coord_source": "json:bbox_2d",
+        "parsed_coord_space": "norm_1000",
+        "candidate_count": 1
+      }
+    },
+    {
+      "id": "light_web_login__account_input",
+      "image": "light_web_login.png",
+      "kind": "input",
+      "has_text": true,
+      "instruction": "在登录表单的「手机号或邮箱」输入框中输入账号",
+      "gt_bbox_xyxy": [
+        332.0,
+        190.0,
+        646.0,
+        236.0
+      ],
+      "gt_center": [
+        489.0,
+        213.0
+      ],
+      "ok": true,
+      "x": 487.424,
+      "y": 212.16,
+      "bbox": [
+        332.8,
+        190.72,
+        642.048,
+        233.6
+      ],
+      "confidence": 0.8693140707743083,
+      "raw": "```json\n{\n  \"bbox_2d\": [325, 298, 627, 365],\n  \"label\": \"在登录表单的「手机号或邮箱」输入框中输入账号\"\n}\n```",
+      "error": null,
+      "latency_ms": 2926.82,
+      "infer_ms": 2926.67,
+      "hit": true,
+      "center_hit": true,
+      "center_distance": 1.79,
+      "iou": 0.9181,
+      "extra": {
+        "stage": "done",
+        "infer_ms": 2926.669000007678,
+        "load_ms_this_call": null,
+        "load_ms_total": 10205.914099991787,
+        "device": "cuda:0",
+        "dtype": "bfloat16",
+        "quantization": "4bit",
+        "input_mode": null,
+        "generated_tokens": null,
+        "mean_token_prob": null,
+        "prompt_chars": 0,
+        "frame_size": [
+          1024,
+          640
+        ],
+        "screen_origin": [
+          0,
+          0
+        ],
+        "screen_size": [
+          1024,
+          640
+        ],
+        "confidence_source": "mean_token_prob",
+        "coord_source": "json:bbox_2d",
+        "parsed_coord_space": "norm_1000",
+        "candidate_count": 1
+      }
+    },
+    {
+      "id": "dark_web_modal__modal_close",
+      "image": "dark_web_modal.png",
+      "kind": "icon_only",
+      "has_text": false,
+      "instruction": "点击弹窗右上角的 × 图标，关闭升级确认弹窗",
+      "gt_bbox_xyxy": [
+        704.0,
+        140.0,
+        740.0,
+        176.0
+      ],
+      "gt_center": [
+        722.0,
+        158.0
+      ],
+      "ok": true,
+      "x": 716.8,
+      "y": 158.4,
+      "bbox": [
+        698.368,
+        144.0,
+        735.232,
+        172.8
+      ],
+      "confidence": 0.8572319588328532,
+      "raw": "```json\n{\n  \"bbox_2d\": [682, 225, 718, 270],\n  \"label\": \"点击弹窗右上角的 × 图标，关闭升级确认弹窗\"\n}\n```",
+      "error": null,
+      "latency_ms": 3103.27,
+      "infer_ms": 3103.13,
+      "hit": true,
+      "center_hit": true,
+      "center_distance": 5.22,
+      "iou": 0.6168,
+      "extra": {
+        "stage": "done",
+        "infer_ms": 3103.130699979374,
+        "load_ms_this_call": null,
+        "load_ms_total": 10205.914099991787,
+        "device": "cuda:0",
+        "dtype": "bfloat16",
+        "quantization": "4bit",
+        "input_mode": null,
+        "generated_tokens": null,
+        "mean_token_prob": null,
+        "prompt_chars": 0,
+        "frame_size": [
+          1024,
+          640
+        ],
+        "screen_origin": [
+          0,
+          0
+        ],
+        "screen_size": [
+          1024,
+          640
+        ],
+        "confidence_source": "mean_token_prob",
+        "coord_source": "json:bbox_2d",
+        "parsed_coord_space": "norm_1000",
+        "candidate_count": 1
+      }
+    }
+  ]
+}

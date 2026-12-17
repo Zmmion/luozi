@@ -1,0 +1,24 @@
+# 落子 v2.0 可选本地“快眼”依赖（纯视觉 GUI grounding）
+#
+# 重要：必须先安装 CUDA 版 torch/torchvision，再安装其余包。
+# 不要把下面的 torch/torchvision 当成普通 PyPI 包直接装——PyPI 上的
+# Windows torch 可能是 CPU 版；本机实测用的是 torch 2.6.0+cu124。
+#
+# 推荐（本机验证过的镜像方式）：
+#   python research/grounding/fetch_wheels.py --conns 8
+#   python -m pip install research/grounding/wheels/torch-2.6.0+cu124-cp312-cp312-win_amd64.whl ^
+#       research/grounding/wheels/torchvision-0.21.0+cu124-cp312-cp312-win_amd64.whl
+#   python -m pip install -r requirements-grounding.txt
+#
+# 或按 PyTorch 官方/可用镜像安装 torch 2.6.0+cu124 / torchvision 0.21.0+cu124 后：
+#   python -m pip install -r requirements-grounding.txt
+
+torch==2.6.0
+torchvision==0.21.0
+transformers==4.57.6
+accelerate==1.16.0
+bitsandbytes==0.51.0
+safetensors==0.8.0
+huggingface_hub==0.36.2
+tokenizers==0.22.2
+psutil>=5.9

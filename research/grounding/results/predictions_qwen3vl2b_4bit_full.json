@@ -1,0 +1,1225 @@
+{
+  "schema_version": "1.0",
+  "model": "hf:qwen3vl:Qwen3-VL-2B-Instruct",
+  "kind": "model",
+  "latency_source": "measured",
+  "bbox_format": "xyxy",
+  "predictions": [
+    {
+      "target_id": "light_web_article__nav_finance",
+      "latency_ms": 3444.35,
+      "confidence": 0.7963982203374679,
+      "point": [
+        275.97,
+        35.52
+      ],
+      "bbox": [
+        246.78,
+        19.84,
+        305.15,
+        51.2
+      ],
+      "bbox_format": "xyxy"
+    },
+    {
+      "target_id": "light_web_article__nav_tech",
+      "latency_ms": 2644.26,
+      "confidence": 0.7954780562739711,
+      "point": [
+        337.92,
+        33.92
+      ],
+      "bbox": [
+        312.32,
+        19.84,
+        363.52,
+        48.0
+      ],
+      "bbox_format": "xyxy"
+    },
+    {
+      "target_id": "light_web_article__nav_home",
+      "latency_ms": 2749.82,
+      "confidence": 0.8290297619424332,
+      "point": [
+        401.41,
+        37.12
+      ],
+      "bbox": [
+        378.88,
+        19.84,
+        423.94,
+        54.4
+      ],
+      "bbox_format": "xyxy"
+    },
+    {
+      "target_id": "light_web_article__search_input",
+      "latency_ms": 2732.04,
+      "confidence": 0.8129448431652028,
+      "point": [
+        726.02,
+        35.84
+      ],
+      "bbox": [
+        612.35,
+        19.84,
+        839.68,
+        51.84
+      ],
+      "bbox_format": "xyxy"
+    },
+    {
+      "target_id": "light_web_article__search_button",
+      "latency_ms": 2835.05,
+      "confidence": 0.8283438498890013,
+      "point": [
+        715.78,
+        37.12
+      ],
+      "bbox": [
+        612.35,
+        22.4,
+        819.2,
+        51.84
+      ],
+      "bbox_format": "xyxy"
+    },
+    {
+      "target_id": "light_web_article__bell_button",
+      "latency_ms": 2698.91,
+      "confidence": 0.8001518247007061,
+      "point": [
+        925.7,
+        31.68
+      ],
+      "bbox": [
+        909.31,
+        14.08,
+        942.08,
+        49.28
+      ],
+      "bbox_format": "xyxy"
+    },
+    {
+      "target_id": "light_web_article__user_button",
+      "latency_ms": 2549.32,
+      "confidence": 0.801329074638374,
+      "point": [
+        976.9,
+        38.08
+      ],
+      "bbox": [
+        953.34,
+        20.48,
+        1000.45,
+        55.68
+      ],
+      "bbox_format": "xyxy"
+    },
+    {
+      "target_id": "light_web_article__inline_link",
+      "latency_ms": 2862.31,
+      "confidence": 0.8253624313476792,
+      "point": [
+        195.58,
+        502.4
+      ],
+      "bbox": [
+        109.57,
+        492.8,
+        281.6,
+        512.0
+      ],
+      "bbox_format": "xyxy"
+    },
+    {
+      "target_id": "light_web_article__action_star",
+      "latency_ms": 3066.71,
+      "confidence": 0.8375626929905838,
+      "point": [
+        174.08,
+        549.12
+      ],
+      "bbox": [
+        71.68,
+        525.44,
+        276.48,
+        572.8
+      ],
+      "bbox_format": "xyxy"
+    },
+    {
+      "target_id": "light_web_article__action_share",
+      "latency_ms": 3069.47,
+      "confidence": 0.8276324826245823,
+      "point": [
+        229.38,
+        550.4
+      ],
+      "bbox": [
+        182.27,
+        528.0,
+        276.48,
+        572.8
+      ],
+      "bbox_format": "xyxy"
+    },
+    {
+      "target_id": "light_web_article__action_like",
+      "latency_ms": 2571.61,
+      "confidence": 0.8029718043143922,
+      "point": [
+        540.67,
+        544.0
+      ],
+      "bbox": [
+        524.29,
+        528.0,
+        557.06,
+        560.0
+      ],
+      "bbox_format": "xyxy"
+    },
+    {
+      "target_id": "light_web_article__action_comment",
+      "latency_ms": 2478.51,
+      "confidence": 0.7733542671312174,
+      "point": [
+        540.67,
+        552.0
+      ],
+      "bbox": [
+        524.29,
+        540.8,
+        557.06,
+        563.2
+      ],
+      "bbox_format": "xyxy"
+    },
+    {
+      "target_id": "light_web_article__action_more",
+      "latency_ms": 2819.73,
+      "confidence": 0.794487688919447,
+      "point": [
+        636.42,
+        552.32
+      ],
+      "bbox": [
+        623.62,
+        544.64,
+        649.22,
+        560.0
+      ],
+      "bbox_format": "xyxy"
+    },
+    {
+      "target_id": "light_web_article__hot_workplace",
+      "latency_ms": 3127.16,
+      "confidence": 0.8000718773901115,
+      "point": [
+        833.54,
+        187.84
+      ],
+      "bbox": [
+        745.47,
+        176.0,
+        921.6,
+        199.68
+      ],
+      "bbox_format": "xyxy"
+    },
+    {
+      "target_id": "light_web_article__hot_battery",
+      "latency_ms": 3007.9,
+      "confidence": 0.803295949714146,
+      "point": [
+        843.78,
+        241.6
+      ],
+      "bbox": [
+        745.47,
+        227.2,
+        942.08,
+        256.0
+      ],
+      "bbox_format": "xyxy"
+    },
+    {
+      "target_id": "light_web_article__hot_opensource",
+      "latency_ms": 3022.24,
+      "confidence": 0.7930702464724743,
+      "point": [
+        830.98,
+        289.6
+      ],
+      "bbox": [
+        742.4,
+        268.8,
+        919.55,
+        310.4
+      ],
+      "bbox_format": "xyxy"
+    },
+    {
+      "target_id": "light_web_article__subscribe_button",
+      "latency_ms": 2933.63,
+      "confidence": 0.8478620307272876,
+      "point": [
+        856.06,
+        525.44
+      ],
+      "bbox": [
+        759.81,
+        503.68,
+        952.32,
+        547.2
+      ],
+      "bbox_format": "xyxy"
+    },
+    {
+      "target_id": "dark_web_console__rail_home",
+      "latency_ms": 2485.97,
+      "confidence": 0.8213099663777705,
+      "point": [
+        46.08,
+        134.4
+      ],
+      "bbox": [
+        22.53,
+        112.0,
+        69.63,
+        156.8
+      ],
+      "bbox_format": "xyxy"
+    },
+    {
+      "target_id": "dark_web_console__rail_chart",
+      "latency_ms": 2302.77,
+      "confidence": 0.7739053127351642,
+      "point": [
+        46.08,
+        182.4
+      ],
+      "bbox": [
+        22.53,
+        160.0,
+        69.63,
+        204.8
+      ],
+      "bbox_format": "xyxy"
+    },
+    {
+      "target_id": "dark_web_console__rail_settings",
+      "latency_ms": 2421.87,
+      "confidence": 0.757509702528176,
+      "point": [
+        46.08,
+        172.8
+      ],
+      "bbox": [
+        22.53,
+        144.0,
+        69.63,
+        201.6
+      ],
+      "bbox_format": "xyxy"
+    },
+    {
+      "target_id": "dark_web_console__rail_user",
+      "latency_ms": 2491.84,
+      "confidence": 0.8059849335746755,
+      "point": [
+        49.66,
+        292.48
+      ],
+      "bbox": [
+        19.46,
+        268.8,
+        79.87,
+        316.16
+      ],
+      "bbox_format": "xyxy"
+    },
+    {
+      "target_id": "dark_web_console__search_input",
+      "latency_ms": 2844.96,
+      "confidence": 0.8104172308051779,
+      "point": [
+        467.97,
+        32.32
+      ],
+      "bbox": [
+        352.26,
+        19.84,
+        583.68,
+        44.8
+      ],
+      "bbox_format": "xyxy"
+    },
+    {
+      "target_id": "dark_web_console__refresh_button",
+      "latency_ms": 2391.56,
+      "confidence": 0.7944398408512756,
+      "point": [
+        616.96,
+        28.48
+      ],
+      "bbox": [
+        599.04,
+        14.08,
+        634.88,
+        42.88
+      ],
+      "bbox_format": "xyxy"
+    },
+    {
+      "target_id": "dark_web_console__bell_button",
+      "latency_ms": 2830.93,
+      "confidence": 0.8305730245540335,
+      "point": [
+        654.34,
+        29.12
+      ],
+      "bbox": [
+        632.83,
+        15.36,
+        675.84,
+        42.88
+      ],
+      "bbox_format": "xyxy"
+    },
+    {
+      "target_id": "dark_web_console__tab_overview",
+      "latency_ms": 2737.52,
+      "confidence": 0.855541418383045,
+      "point": [
+        878.08,
+        113.92
+      ],
+      "bbox": [
+        844.8,
+        96.64,
+        911.36,
+        131.2
+      ],
+      "bbox_format": "xyxy"
+    },
+    {
+      "target_id": "dark_web_console__tab_alerts",
+      "latency_ms": 2654.59,
+      "confidence": 0.8207713532628834,
+      "point": [
+        879.1,
+        112.96
+      ],
+      "bbox": [
+        846.85,
+        94.72,
+        911.36,
+        131.2
+      ],
+      "bbox_format": "xyxy"
+    },
+    {
+      "target_id": "dark_web_console__filter_button",
+      "latency_ms": 3412.98,
+      "confidence": 0.8622519573847595,
+      "point": [
+        768.0,
+        299.52
+      ],
+      "bbox": [
+        691.2,
+        284.8,
+        844.8,
+        314.24
+      ],
+      "bbox_format": "xyxy"
+    },
+    {
+      "target_id": "dark_web_console__export_button",
+      "latency_ms": 2329.21,
+      "confidence": 0.7843943579506027,
+      "point": [
+        900.61,
+        301.44
+      ],
+      "bbox": [
+        840.7,
+        284.16,
+        960.51,
+        318.72
+      ],
+      "bbox_format": "xyxy"
+    },
+    {
+      "target_id": "dark_web_console__alert_link_1",
+      "latency_ms": 3372.16,
+      "confidence": 0.8535513553695276,
+      "point": [
+        916.48,
+        384.0
+      ],
+      "bbox": [
+        890.88,
+        371.2,
+        942.08,
+        396.8
+      ],
+      "bbox_format": "xyxy"
+    },
+    {
+      "target_id": "dark_web_console__alert_link_2",
+      "latency_ms": 3357.01,
+      "confidence": 0.8436717634844689,
+      "point": [
+        916.48,
+        422.72
+      ],
+      "bbox": [
+        890.88,
+        410.24,
+        942.08,
+        435.2
+      ],
+      "bbox_format": "xyxy"
+    },
+    {
+      "target_id": "dark_web_console__alert_link_3",
+      "latency_ms": 3381.91,
+      "confidence": 0.8315060988601886,
+      "point": [
+        921.6,
+        461.44
+      ],
+      "bbox": [
+        890.88,
+        449.28,
+        952.32,
+        473.6
+      ],
+      "bbox_format": "xyxy"
+    },
+    {
+      "target_id": "light_desktop_files__desktop_projects",
+      "latency_ms": 2439.88,
+      "confidence": 0.7595165380694874,
+      "point": [
+        82.43,
+        93.76
+      ],
+      "bbox": [
+        31.74,
+        43.52,
+        133.12,
+        144.0
+      ],
+      "bbox_format": "xyxy"
+    },
+    {
+      "target_id": "light_desktop_files__desktop_design",
+      "latency_ms": 2142.79,
+      "confidence": 0.7750397883051934,
+      "point": [
+        79.87,
+        202.56
+      ],
+      "bbox": [
+        32.77,
+        156.8,
+        126.98,
+        248.32
+      ],
+      "bbox_format": "xyxy"
+    },
+    {
+      "target_id": "light_desktop_files__desktop_trash",
+      "latency_ms": 2211.64,
+      "confidence": 0.7666619819343088,
+      "point": [
+        78.85,
+        321.28
+      ],
+      "bbox": [
+        30.72,
+        268.8,
+        126.98,
+        373.76
+      ],
+      "bbox_format": "xyxy"
+    },
+    {
+      "target_id": "light_desktop_files__task_home",
+      "latency_ms": 2544.1,
+      "confidence": 0.8192114463949275,
+      "point": [
+        429.57,
+        614.08
+      ],
+      "bbox": [
+        414.72,
+        598.4,
+        444.42,
+        629.76
+      ],
+      "bbox_format": "xyxy"
+    },
+    {
+      "target_id": "light_desktop_files__task_browser",
+      "latency_ms": 2475.55,
+      "confidence": 0.8031260600277134,
+      "point": [
+        480.77,
+        612.8
+      ],
+      "bbox": [
+        465.92,
+        598.4,
+        495.62,
+        627.2
+      ],
+      "bbox_format": "xyxy"
+    },
+    {
+      "target_id": "light_desktop_files__task_settings",
+      "latency_ms": 2503.08,
+      "confidence": 0.8003013322962461,
+      "point": [
+        480.77,
+        612.48
+      ],
+      "bbox": [
+        465.92,
+        595.2,
+        495.62,
+        629.76
+      ],
+      "bbox_format": "xyxy"
+    },
+    {
+      "target_id": "light_desktop_files__task_mail",
+      "latency_ms": 2575.07,
+      "confidence": 0.8070991930994529,
+      "point": [
+        593.92,
+        614.08
+      ],
+      "bbox": [
+        574.46,
+        598.4,
+        613.38,
+        629.76
+      ],
+      "bbox_format": "xyxy"
+    },
+    {
+      "target_id": "light_desktop_files__title_search",
+      "latency_ms": 2536.62,
+      "confidence": 0.8089683160797468,
+      "point": [
+        905.73,
+        60.48
+      ],
+      "bbox": [
+        891.9,
+        47.36,
+        919.55,
+        73.6
+      ],
+      "bbox_format": "xyxy"
+    },
+    {
+      "target_id": "light_desktop_files__title_close",
+      "latency_ms": 2794.31,
+      "confidence": 0.8077722246219197,
+      "point": [
+        952.32,
+        67.52
+      ],
+      "bbox": [
+        936.96,
+        51.84,
+        967.68,
+        83.2
+      ],
+      "bbox_format": "xyxy"
+    },
+    {
+      "target_id": "light_desktop_files__toolbar_back",
+      "latency_ms": 2766.8,
+      "confidence": 0.837851364064852,
+      "point": [
+        208.9,
+        123.2
+      ],
+      "bbox": [
+        184.32,
+        105.6,
+        233.47,
+        140.8
+      ],
+      "bbox_format": "xyxy"
+    },
+    {
+      "target_id": "light_desktop_files__toolbar_refresh",
+      "latency_ms": 2186.52,
+      "confidence": 0.7916037007893848,
+      "point": [
+        239.1,
+        123.2
+      ],
+      "bbox": [
+        217.09,
+        105.6,
+        261.12,
+        140.8
+      ],
+      "bbox_format": "xyxy"
+    },
+    {
+      "target_id": "light_desktop_files__new_folder_button",
+      "latency_ms": 2970.82,
+      "confidence": 0.8409208798736323,
+      "point": [
+        878.59,
+        121.6
+      ],
+      "bbox": [
+        806.91,
+        102.4,
+        950.27,
+        140.8
+      ],
+      "bbox_format": "xyxy"
+    },
+    {
+      "target_id": "light_desktop_files__side_docs",
+      "latency_ms": 2714.41,
+      "confidence": 0.8113231507073464,
+      "point": [
+        256.0,
+        214.4
+      ],
+      "bbox": [
+        189.44,
+        195.2,
+        322.56,
+        233.6
+      ],
+      "bbox_format": "xyxy"
+    },
+    {
+      "target_id": "light_desktop_files__side_pics",
+      "latency_ms": 2730.96,
+      "confidence": 0.758774311090637,
+      "point": [
+        245.76,
+        244.8
+      ],
+      "bbox": [
+        158.72,
+        233.6,
+        332.8,
+        256.0
+      ],
+      "bbox_format": "xyxy"
+    },
+    {
+      "target_id": "light_desktop_files__side_downloads",
+      "latency_ms": 2750.32,
+      "confidence": 0.7668997953646037,
+      "point": [
+        247.3,
+        278.4
+      ],
+      "bbox": [
+        158.72,
+        240.0,
+        335.87,
+        316.8
+      ],
+      "bbox_format": "xyxy"
+    },
+    {
+      "target_id": "light_desktop_files__file_report",
+      "latency_ms": 2407.19,
+      "confidence": 0.7139808316104425,
+      "point": [
+        457.73,
+        222.4
+      ],
+      "bbox": [
+        352.26,
+        201.6,
+        563.2,
+        243.2
+      ],
+      "bbox_format": "xyxy"
+    },
+    {
+      "target_id": "light_desktop_files__file_budget",
+      "latency_ms": 2869.34,
+      "confidence": 0.7520199992991786,
+      "point": [
+        653.31,
+        290.88
+      ],
+      "bbox": [
+        352.26,
+        272.0,
+        954.37,
+        309.76
+      ],
+      "bbox_format": "xyxy"
+    },
+    {
+      "target_id": "dark_web_settings__back_button",
+      "latency_ms": 2505.84,
+      "confidence": 0.8154964640497453,
+      "point": [
+        67.58,
+        39.36
+      ],
+      "bbox": [
+        37.89,
+        24.32,
+        97.28,
+        54.4
+      ],
+      "bbox_format": "xyxy"
+    },
+    {
+      "target_id": "dark_web_settings__search_button",
+      "latency_ms": 2502.59,
+      "confidence": 0.8114854361731597,
+      "point": [
+        971.26,
+        37.76
+      ],
+      "bbox": [
+        947.2,
+        19.84,
+        995.33,
+        55.68
+      ],
+      "bbox_format": "xyxy"
+    },
+    {
+      "target_id": "dark_web_settings__nav_general",
+      "latency_ms": 2579.42,
+      "confidence": 0.7858773135876231,
+      "point": [
+        156.16,
+        175.68
+      ],
+      "bbox": [
+        56.32,
+        154.24,
+        256.0,
+        197.12
+      ],
+      "bbox_format": "xyxy"
+    },
+    {
+      "target_id": "dark_web_settings__nav_appearance",
+      "latency_ms": 2520.35,
+      "confidence": 0.7367379782220318,
+      "point": [
+        159.74,
+        208.96
+      ],
+      "bbox": [
+        63.49,
+        190.72,
+        256.0,
+        227.2
+      ],
+      "bbox_format": "xyxy"
+    },
+    {
+      "target_id": "dark_web_settings__nav_notifications",
+      "latency_ms": 2508.0,
+      "confidence": 0.7125687705847676,
+      "point": [
+        124.93,
+        244.8
+      ],
+      "bbox": [
+        75.78,
+        227.2,
+        174.08,
+        262.4
+      ],
+      "bbox_format": "xyxy"
+    },
+    {
+      "target_id": "dark_web_settings__nav_security",
+      "latency_ms": 2547.81,
+      "confidence": 0.7654143343973928,
+      "point": [
+        152.06,
+        336.0
+      ],
+      "bbox": [
+        78.85,
+        320.0,
+        225.28,
+        352.0
+      ],
+      "bbox_format": "xyxy"
+    },
+    {
+      "target_id": "dark_web_settings__nav_privacy",
+      "latency_ms": 2459.11,
+      "confidence": 0.7420566481542558,
+      "point": [
+        142.34,
+        345.92
+      ],
+      "bbox": [
+        79.87,
+        327.04,
+        204.8,
+        364.8
+      ],
+      "bbox_format": "xyxy"
+    },
+    {
+      "target_id": "dark_web_settings__display_name_input",
+      "latency_ms": 2815.01,
+      "confidence": 0.8250546744803365,
+      "point": [
+        780.8,
+        239.04
+      ],
+      "bbox": [
+        614.4,
+        211.2,
+        947.2,
+        266.88
+      ],
+      "bbox_format": "xyxy"
+    },
+    {
+      "target_id": "dark_web_settings__language_dropdown",
+      "latency_ms": 2420.31,
+      "confidence": 0.7505351917979736,
+      "point": [
+        779.78,
+        321.28
+      ],
+      "bbox": [
+        612.35,
+        300.8,
+        947.2,
+        341.76
+      ],
+      "bbox_format": "xyxy"
+    },
+    {
+      "target_id": "dark_web_settings__auto_update_toggle",
+      "latency_ms": 3086.99,
+      "confidence": 0.8345399975569422,
+      "point": [
+        909.31,
+        409.92
+      ],
+      "bbox": [
+        871.42,
+        391.04,
+        947.2,
+        428.8
+      ],
+      "bbox_format": "xyxy"
+    },
+    {
+      "target_id": "dark_web_settings__telemetry_toggle",
+      "latency_ms": 3138.77,
+      "confidence": 0.8449439948828593,
+      "point": [
+        907.26,
+        474.88
+      ],
+      "bbox": [
+        872.45,
+        455.68,
+        942.08,
+        494.08
+      ],
+      "bbox_format": "xyxy"
+    },
+    {
+      "target_id": "dark_web_settings__changelog_link",
+      "latency_ms": 2425.25,
+      "confidence": 0.7887841448469869,
+      "point": [
+        357.38,
+        529.6
+      ],
+      "bbox": [
+        307.2,
+        518.4,
+        407.55,
+        540.8
+      ],
+      "bbox_format": "xyxy"
+    },
+    {
+      "target_id": "dark_web_settings__logout_button",
+      "latency_ms": 2839.2,
+      "confidence": 0.833143256221482,
+      "point": [
+        715.26,
+        548.16
+      ],
+      "bbox": [
+        640.0,
+        528.0,
+        790.53,
+        568.32
+      ],
+      "bbox_format": "xyxy"
+    },
+    {
+      "target_id": "dark_web_settings__save_button",
+      "latency_ms": 2807.74,
+      "confidence": 0.8176158623766127,
+      "point": [
+        867.84,
+        550.72
+      ],
+      "bbox": [
+        788.48,
+        525.44,
+        947.2,
+        576.0
+      ],
+      "bbox_format": "xyxy"
+    },
+    {
+      "target_id": "light_web_login__account_input",
+      "latency_ms": 2939.76,
+      "confidence": 0.8693140707743083,
+      "point": [
+        487.42,
+        212.16
+      ],
+      "bbox": [
+        332.8,
+        190.72,
+        642.05,
+        233.6
+      ],
+      "bbox_format": "xyxy"
+    },
+    {
+      "target_id": "light_web_login__password_input",
+      "latency_ms": 2756.78,
+      "confidence": 0.846118233346755,
+      "point": [
+        486.4,
+        266.56
+      ],
+      "bbox": [
+        327.68,
+        248.32,
+        645.12,
+        284.8
+      ],
+      "bbox_format": "xyxy"
+    },
+    {
+      "target_id": "light_web_login__password_eye",
+      "latency_ms": 2530.46,
+      "confidence": 0.8196788031022714,
+      "point": [
+        670.72,
+        263.36
+      ],
+      "bbox": [
+        653.31,
+        248.32,
+        688.13,
+        278.4
+      ],
+      "bbox_format": "xyxy"
+    },
+    {
+      "target_id": "light_web_login__remember_checkbox",
+      "latency_ms": 3229.37,
+      "confidence": 0.8514935039394221,
+      "point": [
+        345.6,
+        318.4
+      ],
+      "bbox": [
+        327.68,
+        309.76,
+        363.52,
+        327.04
+      ],
+      "bbox_format": "xyxy"
+    },
+    {
+      "target_id": "light_web_login__forgot_link",
+      "latency_ms": 3059.96,
+      "confidence": 0.8011659035901126,
+      "point": [
+        657.92,
+        316.16
+      ],
+      "bbox": [
+        619.52,
+        307.2,
+        696.32,
+        325.12
+      ],
+      "bbox_format": "xyxy"
+    },
+    {
+      "target_id": "light_web_login__login_button",
+      "latency_ms": 2805.99,
+      "confidence": 0.8688365573031017,
+      "point": [
+        509.95,
+        380.8
+      ],
+      "bbox": [
+        328.7,
+        355.2,
+        691.2,
+        406.4
+      ],
+      "bbox_format": "xyxy"
+    },
+    {
+      "target_id": "light_web_login__social_chat",
+      "latency_ms": 2912.99,
+      "confidence": 0.8059027459072223,
+      "point": [
+        447.49,
+        478.08
+      ],
+      "bbox": [
+        421.89,
+        454.4,
+        473.09,
+        501.76
+      ],
+      "bbox_format": "xyxy"
+    },
+    {
+      "target_id": "light_web_login__social_globe",
+      "latency_ms": 2735.93,
+      "confidence": 0.7678196229369771,
+      "point": [
+        514.56,
+        478.08
+      ],
+      "bbox": [
+        488.45,
+        454.4,
+        540.67,
+        501.76
+      ],
+      "bbox_format": "xyxy"
+    },
+    {
+      "target_id": "light_web_login__social_mail",
+      "latency_ms": 2472.13,
+      "confidence": 0.7721706257086667,
+      "point": [
+        588.29,
+        474.88
+      ],
+      "bbox": [
+        568.32,
+        455.68,
+        608.26,
+        494.08
+      ],
+      "bbox_format": "xyxy"
+    },
+    {
+      "target_id": "light_web_login__register_link",
+      "latency_ms": 3009.29,
+      "confidence": 0.8332493173871136,
+      "point": [
+        544.77,
+        538.24
+      ],
+      "bbox": [
+        505.86,
+        528.0,
+        583.68,
+        548.48
+      ],
+      "bbox_format": "xyxy"
+    },
+    {
+      "target_id": "dark_web_modal__modal_close",
+      "latency_ms": 3120.64,
+      "confidence": 0.8572319588328532,
+      "point": [
+        716.8,
+        158.4
+      ],
+      "bbox": [
+        698.37,
+        144.0,
+        735.23,
+        172.8
+      ],
+      "bbox_format": "xyxy"
+    },
+    {
+      "target_id": "dark_web_modal__plan_details_link",
+      "latency_ms": 3177.92,
+      "confidence": 0.8082176508395352,
+      "point": [
+        509.44,
+        409.6
+      ],
+      "bbox": [
+        465.92,
+        403.2,
+        552.96,
+        416.0
+      ],
+      "bbox_format": "xyxy"
+    },
+    {
+      "target_id": "dark_web_modal__modal_cancel",
+      "latency_ms": 2991.88,
+      "confidence": 0.8514923777236296,
+      "point": [
+        397.82,
+        461.76
+      ],
+      "bbox": [
+        304.13,
+        440.32,
+        491.52,
+        483.2
+      ],
+      "bbox_format": "xyxy"
+    },
+    {
+      "target_id": "dark_web_modal__modal_confirm",
+      "latency_ms": 2851.69,
+      "confidence": 0.8644788345371697,
+      "point": [
+        626.69,
+        461.76
+      ],
+      "bbox": [
+        531.46,
+        440.32,
+        721.92,
+        483.2
+      ],
+      "bbox_format": "xyxy"
+    }
+  ]
+}

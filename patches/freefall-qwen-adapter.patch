@@ -1,0 +1,179 @@
+--- a/freefall/live/qwen.py
++++ b/freefall/live/qwen.py
+@@ -1,31 +1,27 @@
+-"""Qwen Omni realtime backend (Alibaba Model Studio, qwen3.8-omni-flash-realtime).
++"""Qwen Omni realtime backend (Qianwen AI platform / DashScope).
+ 
+-EXPERIMENTAL and UNTESTED against the live API: no DashScope key was
+-available when this was written. The app never offers or starts it; only the
+-CLI can select it with `live_provider = "qwen:..."`.
++Patched for the qwen3.8-omni-flash-realtime endpoint on the Qianwen AI
++Beijing gateway. The wire format is OpenAI-Realtime-like, but the server
++uses ``response.text.delta`` / ``response.audio.delta`` /
++``response.audio_transcript.delta`` (not the ``response.output_*`` names)
++and expects event_id on client events. The ASR model is
++``qwen3-asr-flash-realtime`` and audio is 16 kHz PCM16 in, 24 kHz out.
+ 
+-The DashScope realtime endpoint follows the OpenAI Realtime event shape
+-(session.update, input_audio_buffer.append, response.*), with two documented
+-differences handled here:
+-
+-- images go in with `input_image_buffer.append` (raw base64 JPEG, at most
+-  2 per second, only after some audio has been appended), not as
+-  conversation items;
+-- auth is `Authorization: Bearer $DASHSCOPE_API_KEY` against
+-  wss://dashscope-intl.aliyuncs.com/api-ws/v1/realtime (Singapore; use
+-  dashscope.aliyuncs.com for mainland China via `base_urls.dashscope`).
+-
+-Function calling on the realtime Omni models was not confirmed in the docs we
+-read. If the model never calls tools, use Gemini Live or OpenAI Realtime.
+-See the Live mode section of the README.
++Images go in with ``input_image_buffer.append`` (raw base64 JPEG, at most
++one per second) and only after some audio has been appended.
+ """
+ 
+ from __future__ import annotations
+ 
+ import base64
++import json
++from typing import AsyncIterator, Sequence
+ 
+-from ..types import Frame
+-from .openai import OpenAIRealtimeBackend
++from websockets.exceptions import ConnectionClosed
++
++from ..types import Frame, ToolSpec
++from .base import LiveEvent
++from .openai import OpenAIRealtimeBackend, usage_from
+ 
+ DEFAULT_BASE_URL = "https://dashscope-intl.aliyuncs.com/api-ws/v1"
+ 
+@@ -36,35 +32,123 @@
+     prefers_crops = False
+     vendor = "qwen"
+ 
++    def __init__(self, model: str = "qwen3.8-omni-flash-realtime", **kw):
++        super().__init__(model or "qwen3.8-omni-flash-realtime", **kw)
++        self._event_seq = 0
++
++    async def _send(self, payload: dict) -> None:
++        # The Qianwen gateway needs event_id on every client event. The
++        # upstream adapter was written before that was enforced and silently
++        # lost audio events without it.
++        self._event_seq += 1
++        payload.setdefault("event_id", f"event_freefall_{self._event_seq}")
++        await super()._send(payload)
++
+     def url(self) -> str:
+         return self.base_url.replace("https://", "wss://", 1) + f"/realtime?model={self.model}"
+ 
+-    def session_update(self, system: str, tools) -> dict:
++    def session_update(self, system: str, tools: Sequence[ToolSpec]) -> dict:
+         session = {
+             "modalities": ["text", "audio"] if self.speak else ["text"],
+             "instructions": system,
++            "voice": "Tina",
+             "input_audio_format": "pcm16",
+-            "turn_detection": {"type": "server_vad", "silence_duration_ms": self.silence_ms},
+-            "input_audio_transcription": {"model": "gummy-realtime-v1"},
++            "output_audio_format": "pcm16",
++            "turn_detection": {
++                "type": "server_vad",
++                "threshold": 0.2,
++                "prefix_padding_ms": 300,
++                "silence_duration_ms": self.silence_ms,
++            },
++            # The old adapter used gummy-realtime-v1. Server-side VAD did
++            # not fire with that setting on the qwen3.8 endpoint; the
++            # vendor's SDK lets the server fill qwen3-asr-flash-realtime.
++            "input_audio_transcription": {"model": "qwen3-asr-flash-realtime"},
+         }
+         if tools:
+             session["tools"] = [
+-                {"type": "function", "name": t.name, "description": t.description, "parameters": t.parameters}
++                {
++                    "type": "function",
++                    "name": t.name,
++                    "description": t.description,
++                    "parameters": t.parameters,
++                }
+                 for t in tools
+             ]
++            session["tool_choice"] = "auto"
+         return {"type": "session.update", "session": session}
+ 
+     async def send_audio(self, pcm: bytes, rate: int) -> None:
+         from .base import resample_pcm16
+ 
+         await self._send(
+-            {"type": "input_audio_buffer.append", "audio": base64.b64encode(resample_pcm16(pcm, rate, 16000)).decode()}
++            {
++                "type": "input_audio_buffer.append",
++                "audio": base64.b64encode(resample_pcm16(pcm, rate, 16000)).decode(),
++            }
+         )
+ 
+     async def send_frame(self, frame: Frame, note: str = "") -> bool:
+         await self._send({"type": "input_image_buffer.append", "image": frame.b64()})
+         self.frames_sent += 1
+         return True
++
++    async def events(self) -> AsyncIterator[LiveEvent]:
++        while True:
++            try:
++                raw = await self._ws.recv()
++            except ConnectionClosed as exc:
++                yield LiveEvent("error", text=f"closed ({exc.code})")
++                yield LiveEvent("closed")
++                return
++            try:
++                ev = json.loads(raw)
++            except (TypeError, ValueError):
++                continue
++            kind = ev.get("type", "")
++            if kind in ("response.output_text.delta", "response.text.delta",
++                        "response.output_audio_transcript.delta", "response.audio_transcript.delta"):
++                yield LiveEvent("transcript_out", text=ev.get("delta", ""))
++            elif kind in ("response.output_audio.delta", "response.audio.delta"):
++                try:
++                    yield LiveEvent("audio_out", audio=base64.b64decode(ev.get("delta", "")))
++                except Exception:
++                    pass
++            elif kind == "conversation.item.input_audio_transcription.delta":
++                # The Qianwen gateway names the partial field "text" here,
++                # while OpenAI's event uses "delta".
++                yield LiveEvent("transcript_in", text=ev.get("text", ev.get("delta", "")))
++            elif kind == "conversation.item.input_audio_transcription.completed":
++                yield LiveEvent("transcript_in", text=ev.get("transcript", ""), final=True)
++            elif kind == "input_audio_buffer.speech_started":
++                yield LiveEvent("activity", active=True)
++            elif kind == "input_audio_buffer.speech_stopped":
++                yield LiveEvent("activity", active=False)
++            elif kind == "response.function_call_arguments.done":
++                try:
++                    args = json.loads(ev.get("arguments") or "{}")
++                except ValueError:
++                    args = {"_raw": ev.get("arguments")}
++                yield LiveEvent(
++                    "tool_call",
++                    call_id=ev.get("call_id", ""),
++                    name=ev.get("name", ""),
++                    args=args,
++                )
++            elif kind == "response.done":
++                resp = ev.get("response") or {}
++                if resp.get("status") == "cancelled":
++                    yield LiveEvent("interrupted")
++                if resp.get("usage"):
++                    yield LiveEvent("usage", usage=usage_from(resp["usage"]))
++                yield LiveEvent("turn_complete")
++            elif kind == "error":
++                err = ev.get("error") or {}
++                if isinstance(err, dict):
++                    text = str(err.get("code") or err.get("message") or "error")
++                else:
++                    text = str(err)
++                yield LiveEvent("error", text=text)
+ 
+ 
+ def create(model: str, config, **kw) -> QwenOmniBackend:

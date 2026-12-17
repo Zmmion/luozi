@@ -1,0 +1,2776 @@
+{
+  "schema_version": "1.0",
+  "name": "luozi_synth_grounding",
+  "description": "落子 v2.0 合成离线 GUI grounding 基准：6 张 1024x640 中英混合界面（浅色/深色、网页/桌面/弹窗），目标框在绘制时同步登记。",
+  "seed": 20261217,
+  "image_size": [
+    1024,
+    640
+  ],
+  "bbox_format": "xywh",
+  "coordinate_space": "pixel; origin top-left; x right, y down; canvas [0,1024] x [0,640]; bbox=[x,y,w,h], bbox_xyxy=[x0,y0,x1,y1]",
+  "center_hit_radius_px_suggested": 16,
+  "dataset_role": "synthetic_offline_benchmark",
+  "contains_real_screenshots": false,
+  "contains_pii": false,
+  "deterministic": true,
+  "generator": "experiments/make_synth_benchmark.py",
+  "generator_version": "1.0.0",
+  "stats": {
+    "images": 6,
+    "targets": 76,
+    "icon_only": 27,
+    "has_text_false": 29,
+    "has_text_true": 47,
+    "kinds": {
+      "button": 9,
+      "checkbox": 1,
+      "dropdown": 1,
+      "icon_label": 7,
+      "icon_only": 27,
+      "input": 5,
+      "tab": 2,
+      "text_link": 22,
+      "toggle": 2
+    },
+    "themes": {
+      "dark": 3,
+      "light": 3
+    },
+    "targets_per_image": {
+      "light_web_article": 17,
+      "dark_web_console": 14,
+      "light_desktop_files": 17,
+      "dark_web_settings": 14,
+      "light_web_login": 10,
+      "dark_web_modal": 4
+    },
+    "icon_only_per_image": {
+      "light_web_article": 6,
+      "dark_web_console": 6,
+      "light_desktop_files": 8,
+      "dark_web_settings": 2,
+      "light_web_login": 4,
+      "dark_web_modal": 1
+    },
+    "styles": [
+      "web_article",
+      "web_console_dashboard",
+      "desktop_window",
+      "web_settings",
+      "web_login",
+      "web_modal"
+    ]
+  },
+  "images": [
+    {
+      "id": "light_web_article",
+      "file": "light_web_article.png",
+      "title": "晨光日报 · 科技频道",
+      "style": "web_article",
+      "theme": "light",
+      "description": "浅色新闻门户：顶部导航/搜索、正文阅读区、文章操作栏、热门推荐侧栏",
+      "width": 1024,
+      "height": 640,
+      "sha256": "7ed4a06c9ee9dbecd9b7ef5cd4b8990a758fa4f1c06ac454750bcc8601d17b9b",
+      "target_count": 17
+    },
+    {
+      "id": "dark_web_console",
+      "file": "dark_web_console.png",
+      "title": "流星监控台 · Meteor Ops",
+      "style": "web_console_dashboard",
+      "theme": "dark",
+      "description": "深色运维监控台：左侧图标导航栏、顶部搜索/刷新/通知、标签页、筛选与导出按钮、告警列表链接",
+      "width": 1024,
+      "height": 640,
+      "sha256": "9d999ff56729cc10b3b42165b3f55fa0a9a1eaec975a6f0a3985ef82b8fbf6cb",
+      "target_count": 14
+    },
+    {
+      "id": "light_desktop_files",
+      "file": "light_desktop_files.png",
+      "title": "桌面 · 文件资源管理器",
+      "style": "desktop_window",
+      "theme": "light",
+      "description": "浅色桌面：壁纸、桌面图标、任务栏 + 文件资源管理器窗口（标题栏/工具栏图标、侧栏链接、文件行、新建按钮）",
+      "width": 1024,
+      "height": 640,
+      "sha256": "d2062666da67fab6522780c23eebeace42658db56eec1396d16df2ffef8d22a9",
+      "target_count": 17
+    },
+    {
+      "id": "dark_web_settings",
+      "file": "dark_web_settings.png",
+      "title": "设置中心 · Preferences",
+      "style": "web_settings",
+      "theme": "dark",
+      "description": "深色设置页：返回/搜索图标、左侧设置导航链接、输入框、下拉框、两个开关、保存/退出按钮、更新日志链接",
+      "width": 1024,
+      "height": 640,
+      "sha256": "6a9edaee09b6b65556ebbf41b287c83529500931332d72c8bfbe477d8a58cb01",
+      "target_count": 14
+    },
+    {
+      "id": "light_web_login",
+      "file": "light_web_login.png",
+      "title": "落子 · 登录",
+      "style": "web_login",
+      "theme": "light",
+      "description": "浅色登录页：居中登录卡片、两个输入框、眼睛图标、记住我复选框、忘记密码/立即注册链接、登录按钮、三个第三方图标按钮",
+      "width": 1024,
+      "height": 640,
+      "sha256": "8ed530bf2d97c3b5618ca6c5453bc3d43560f2b37a946a114cd77a016c17a734",
+      "target_count": 10
+    },
+    {
+      "id": "dark_web_modal",
+      "file": "dark_web_modal.png",
+      "title": "云盘 Pro · 升级确认弹窗",
+      "style": "web_modal",
+      "theme": "dark",
+      "description": "深色云盘定价页 + 居中升级确认弹窗；背景页面被遮罩压暗且不标注，仅标注弹窗内的关闭图标、套餐详情链接与两个按钮",
+      "width": 1024,
+      "height": 640,
+      "sha256": "9d384729693a0cfe0944e72aa1b2a6088bbbad3a79a4d222d32d9557469d2780",
+      "target_count": 4
+    }
+  ],
+  "targets": [
+    {
+      "id": "light_web_article__nav_finance",
+      "image_id": "light_web_article",
+      "image": "light_web_article.png",
+      "instruction": "点击顶部导航栏中的「财经」链接",
+      "target": "财经",
+      "kind": "text_link",
+      "bbox": [
+        238,
+        22,
+        56,
+        30
+      ],
+      "bbox_xyxy": [
+        238,
+        22,
+        294,
+        52
+      ],
+      "center": [
+        266.0,
+        37.0
+      ],
+      "has_text": true,
+      "text": "财经",
+      "icon": null,
+      "container": "top_nav",
+      "aliases": [
+        "财经",
+        "Finance"
+      ],
+      "language": "zh"
+    },
+    {
+      "id": "light_web_article__nav_tech",
+      "image_id": "light_web_article",
+      "image": "light_web_article.png",
+      "instruction": "点击顶部导航栏中的「科技」链接",
+      "target": "科技",
+      "kind": "text_link",
+      "bbox": [
+        304,
+        24,
+        56,
+        30
+      ],
+      "bbox_xyxy": [
+        304,
+        24,
+        360,
+        54
+      ],
+      "center": [
+        332.0,
+        39.0
+      ],
+      "has_text": true,
+      "text": "科技",
+      "icon": null,
+      "container": "top_nav",
+      "aliases": [
+        "科技",
+        "Tech"
+      ],
+      "language": "zh"
+    },
+    {
+      "id": "light_web_article__nav_home",
+      "image_id": "light_web_article",
+      "image": "light_web_article.png",
+      "instruction": "点击顶部导航栏中的「首页」链接",
+      "target": "首页",
+      "kind": "text_link",
+      "bbox": [
+        370,
+        25,
+        56,
+        30
+      ],
+      "bbox_xyxy": [
+        370,
+        25,
+        426,
+        55
+      ],
+      "center": [
+        398.0,
+        40.0
+      ],
+      "has_text": true,
+      "text": "首页",
+      "icon": null,
+      "container": "top_nav",
+      "aliases": [
+        "首页",
+        "Home"
+      ],
+      "language": "zh"
+    },
+    {
+      "id": "light_web_article__search_input",
+      "image_id": "light_web_article",
+      "image": "light_web_article.png",
+      "instruction": "在顶部搜索框中输入要搜索的文章关键词",
+      "target": "搜索文章、作者或话题",
+      "kind": "input",
+      "bbox": [
+        609,
+        18,
+        228,
+        36
+      ],
+      "bbox_xyxy": [
+        609,
+        18,
+        837,
+        54
+      ],
+      "center": [
+        723.0,
+        36.0
+      ],
+      "has_text": true,
+      "text": "搜索文章、作者或话题",
+      "icon": "search",
+      "container": "top_nav",
+      "aliases": [
+        "搜索框",
+        "搜索文章",
+        "search box"
+      ],
+      "language": "zh"
+    },
+    {
+      "id": "light_web_article__search_button",
+      "image_id": "light_web_article",
+      "image": "light_web_article.png",
+      "instruction": "点击顶部搜索框右侧的放大镜图标，提交搜索",
+      "target": "搜索按钮（放大镜图标）",
+      "kind": "icon_only",
+      "bbox": [
+        847,
+        18,
+        38,
+        38
+      ],
+      "bbox_xyxy": [
+        847,
+        18,
+        885,
+        56
+      ],
+      "center": [
+        866.0,
+        37.0
+      ],
+      "has_text": false,
+      "text": null,
+      "icon": "search",
+      "container": "top_nav",
+      "aliases": [
+        "搜索",
+        "搜索按钮",
+        "search",
+        "magnifier"
+      ],
+      "language": "zh"
+    },
+    {
+      "id": "light_web_article__bell_button",
+      "image_id": "light_web_article",
+      "image": "light_web_article.png",
+      "instruction": "点击右上角的铃铛图标，查看消息通知",
+      "target": "通知按钮（铃铛图标）",
+      "kind": "icon_only",
+      "bbox": [
+        916,
+        17,
+        40,
+        40
+      ],
+      "bbox_xyxy": [
+        916,
+        17,
+        956,
+        57
+      ],
+      "center": [
+        936.0,
+        37.0
+      ],
+      "has_text": false,
+      "text": null,
+      "icon": "bell",
+      "container": "top_nav",
+      "aliases": [
+        "通知",
+        "铃铛",
+        "bell",
+        "notifications"
+      ],
+      "language": "zh"
+    },
+    {
+      "id": "light_web_article__user_button",
+      "image_id": "light_web_article",
+      "image": "light_web_article.png",
+      "instruction": "点击右上角的人物头像图标，打开个人中心",
+      "target": "个人中心（用户头像图标）",
+      "kind": "icon_only",
+      "bbox": [
+        966,
+        17,
+        40,
+        40
+      ],
+      "bbox_xyxy": [
+        966,
+        17,
+        1006,
+        57
+      ],
+      "center": [
+        986.0,
+        37.0
+      ],
+      "has_text": false,
+      "text": null,
+      "icon": "user",
+      "container": "top_nav",
+      "aliases": [
+        "头像",
+        "个人中心",
+        "user",
+        "avatar",
+        "profile"
+      ],
+      "language": "zh"
+    },
+    {
+      "id": "light_web_article__inline_link",
+      "image_id": "light_web_article",
+      "image": "light_web_article.png",
+      "instruction": "点击文章正文中的「查看完整评测报告」链接",
+      "target": "查看完整评测报告",
+      "kind": "text_link",
+      "bbox": [
+        150,
+        482,
+        138,
+        32
+      ],
+      "bbox_xyxy": [
+        150,
+        482,
+        288,
+        514
+      ],
+      "center": [
+        219.0,
+        498.0
+      ],
+      "has_text": true,
+      "text": "查看完整评测报告",
+      "icon": null,
+      "container": "article_body",
+      "aliases": [
+        "查看完整评测报告",
+        "评测报告",
+        "full report"
+      ],
+      "language": "zh"
+    },
+    {
+      "id": "light_web_article__action_star",
+      "image_id": "light_web_article",
+      "image": "light_web_article.png",
+      "instruction": "点击文章底部的「收藏」按钮（左侧带星形图标）",
+      "target": "收藏",
+      "kind": "icon_label",
+      "bbox": [
+        72,
+        532,
+        100,
+        44
+      ],
+      "bbox_xyxy": [
+        72,
+        532,
+        172,
+        576
+      ],
+      "center": [
+        122.0,
+        554.0
+      ],
+      "has_text": true,
+      "text": "收藏",
+      "icon": "star",
+      "container": "article_actions",
+      "aliases": [
+        "收藏",
+        "星标",
+        "favorite",
+        "bookmark"
+      ],
+      "language": "zh"
+    },
+    {
+      "id": "light_web_article__action_share",
+      "image_id": "light_web_article",
+      "image": "light_web_article.png",
+      "instruction": "点击文章底部的「分享」按钮（左侧带分享图标）",
+      "target": "分享",
+      "kind": "icon_label",
+      "bbox": [
+        184,
+        532,
+        100,
+        44
+      ],
+      "bbox_xyxy": [
+        184,
+        532,
+        284,
+        576
+      ],
+      "center": [
+        234.0,
+        554.0
+      ],
+      "has_text": true,
+      "text": "分享",
+      "icon": "share",
+      "container": "article_actions",
+      "aliases": [
+        "分享",
+        "share"
+      ],
+      "language": "zh"
+    },
+    {
+      "id": "light_web_article__action_like",
+      "image_id": "light_web_article",
+      "image": "light_web_article.png",
+      "instruction": "点击文章底部的爱心图标，为文章点赞",
+      "target": "点赞（爱心图标）",
+      "kind": "icon_only",
+      "bbox": [
+        518,
+        534,
+        40,
+        40
+      ],
+      "bbox_xyxy": [
+        518,
+        534,
+        558,
+        574
+      ],
+      "center": [
+        538.0,
+        554.0
+      ],
+      "has_text": false,
+      "text": null,
+      "icon": "heart",
+      "container": "article_actions",
+      "aliases": [
+        "点赞",
+        "爱心",
+        "like",
+        "heart"
+      ],
+      "language": "zh"
+    },
+    {
+      "id": "light_web_article__action_comment",
+      "image_id": "light_web_article",
+      "image": "light_web_article.png",
+      "instruction": "点击文章底部的评论气泡图标，查看评论区",
+      "target": "评论（气泡图标）",
+      "kind": "icon_only",
+      "bbox": [
+        570,
+        534,
+        40,
+        40
+      ],
+      "bbox_xyxy": [
+        570,
+        534,
+        610,
+        574
+      ],
+      "center": [
+        590.0,
+        554.0
+      ],
+      "has_text": false,
+      "text": null,
+      "icon": "message",
+      "container": "article_actions",
+      "aliases": [
+        "评论",
+        "气泡",
+        "comment",
+        "message"
+      ],
+      "language": "zh"
+    },
+    {
+      "id": "light_web_article__action_more",
+      "image_id": "light_web_article",
+      "image": "light_web_article.png",
+      "instruction": "点击文章底部的三个点图标，打开更多操作菜单",
+      "target": "更多操作（三个点图标）",
+      "kind": "icon_only",
+      "bbox": [
+        622,
+        534,
+        40,
+        40
+      ],
+      "bbox_xyxy": [
+        622,
+        534,
+        662,
+        574
+      ],
+      "center": [
+        642.0,
+        554.0
+      ],
+      "has_text": false,
+      "text": null,
+      "icon": "dots",
+      "container": "article_actions",
+      "aliases": [
+        "更多",
+        "三个点",
+        "more",
+        "ellipsis"
+      ],
+      "language": "zh"
+    },
+    {
+      "id": "light_web_article__hot_workplace",
+      "image_id": "light_web_article",
+      "image": "light_web_article.png",
+      "instruction": "点击右侧「热门推荐」中的「AI 助手走进办公室」链接",
+      "target": "AI 助手走进办公室",
+      "kind": "text_link",
+      "bbox": [
+        760,
+        170,
+        208,
+        36
+      ],
+      "bbox_xyxy": [
+        760,
+        170,
+        968,
+        206
+      ],
+      "center": [
+        864.0,
+        188.0
+      ],
+      "has_text": true,
+      "text": "AI 助手走进办公室",
+      "icon": null,
+      "container": "sidebar",
+      "aliases": [
+        "AI 助手走进办公室",
+        "AI assistant in office"
+      ],
+      "language": "zh"
+    },
+    {
+      "id": "light_web_article__hot_battery",
+      "image_id": "light_web_article",
+      "image": "light_web_article.png",
+      "instruction": "点击右侧「热门推荐」中的「固态电池量产提速」链接",
+      "target": "固态电池量产提速",
+      "kind": "text_link",
+      "bbox": [
+        760,
+        226,
+        208,
+        36
+      ],
+      "bbox_xyxy": [
+        760,
+        226,
+        968,
+        262
+      ],
+      "center": [
+        864.0,
+        244.0
+      ],
+      "has_text": true,
+      "text": "固态电池量产提速",
+      "icon": null,
+      "container": "sidebar",
+      "aliases": [
+        "固态电池量产提速",
+        "solid-state battery"
+      ],
+      "language": "zh"
+    },
+    {
+      "id": "light_web_article__hot_opensource",
+      "image_id": "light_web_article",
+      "image": "light_web_article.png",
+      "instruction": "点击右侧「热门推荐」中的「开源模型生态观察」链接",
+      "target": "开源模型生态观察",
+      "kind": "text_link",
+      "bbox": [
+        760,
+        282,
+        208,
+        36
+      ],
+      "bbox_xyxy": [
+        760,
+        282,
+        968,
+        318
+      ],
+      "center": [
+        864.0,
+        300.0
+      ],
+      "has_text": true,
+      "text": "开源模型生态观察",
+      "icon": null,
+      "container": "sidebar",
+      "aliases": [
+        "开源模型生态观察",
+        "open-source models"
+      ],
+      "language": "zh"
+    },
+    {
+      "id": "light_web_article__subscribe_button",
+      "image_id": "light_web_article",
+      "image": "light_web_article.png",
+      "instruction": "点击侧栏底部的「订阅周刊」按钮，订阅每周精选",
+      "target": "订阅周刊",
+      "kind": "button",
+      "bbox": [
+        760,
+        506,
+        200,
+        46
+      ],
+      "bbox_xyxy": [
+        760,
+        506,
+        960,
+        552
+      ],
+      "center": [
+        860.0,
+        529.0
+      ],
+      "has_text": true,
+      "text": "订阅周刊",
+      "icon": null,
+      "container": "sidebar",
+      "aliases": [
+        "订阅周刊",
+        "subscribe",
+        "newsletter"
+      ],
+      "language": "zh"
+    },
+    {
+      "id": "dark_web_console__rail_home",
+      "image_id": "dark_web_console",
+      "image": "dark_web_console.png",
+      "instruction": "点击左侧导航栏的主页图标，回到服务概览",
+      "target": "首页图标",
+      "kind": "icon_only",
+      "bbox": [
+        17,
+        106,
+        44,
+        44
+      ],
+      "bbox_xyxy": [
+        17,
+        106,
+        61,
+        150
+      ],
+      "center": [
+        39.0,
+        128.0
+      ],
+      "has_text": false,
+      "text": null,
+      "icon": "home",
+      "container": "sidebar",
+      "aliases": [
+        "首页",
+        "主页",
+        "home"
+      ],
+      "language": "zh"
+    },
+    {
+      "id": "dark_web_console__rail_chart",
+      "image_id": "dark_web_console",
+      "image": "dark_web_console.png",
+      "instruction": "点击左侧导航栏的柱状图图标，查看指标监控",
+      "target": "指标图表图标",
+      "kind": "icon_only",
+      "bbox": [
+        17,
+        164,
+        44,
+        44
+      ],
+      "bbox_xyxy": [
+        17,
+        164,
+        61,
+        208
+      ],
+      "center": [
+        39.0,
+        186.0
+      ],
+      "has_text": false,
+      "text": null,
+      "icon": "bar_chart",
+      "container": "sidebar",
+      "aliases": [
+        "指标",
+        "图表",
+        "监控",
+        "chart",
+        "metrics"
+      ],
+      "language": "zh"
+    },
+    {
+      "id": "dark_web_console__rail_settings",
+      "image_id": "dark_web_console",
+      "image": "dark_web_console.png",
+      "instruction": "Click the gear icon in the left navigation rail to open settings",
+      "target": "设置图标",
+      "kind": "icon_only",
+      "bbox": [
+        17,
+        218,
+        44,
+        44
+      ],
+      "bbox_xyxy": [
+        17,
+        218,
+        61,
+        262
+      ],
+      "center": [
+        39.0,
+        240.0
+      ],
+      "has_text": false,
+      "text": null,
+      "icon": "gear",
+      "container": "sidebar",
+      "aliases": [
+        "设置",
+        "齿轮",
+        "settings",
+        "gear"
+      ],
+      "language": "en"
+    },
+    {
+      "id": "dark_web_console__rail_user",
+      "image_id": "dark_web_console",
+      "image": "dark_web_console.png",
+      "instruction": "点击左侧导航栏的人物图标，打开账户与团队管理",
+      "target": "用户图标",
+      "kind": "icon_only",
+      "bbox": [
+        17,
+        274,
+        44,
+        44
+      ],
+      "bbox_xyxy": [
+        17,
+        274,
+        61,
+        318
+      ],
+      "center": [
+        39.0,
+        296.0
+      ],
+      "has_text": false,
+      "text": null,
+      "icon": "user",
+      "container": "sidebar",
+      "aliases": [
+        "用户",
+        "账户",
+        "团队",
+        "user",
+        "account"
+      ],
+      "language": "zh"
+    },
+    {
+      "id": "dark_web_console__search_input",
+      "image_id": "dark_web_console",
+      "image": "dark_web_console.png",
+      "instruction": "在顶部搜索框中输入服务名、指标或告警关键词",
+      "target": "搜索服务、指标或告警",
+      "kind": "input",
+      "bbox": [
+        337,
+        16,
+        248,
+        38
+      ],
+      "bbox_xyxy": [
+        337,
+        16,
+        585,
+        54
+      ],
+      "center": [
+        461.0,
+        35.0
+      ],
+      "has_text": true,
+      "text": "搜索服务、指标或告警…",
+      "icon": "search",
+      "container": "top_bar",
+      "aliases": [
+        "搜索框",
+        "搜索服务",
+        "search"
+      ],
+      "language": "zh"
+    },
+    {
+      "id": "dark_web_console__refresh_button",
+      "image_id": "dark_web_console",
+      "image": "dark_web_console.png",
+      "instruction": "Click the refresh icon in the top bar to reload the latest metrics",
+      "target": "刷新按钮（环形箭头图标）",
+      "kind": "icon_only",
+      "bbox": [
+        597,
+        15,
+        38,
+        38
+      ],
+      "bbox_xyxy": [
+        597,
+        15,
+        635,
+        53
+      ],
+      "center": [
+        616.0,
+        34.0
+      ],
+      "has_text": false,
+      "text": null,
+      "icon": "refresh",
+      "container": "top_bar",
+      "aliases": [
+        "刷新",
+        "重新加载",
+        "refresh",
+        "reload"
+      ],
+      "language": "en"
+    },
+    {
+      "id": "dark_web_console__bell_button",
+      "image_id": "dark_web_console",
+      "image": "dark_web_console.png",
+      "instruction": "点击右上角的通知铃铛图标，查看未读告警提醒",
+      "target": "通知按钮（铃铛图标）",
+      "kind": "icon_only",
+      "bbox": [
+        645,
+        15,
+        38,
+        38
+      ],
+      "bbox_xyxy": [
+        645,
+        15,
+        683,
+        53
+      ],
+      "center": [
+        664.0,
+        34.0
+      ],
+      "has_text": false,
+      "text": null,
+      "icon": "bell",
+      "container": "top_bar",
+      "aliases": [
+        "通知",
+        "铃铛",
+        "未读提醒",
+        "bell",
+        "notifications"
+      ],
+      "language": "zh"
+    },
+    {
+      "id": "dark_web_console__tab_overview",
+      "image_id": "dark_web_console",
+      "image": "dark_web_console.png",
+      "instruction": "点击「概览」标签页，查看整体运行状态",
+      "target": "概览",
+      "kind": "tab",
+      "bbox": [
+        838,
+        92,
+        74,
+        38
+      ],
+      "bbox_xyxy": [
+        838,
+        92,
+        912,
+        130
+      ],
+      "center": [
+        875.0,
+        111.0
+      ],
+      "has_text": true,
+      "text": "概览",
+      "icon": null,
+      "container": "tabs",
+      "aliases": [
+        "概览",
+        "overview"
+      ],
+      "language": "zh"
+    },
+    {
+      "id": "dark_web_console__tab_alerts",
+      "image_id": "dark_web_console",
+      "image": "dark_web_console.png",
+      "instruction": "点击「告警」标签页，查看全部告警事件",
+      "target": "告警",
+      "kind": "tab",
+      "bbox": [
+        918,
+        92,
+        74,
+        38
+      ],
+      "bbox_xyxy": [
+        918,
+        92,
+        992,
+        130
+      ],
+      "center": [
+        955.0,
+        111.0
+      ],
+      "has_text": true,
+      "text": "告警",
+      "icon": null,
+      "container": "tabs",
+      "aliases": [
+        "告警",
+        "alerts"
+      ],
+      "language": "zh"
+    },
+    {
+      "id": "dark_web_console__filter_button",
+      "image_id": "dark_web_console",
+      "image": "dark_web_console.png",
+      "instruction": "点击告警列表右上角的「最近 24 小时」筛选按钮，切换统计时间范围",
+      "target": "最近 24 小时",
+      "kind": "button",
+      "bbox": [
+        692,
+        282,
+        154,
+        38
+      ],
+      "bbox_xyxy": [
+        692,
+        282,
+        846,
+        320
+      ],
+      "center": [
+        769.0,
+        301.0
+      ],
+      "has_text": true,
+      "text": "最近 24 小时",
+      "icon": "sliders",
+      "container": "alert_panel",
+      "aliases": [
+        "筛选",
+        "时间范围",
+        "最近24小时",
+        "filter",
+        "time range"
+      ],
+      "language": "zh"
+    },
+    {
+      "id": "dark_web_console__export_button",
+      "image_id": "dark_web_console",
+      "image": "dark_web_console.png",
+      "instruction": "Click the 导出报表 button to export the current alert report as CSV",
+      "target": "导出报表",
+      "kind": "button",
+      "bbox": [
+        858,
+        282,
+        110,
+        38
+      ],
+      "bbox_xyxy": [
+        858,
+        282,
+        968,
+        320
+      ],
+      "center": [
+        913.0,
+        301.0
+      ],
+      "has_text": true,
+      "text": "导出报表",
+      "icon": "download",
+      "container": "alert_panel",
+      "aliases": [
+        "导出",
+        "下载报表",
+        "export",
+        "download report"
+      ],
+      "language": "en"
+    },
+    {
+      "id": "dark_web_console__alert_link_1",
+      "image_id": "dark_web_console",
+      "image": "dark_web_console.png",
+      "instruction": "在「最近告警」列表中，点击第 1 条告警（支付网关）的「查看」链接",
+      "target": "查看",
+      "kind": "text_link",
+      "bbox": [
+        900,
+        366,
+        58,
+        32
+      ],
+      "bbox_xyxy": [
+        900,
+        366,
+        958,
+        398
+      ],
+      "center": [
+        929.0,
+        382.0
+      ],
+      "has_text": true,
+      "text": "查看",
+      "icon": null,
+      "container": "alert_list",
+      "aliases": [
+        "查看",
+        "支付网关",
+        "view",
+        "details"
+      ],
+      "language": "zh"
+    },
+    {
+      "id": "dark_web_console__alert_link_2",
+      "image_id": "dark_web_console",
+      "image": "dark_web_console.png",
+      "instruction": "在「最近告警」列表中，点击第 2 条告警（对象存储）的「查看」链接",
+      "target": "查看",
+      "kind": "text_link",
+      "bbox": [
+        900,
+        410,
+        58,
+        32
+      ],
+      "bbox_xyxy": [
+        900,
+        410,
+        958,
+        442
+      ],
+      "center": [
+        929.0,
+        426.0
+      ],
+      "has_text": true,
+      "text": "查看",
+      "icon": null,
+      "container": "alert_list",
+      "aliases": [
+        "查看",
+        "对象存储",
+        "view",
+        "details"
+      ],
+      "language": "zh"
+    },
+    {
+      "id": "dark_web_console__alert_link_3",
+      "image_id": "dark_web_console",
+      "image": "dark_web_console.png",
+      "instruction": "在「最近告警」列表中，点击第 3 条告警（语音网关）的「查看」链接",
+      "target": "查看",
+      "kind": "text_link",
+      "bbox": [
+        900,
+        454,
+        58,
+        32
+      ],
+      "bbox_xyxy": [
+        900,
+        454,
+        958,
+        486
+      ],
+      "center": [
+        929.0,
+        470.0
+      ],
+      "has_text": true,
+      "text": "查看",
+      "icon": null,
+      "container": "alert_list",
+      "aliases": [
+        "查看",
+        "语音网关",
+        "view",
+        "details"
+      ],
+      "language": "zh"
+    },
+    {
+      "id": "light_desktop_files__desktop_projects",
+      "image_id": "light_desktop_files",
+      "image": "light_desktop_files.png",
+      "instruction": "双击桌面左侧的「项目资料」文件夹图标，打开该项目目录",
+      "target": "项目资料",
+      "kind": "icon_label",
+      "bbox": [
+        32,
+        42,
+        98,
+        96
+      ],
+      "bbox_xyxy": [
+        32,
+        42,
+        130,
+        138
+      ],
+      "center": [
+        81.0,
+        90.0
+      ],
+      "has_text": true,
+      "text": "项目资料",
+      "icon": "folder",
+      "container": "desktop",
+      "aliases": [
+        "项目资料",
+        "文件夹",
+        "projects",
+        "folder"
+      ],
+      "language": "zh"
+    },
+    {
+      "id": "light_desktop_files__desktop_design",
+      "image_id": "light_desktop_files",
+      "image": "light_desktop_files.png",
+      "instruction": "双击桌面左侧的「设计稿」图片图标，查看界面设计稿",
+      "target": "设计稿",
+      "kind": "icon_label",
+      "bbox": [
+        32,
+        156,
+        98,
+        96
+      ],
+      "bbox_xyxy": [
+        32,
+        156,
+        130,
+        252
+      ],
+      "center": [
+        81.0,
+        204.0
+      ],
+      "has_text": true,
+      "text": "设计稿",
+      "icon": "image",
+      "container": "desktop",
+      "aliases": [
+        "设计稿",
+        "图片",
+        "design",
+        "images"
+      ],
+      "language": "zh"
+    },
+    {
+      "id": "light_desktop_files__desktop_trash",
+      "image_id": "light_desktop_files",
+      "image": "light_desktop_files.png",
+      "instruction": "双击桌面左侧的「回收站」图标，清空已删除的文件",
+      "target": "回收站",
+      "kind": "icon_label",
+      "bbox": [
+        32,
+        274,
+        98,
+        96
+      ],
+      "bbox_xyxy": [
+        32,
+        274,
+        130,
+        370
+      ],
+      "center": [
+        81.0,
+        322.0
+      ],
+      "has_text": true,
+      "text": "回收站",
+      "icon": "trash",
+      "container": "desktop",
+      "aliases": [
+        "回收站",
+        "垃圾桶",
+        "trash",
+        "recycle bin"
+      ],
+      "language": "zh"
+    },
+    {
+      "id": "light_desktop_files__task_home",
+      "image_id": "light_desktop_files",
+      "image": "light_desktop_files.png",
+      "instruction": "点击底部任务栏的主页图标，打开开始菜单",
+      "target": "开始菜单（主页图标）",
+      "kind": "icon_only",
+      "bbox": [
+        405,
+        595,
+        40,
+        40
+      ],
+      "bbox_xyxy": [
+        405,
+        595,
+        445,
+        635
+      ],
+      "center": [
+        425.0,
+        615.0
+      ],
+      "has_text": false,
+      "text": null,
+      "icon": "home",
+      "container": "taskbar",
+      "aliases": [
+        "开始",
+        "主页",
+        "start",
+        "home"
+      ],
+      "language": "zh"
+    },
+    {
+      "id": "light_desktop_files__task_browser",
+      "image_id": "light_desktop_files",
+      "image": "light_desktop_files.png",
+      "instruction": "点击底部任务栏的地球图标，打开浏览器",
+      "target": "浏览器（地球图标）",
+      "kind": "icon_only",
+      "bbox": [
+        463,
+        595,
+        40,
+        40
+      ],
+      "bbox_xyxy": [
+        463,
+        595,
+        503,
+        635
+      ],
+      "center": [
+        483.0,
+        615.0
+      ],
+      "has_text": false,
+      "text": null,
+      "icon": "globe",
+      "container": "taskbar",
+      "aliases": [
+        "浏览器",
+        "地球",
+        "browser",
+        "globe"
+      ],
+      "language": "zh"
+    },
+    {
+      "id": "light_desktop_files__task_settings",
+      "image_id": "light_desktop_files",
+      "image": "light_desktop_files.png",
+      "instruction": "点击底部任务栏的齿轮图标，打开系统设置",
+      "target": "系统设置（齿轮图标）",
+      "kind": "icon_only",
+      "bbox": [
+        521,
+        595,
+        40,
+        40
+      ],
+      "bbox_xyxy": [
+        521,
+        595,
+        561,
+        635
+      ],
+      "center": [
+        541.0,
+        615.0
+      ],
+      "has_text": false,
+      "text": null,
+      "icon": "gear",
+      "container": "taskbar",
+      "aliases": [
+        "设置",
+        "齿轮",
+        "settings",
+        "gear"
+      ],
+      "language": "zh"
+    },
+    {
+      "id": "light_desktop_files__task_mail",
+      "image_id": "light_desktop_files",
+      "image": "light_desktop_files.png",
+      "instruction": "点击底部任务栏的信封图标，打开邮件应用",
+      "target": "邮件（信封图标）",
+      "kind": "icon_only",
+      "bbox": [
+        579,
+        595,
+        40,
+        40
+      ],
+      "bbox_xyxy": [
+        579,
+        595,
+        619,
+        635
+      ],
+      "center": [
+        599.0,
+        615.0
+      ],
+      "has_text": false,
+      "text": null,
+      "icon": "mail",
+      "container": "taskbar",
+      "aliases": [
+        "邮件",
+        "信封",
+        "mail",
+        "email"
+      ],
+      "language": "zh"
+    },
+    {
+      "id": "light_desktop_files__title_search",
+      "image_id": "light_desktop_files",
+      "image": "light_desktop_files.png",
+      "instruction": "点击窗口右上角的放大镜图标，搜索文件",
+      "target": "标题栏搜索图标",
+      "kind": "icon_only",
+      "bbox": [
+        896,
+        51,
+        34,
+        34
+      ],
+      "bbox_xyxy": [
+        896,
+        51,
+        930,
+        85
+      ],
+      "center": [
+        913.0,
+        68.0
+      ],
+      "has_text": false,
+      "text": null,
+      "icon": "search",
+      "container": "window_titlebar",
+      "aliases": [
+        "搜索",
+        "放大镜",
+        "search"
+      ],
+      "language": "zh"
+    },
+    {
+      "id": "light_desktop_files__title_close",
+      "image_id": "light_desktop_files",
+      "image": "light_desktop_files.png",
+      "instruction": "点击窗口右上角的 × 图标，关闭文件资源管理器窗口",
+      "target": "关闭窗口按钮（× 图标）",
+      "kind": "icon_only",
+      "bbox": [
+        940,
+        51,
+        34,
+        34
+      ],
+      "bbox_xyxy": [
+        940,
+        51,
+        974,
+        85
+      ],
+      "center": [
+        957.0,
+        68.0
+      ],
+      "has_text": false,
+      "text": null,
+      "icon": "close",
+      "container": "window_titlebar",
+      "aliases": [
+        "关闭",
+        "叉号",
+        "close",
+        "×"
+      ],
+      "language": "zh"
+    },
+    {
+      "id": "light_desktop_files__toolbar_back",
+      "image_id": "light_desktop_files",
+      "image": "light_desktop_files.png",
+      "instruction": "点击工具栏左侧的返回箭头，回到上一个文件夹",
+      "target": "返回按钮（左箭头图标）",
+      "kind": "icon_only",
+      "bbox": [
+        186,
+        102,
+        36,
+        36
+      ],
+      "bbox_xyxy": [
+        186,
+        102,
+        222,
+        138
+      ],
+      "center": [
+        204.0,
+        120.0
+      ],
+      "has_text": false,
+      "text": null,
+      "icon": "arrow_left",
+      "container": "window_toolbar",
+      "aliases": [
+        "返回",
+        "后退",
+        "左箭头",
+        "back",
+        "arrow"
+      ],
+      "language": "zh"
+    },
+    {
+      "id": "light_desktop_files__toolbar_refresh",
+      "image_id": "light_desktop_files",
+      "image": "light_desktop_files.png",
+      "instruction": "Click the refresh icon in the toolbar to reload the file list",
+      "target": "刷新按钮（环形箭头图标）",
+      "kind": "icon_only",
+      "bbox": [
+        230,
+        102,
+        36,
+        36
+      ],
+      "bbox_xyxy": [
+        230,
+        102,
+        266,
+        138
+      ],
+      "center": [
+        248.0,
+        120.0
+      ],
+      "has_text": false,
+      "text": null,
+      "icon": "refresh",
+      "container": "window_toolbar",
+      "aliases": [
+        "刷新",
+        "重新加载",
+        "refresh",
+        "reload"
+      ],
+      "language": "en"
+    },
+    {
+      "id": "light_desktop_files__new_folder_button",
+      "image_id": "light_desktop_files",
+      "image": "light_desktop_files.png",
+      "instruction": "点击工具栏右侧的「新建文件夹」按钮，在当前位置创建文件夹",
+      "target": "新建文件夹",
+      "kind": "button",
+      "bbox": [
+        806,
+        100,
+        152,
+        36
+      ],
+      "bbox_xyxy": [
+        806,
+        100,
+        958,
+        136
+      ],
+      "center": [
+        882.0,
+        118.0
+      ],
+      "has_text": true,
+      "text": "新建文件夹",
+      "icon": "plus",
+      "container": "window_toolbar",
+      "aliases": [
+        "新建",
+        "新建文件夹",
+        "new folder",
+        "create"
+      ],
+      "language": "zh"
+    },
+    {
+      "id": "light_desktop_files__side_docs",
+      "image_id": "light_desktop_files",
+      "image": "light_desktop_files.png",
+      "instruction": "点击文件窗口左侧的「文档」链接，切换到文档目录",
+      "target": "文档",
+      "kind": "text_link",
+      "bbox": [
+        198,
+        196,
+        128,
+        38
+      ],
+      "bbox_xyxy": [
+        198,
+        196,
+        326,
+        234
+      ],
+      "center": [
+        262.0,
+        215.0
+      ],
+      "has_text": true,
+      "text": "文档",
+      "icon": "folder",
+      "container": "window_sidebar",
+      "aliases": [
+        "文档",
+        "documents",
+        "docs"
+      ],
+      "language": "zh"
+    },
+    {
+      "id": "light_desktop_files__side_pics",
+      "image_id": "light_desktop_files",
+      "image": "light_desktop_files.png",
+      "instruction": "点击文件窗口左侧的「图片」链接，切换到图片目录",
+      "target": "图片",
+      "kind": "text_link",
+      "bbox": [
+        198,
+        242,
+        128,
+        38
+      ],
+      "bbox_xyxy": [
+        198,
+        242,
+        326,
+        280
+      ],
+      "center": [
+        262.0,
+        261.0
+      ],
+      "has_text": true,
+      "text": "图片",
+      "icon": "image",
+      "container": "window_sidebar",
+      "aliases": [
+        "图片",
+        "pictures",
+        "photos"
+      ],
+      "language": "zh"
+    },
+    {
+      "id": "light_desktop_files__side_downloads",
+      "image_id": "light_desktop_files",
+      "image": "light_desktop_files.png",
+      "instruction": "点击文件窗口左侧的「下载」链接，切换到下载目录",
+      "target": "下载",
+      "kind": "text_link",
+      "bbox": [
+        198,
+        288,
+        128,
+        38
+      ],
+      "bbox_xyxy": [
+        198,
+        288,
+        326,
+        326
+      ],
+      "center": [
+        262.0,
+        307.0
+      ],
+      "has_text": true,
+      "text": "下载",
+      "icon": "download",
+      "container": "window_sidebar",
+      "aliases": [
+        "下载",
+        "downloads"
+      ],
+      "language": "zh"
+    },
+    {
+      "id": "light_desktop_files__file_report",
+      "image_id": "light_desktop_files",
+      "image": "light_desktop_files.png",
+      "instruction": "在文件列表中点击「季度报告.pdf」文件，选中或打开它",
+      "target": "季度报告.pdf",
+      "kind": "icon_label",
+      "bbox": [
+        366,
+        210,
+        230,
+        40
+      ],
+      "bbox_xyxy": [
+        366,
+        210,
+        596,
+        250
+      ],
+      "center": [
+        481.0,
+        230.0
+      ],
+      "has_text": true,
+      "text": "季度报告.pdf",
+      "icon": "file",
+      "container": "file_list",
+      "aliases": [
+        "季度报告.pdf",
+        "季度报告",
+        "report"
+      ],
+      "language": "zh"
+    },
+    {
+      "id": "light_desktop_files__file_budget",
+      "image_id": "light_desktop_files",
+      "image": "light_desktop_files.png",
+      "instruction": "在文件列表中点击「预算表.xlsx」文件，选中或打开它",
+      "target": "预算表.xlsx",
+      "kind": "icon_label",
+      "bbox": [
+        366,
+        262,
+        230,
+        40
+      ],
+      "bbox_xyxy": [
+        366,
+        262,
+        596,
+        302
+      ],
+      "center": [
+        481.0,
+        282.0
+      ],
+      "has_text": true,
+      "text": "预算表.xlsx",
+      "icon": "sheet",
+      "container": "file_list",
+      "aliases": [
+        "预算表.xlsx",
+        "预算表",
+        "budget"
+      ],
+      "language": "zh"
+    },
+    {
+      "id": "dark_web_settings__back_button",
+      "image_id": "dark_web_settings",
+      "image": "dark_web_settings.png",
+      "instruction": "点击左上角的返回箭头图标，返回上一页",
+      "target": "返回按钮（左箭头图标）",
+      "kind": "icon_only",
+      "bbox": [
+        32,
+        20,
+        40,
+        40
+      ],
+      "bbox_xyxy": [
+        32,
+        20,
+        72,
+        60
+      ],
+      "center": [
+        52.0,
+        40.0
+      ],
+      "has_text": false,
+      "text": null,
+      "icon": "arrow_left",
+      "container": "top_bar",
+      "aliases": [
+        "返回",
+        "后退",
+        "左箭头",
+        "back",
+        "arrow"
+      ],
+      "language": "zh"
+    },
+    {
+      "id": "dark_web_settings__search_button",
+      "image_id": "dark_web_settings",
+      "image": "dark_web_settings.png",
+      "instruction": "点击右上角的放大镜图标，搜索设置项",
+      "target": "搜索设置（放大镜图标）",
+      "kind": "icon_only",
+      "bbox": [
+        948,
+        20,
+        40,
+        40
+      ],
+      "bbox_xyxy": [
+        948,
+        20,
+        988,
+        60
+      ],
+      "center": [
+        968.0,
+        40.0
+      ],
+      "has_text": false,
+      "text": null,
+      "icon": "search",
+      "container": "top_bar",
+      "aliases": [
+        "搜索",
+        "放大镜",
+        "search",
+        "find setting"
+      ],
+      "language": "zh"
+    },
+    {
+      "id": "dark_web_settings__nav_general",
+      "image_id": "dark_web_settings",
+      "image": "dark_web_settings.png",
+      "instruction": "点击左侧设置导航中的「通用」项",
+      "target": "通用",
+      "kind": "text_link",
+      "bbox": [
+        58,
+        156,
+        202,
+        42
+      ],
+      "bbox_xyxy": [
+        58,
+        156,
+        260,
+        198
+      ],
+      "center": [
+        159.0,
+        177.0
+      ],
+      "has_text": true,
+      "text": "通用",
+      "icon": null,
+      "container": "settings_nav",
+      "aliases": [
+        "通用",
+        "general"
+      ],
+      "language": "zh"
+    },
+    {
+      "id": "dark_web_settings__nav_appearance",
+      "image_id": "dark_web_settings",
+      "image": "dark_web_settings.png",
+      "instruction": "点击左侧设置导航中的「外观与主题」项",
+      "target": "外观与主题",
+      "kind": "text_link",
+      "bbox": [
+        58,
+        208,
+        202,
+        42
+      ],
+      "bbox_xyxy": [
+        58,
+        208,
+        260,
+        250
+      ],
+      "center": [
+        159.0,
+        229.0
+      ],
+      "has_text": true,
+      "text": "外观与主题",
+      "icon": null,
+      "container": "settings_nav",
+      "aliases": [
+        "外观",
+        "主题",
+        "appearance",
+        "theme"
+      ],
+      "language": "zh"
+    },
+    {
+      "id": "dark_web_settings__nav_notifications",
+      "image_id": "dark_web_settings",
+      "image": "dark_web_settings.png",
+      "instruction": "点击左侧设置导航中的「通知」项",
+      "target": "通知",
+      "kind": "text_link",
+      "bbox": [
+        58,
+        260,
+        202,
+        42
+      ],
+      "bbox_xyxy": [
+        58,
+        260,
+        260,
+        302
+      ],
+      "center": [
+        159.0,
+        281.0
+      ],
+      "has_text": true,
+      "text": "通知",
+      "icon": null,
+      "container": "settings_nav",
+      "aliases": [
+        "通知",
+        "notifications"
+      ],
+      "language": "zh"
+    },
+    {
+      "id": "dark_web_settings__nav_security",
+      "image_id": "dark_web_settings",
+      "image": "dark_web_settings.png",
+      "instruction": "点击左侧设置导航中的「账户与安全」项",
+      "target": "账户与安全",
+      "kind": "text_link",
+      "bbox": [
+        58,
+        312,
+        202,
+        42
+      ],
+      "bbox_xyxy": [
+        58,
+        312,
+        260,
+        354
+      ],
+      "center": [
+        159.0,
+        333.0
+      ],
+      "has_text": true,
+      "text": "账户与安全",
+      "icon": null,
+      "container": "settings_nav",
+      "aliases": [
+        "账户",
+        "安全",
+        "account",
+        "security"
+      ],
+      "language": "zh"
+    },
+    {
+      "id": "dark_web_settings__nav_privacy",
+      "image_id": "dark_web_settings",
+      "image": "dark_web_settings.png",
+      "instruction": "点击左侧设置导航中的「隐私」项",
+      "target": "隐私",
+      "kind": "text_link",
+      "bbox": [
+        58,
+        364,
+        202,
+        42
+      ],
+      "bbox_xyxy": [
+        58,
+        364,
+        260,
+        406
+      ],
+      "center": [
+        159.0,
+        385.0
+      ],
+      "has_text": true,
+      "text": "隐私",
+      "icon": null,
+      "container": "settings_nav",
+      "aliases": [
+        "隐私",
+        "privacy"
+      ],
+      "language": "zh"
+    },
+    {
+      "id": "dark_web_settings__display_name_input",
+      "image_id": "dark_web_settings",
+      "image": "dark_web_settings.png",
+      "instruction": "点击「显示名称」输入框，修改显示名称",
+      "target": "显示名称输入框",
+      "kind": "input",
+      "bbox": [
+        612,
+        218,
+        340,
+        44
+      ],
+      "bbox_xyxy": [
+        612,
+        218,
+        952,
+        262
+      ],
+      "center": [
+        782.0,
+        240.0
+      ],
+      "has_text": true,
+      "text": "林溪",
+      "icon": null,
+      "container": "settings_form",
+      "aliases": [
+        "显示名称",
+        "昵称",
+        "用户名",
+        "display name"
+      ],
+      "language": "zh"
+    },
+    {
+      "id": "dark_web_settings__language_dropdown",
+      "image_id": "dark_web_settings",
+      "image": "dark_web_settings.png",
+      "instruction": "Click the 界面语言 dropdown to choose a different language for the app",
+      "target": "界面语言下拉框",
+      "kind": "dropdown",
+      "bbox": [
+        612,
+        298,
+        340,
+        44
+      ],
+      "bbox_xyxy": [
+        612,
+        298,
+        952,
+        342
+      ],
+      "center": [
+        782.0,
+        320.0
+      ],
+      "has_text": true,
+      "text": "简体中文",
+      "icon": "chevron_down",
+      "container": "settings_form",
+      "aliases": [
+        "界面语言",
+        "语言",
+        "language",
+        "简体中文"
+      ],
+      "language": "en"
+    },
+    {
+      "id": "dark_web_settings__auto_update_toggle",
+      "image_id": "dark_web_settings",
+      "image": "dark_web_settings.png",
+      "instruction": "点击「自动检查更新」右侧的开关（当前为开启状态），关闭自动更新",
+      "target": "自动检查更新开关",
+      "kind": "toggle",
+      "bbox": [
+        886,
+        396,
+        54,
+        30
+      ],
+      "bbox_xyxy": [
+        886,
+        396,
+        940,
+        426
+      ],
+      "center": [
+        913.0,
+        411.0
+      ],
+      "has_text": false,
+      "text": null,
+      "icon": null,
+      "container": "settings_form",
+      "aliases": [
+        "自动更新",
+        "自动检查更新",
+        "auto update",
+        "switch"
+      ],
+      "language": "zh"
+    },
+    {
+      "id": "dark_web_settings__telemetry_toggle",
+      "image_id": "dark_web_settings",
+      "image": "dark_web_settings.png",
+      "instruction": "点击「发送使用统计」右侧的开关（当前为关闭状态），开启匿名使用统计",
+      "target": "发送使用统计开关",
+      "kind": "toggle",
+      "bbox": [
+        886,
+        462,
+        54,
+        30
+      ],
+      "bbox_xyxy": [
+        886,
+        462,
+        940,
+        492
+      ],
+      "center": [
+        913.0,
+        477.0
+      ],
+      "has_text": false,
+      "text": null,
+      "icon": null,
+      "container": "settings_form",
+      "aliases": [
+        "使用统计",
+        "匿名统计",
+        "usage stats",
+        "analytics"
+      ],
+      "language": "zh"
+    },
+    {
+      "id": "dark_web_settings__changelog_link",
+      "image_id": "dark_web_settings",
+      "image": "dark_web_settings.png",
+      "instruction": "点击面板左下角的「查看更新日志」链接，了解 v2.0 的更新内容",
+      "target": "查看更新日志",
+      "kind": "text_link",
+      "bbox": [
+        330,
+        524,
+        94,
+        32
+      ],
+      "bbox_xyxy": [
+        330,
+        524,
+        424,
+        556
+      ],
+      "center": [
+        377.0,
+        540.0
+      ],
+      "has_text": true,
+      "text": "查看更新日志",
+      "icon": null,
+      "container": "settings_actions",
+      "aliases": [
+        "查看更新日志",
+        "更新日志",
+        "changelog",
+        "release notes"
+      ],
+      "language": "zh"
+    },
+    {
+      "id": "dark_web_settings__logout_button",
+      "image_id": "dark_web_settings",
+      "image": "dark_web_settings.png",
+      "instruction": "点击「退出登录」按钮，退出当前账户",
+      "target": "退出登录",
+      "kind": "button",
+      "bbox": [
+        640,
+        532,
+        154,
+        44
+      ],
+      "bbox_xyxy": [
+        640,
+        532,
+        794,
+        576
+      ],
+      "center": [
+        717.0,
+        554.0
+      ],
+      "has_text": true,
+      "text": "退出登录",
+      "icon": null,
+      "container": "settings_actions",
+      "aliases": [
+        "退出登录",
+        "退出",
+        "logout",
+        "sign out"
+      ],
+      "language": "zh"
+    },
+    {
+      "id": "dark_web_settings__save_button",
+      "image_id": "dark_web_settings",
+      "image": "dark_web_settings.png",
+      "instruction": "点击「保存更改」按钮，保存并应用当前设置",
+      "target": "保存更改",
+      "kind": "button",
+      "bbox": [
+        800,
+        532,
+        154,
+        44
+      ],
+      "bbox_xyxy": [
+        800,
+        532,
+        954,
+        576
+      ],
+      "center": [
+        877.0,
+        554.0
+      ],
+      "has_text": true,
+      "text": "保存更改",
+      "icon": null,
+      "container": "settings_actions",
+      "aliases": [
+        "保存",
+        "保存更改",
+        "save",
+        "apply"
+      ],
+      "language": "zh"
+    },
+    {
+      "id": "light_web_login__account_input",
+      "image_id": "light_web_login",
+      "image": "light_web_login.png",
+      "instruction": "在登录表单的「手机号或邮箱」输入框中输入账号",
+      "target": "手机号或邮箱输入框",
+      "kind": "input",
+      "bbox": [
+        332,
+        190,
+        314,
+        46
+      ],
+      "bbox_xyxy": [
+        332,
+        190,
+        646,
+        236
+      ],
+      "center": [
+        489.0,
+        213.0
+      ],
+      "has_text": true,
+      "text": "手机号或邮箱",
+      "icon": "user",
+      "container": "login_form",
+      "aliases": [
+        "账号",
+        "手机号",
+        "邮箱",
+        "account",
+        "email"
+      ],
+      "language": "zh"
+    },
+    {
+      "id": "light_web_login__password_input",
+      "image_id": "light_web_login",
+      "image": "light_web_login.png",
+      "instruction": "点击登录表单中的「请输入密码」输入框，输入登录密码",
+      "target": "密码输入框",
+      "kind": "input",
+      "bbox": [
+        332,
+        246,
+        314,
+        46
+      ],
+      "bbox_xyxy": [
+        332,
+        246,
+        646,
+        292
+      ],
+      "center": [
+        489.0,
+        269.0
+      ],
+      "has_text": true,
+      "text": "请输入密码",
+      "icon": "lock",
+      "container": "login_form",
+      "aliases": [
+        "密码",
+        "密码框",
+        "password"
+      ],
+      "language": "zh"
+    },
+    {
+      "id": "light_web_login__password_eye",
+      "image_id": "light_web_login",
+      "image": "light_web_login.png",
+      "instruction": "点击密码框右侧的眼睛图标，显示或隐藏密码",
+      "target": "显示密码（眼睛图标）",
+      "kind": "icon_only",
+      "bbox": [
+        654,
+        248,
+        40,
+        42
+      ],
+      "bbox_xyxy": [
+        654,
+        248,
+        694,
+        290
+      ],
+      "center": [
+        674.0,
+        269.0
+      ],
+      "has_text": false,
+      "text": null,
+      "icon": "eye",
+      "container": "login_form",
+      "aliases": [
+        "眼睛",
+        "显示密码",
+        "eye",
+        "show password"
+      ],
+      "language": "zh"
+    },
+    {
+      "id": "light_web_login__remember_checkbox",
+      "image_id": "light_web_login",
+      "image": "light_web_login.png",
+      "instruction": "点击「记住我」复选框（当前已勾选），取消或保持记住登录状态",
+      "target": "记住我复选框",
+      "kind": "checkbox",
+      "bbox": [
+        332,
+        306,
+        92,
+        28
+      ],
+      "bbox_xyxy": [
+        332,
+        306,
+        424,
+        334
+      ],
+      "center": [
+        378.0,
+        320.0
+      ],
+      "has_text": true,
+      "text": "记住我",
+      "icon": "check",
+      "container": "login_form",
+      "aliases": [
+        "记住我",
+        "remember me",
+        "checkbox"
+      ],
+      "language": "zh"
+    },
+    {
+      "id": "light_web_login__forgot_link",
+      "image_id": "light_web_login",
+      "image": "light_web_login.png",
+      "instruction": "点击登录表单右侧的「忘记密码？」链接，找回账号密码",
+      "target": "忘记密码？",
+      "kind": "text_link",
+      "bbox": [
+        621,
+        304,
+        81,
+        32
+      ],
+      "bbox_xyxy": [
+        621,
+        304,
+        702,
+        336
+      ],
+      "center": [
+        661.5,
+        320.0
+      ],
+      "has_text": true,
+      "text": "忘记密码？",
+      "icon": null,
+      "container": "login_form",
+      "aliases": [
+        "忘记密码？",
+        "忘记密码",
+        "forgot password",
+        "reset password"
+      ],
+      "language": "zh"
+    },
+    {
+      "id": "light_web_login__login_button",
+      "image_id": "light_web_login",
+      "image": "light_web_login.png",
+      "instruction": "点击登录卡片中的「登录」按钮提交账号信息",
+      "target": "登录",
+      "kind": "button",
+      "bbox": [
+        332,
+        354,
+        362,
+        48
+      ],
+      "bbox_xyxy": [
+        332,
+        354,
+        694,
+        402
+      ],
+      "center": [
+        513.0,
+        378.0
+      ],
+      "has_text": true,
+      "text": "登录",
+      "icon": null,
+      "container": "login_form",
+      "aliases": [
+        "登录",
+        "登陆",
+        "sign in",
+        "log in"
+      ],
+      "language": "zh"
+    },
+    {
+      "id": "light_web_login__social_chat",
+      "image_id": "light_web_login",
+      "image": "light_web_login.png",
+      "instruction": "点击「聊天气泡」图标，使用聊天账号快捷登录",
+      "target": "聊天账号登录（聊天图标）",
+      "kind": "icon_only",
+      "bbox": [
+        420,
+        458,
+        46,
+        46
+      ],
+      "bbox_xyxy": [
+        420,
+        458,
+        466,
+        504
+      ],
+      "center": [
+        443.0,
+        481.0
+      ],
+      "has_text": false,
+      "text": null,
+      "icon": "message",
+      "container": "login_form",
+      "aliases": [
+        "聊天",
+        "微信",
+        "chat",
+        "message",
+        "wechat"
+      ],
+      "language": "zh"
+    },
+    {
+      "id": "light_web_login__social_globe",
+      "image_id": "light_web_login",
+      "image": "light_web_login.png",
+      "instruction": "点击地球图标，使用企业账号或 SSO 登录",
+      "target": "企业账号登录（地球图标）",
+      "kind": "icon_only",
+      "bbox": [
+        490,
+        458,
+        46,
+        46
+      ],
+      "bbox_xyxy": [
+        490,
+        458,
+        536,
+        504
+      ],
+      "center": [
+        513.0,
+        481.0
+      ],
+      "has_text": false,
+      "text": null,
+      "icon": "globe",
+      "container": "login_form",
+      "aliases": [
+        "企业",
+        "地球",
+        "SSO",
+        "globe",
+        "enterprise"
+      ],
+      "language": "zh"
+    },
+    {
+      "id": "light_web_login__social_mail",
+      "image_id": "light_web_login",
+      "image": "light_web_login.png",
+      "instruction": "点击信封图标，使用邮箱验证码登录",
+      "target": "邮箱验证码登录（信封图标）",
+      "kind": "icon_only",
+      "bbox": [
+        560,
+        458,
+        46,
+        46
+      ],
+      "bbox_xyxy": [
+        560,
+        458,
+        606,
+        504
+      ],
+      "center": [
+        583.0,
+        481.0
+      ],
+      "has_text": false,
+      "text": null,
+      "icon": "mail",
+      "container": "login_form",
+      "aliases": [
+        "邮箱",
+        "邮件",
+        "信封",
+        "mail",
+        "email"
+      ],
+      "language": "zh"
+    },
+    {
+      "id": "light_web_login__register_link",
+      "image_id": "light_web_login",
+      "image": "light_web_login.png",
+      "instruction": "点击卡片底部的「立即注册」链接，创建新的落子账号",
+      "target": "立即注册",
+      "kind": "text_link",
+      "bbox": [
+        519,
+        529,
+        68,
+        32
+      ],
+      "bbox_xyxy": [
+        519,
+        529,
+        587,
+        561
+      ],
+      "center": [
+        553.0,
+        545.0
+      ],
+      "has_text": true,
+      "text": "立即注册",
+      "icon": null,
+      "container": "login_form",
+      "aliases": [
+        "立即注册",
+        "注册",
+        "sign up",
+        "register"
+      ],
+      "language": "zh"
+    },
+    {
+      "id": "dark_web_modal__modal_close",
+      "image_id": "dark_web_modal",
+      "image": "dark_web_modal.png",
+      "instruction": "点击弹窗右上角的 × 图标，关闭升级确认弹窗",
+      "target": "关闭弹窗（× 图标）",
+      "kind": "icon_only",
+      "bbox": [
+        704,
+        140,
+        36,
+        36
+      ],
+      "bbox_xyxy": [
+        704,
+        140,
+        740,
+        176
+      ],
+      "center": [
+        722.0,
+        158.0
+      ],
+      "has_text": false,
+      "text": null,
+      "icon": "close",
+      "container": "modal",
+      "aliases": [
+        "关闭",
+        "叉号",
+        "close",
+        "dismiss"
+      ],
+      "language": "zh"
+    },
+    {
+      "id": "dark_web_modal__plan_details_link",
+      "image_id": "dark_web_modal",
+      "image": "dark_web_modal.png",
+      "instruction": "点击弹窗中的「查看套餐详情」链接，查看各档套餐的完整权益对比",
+      "target": "查看套餐详情",
+      "kind": "text_link",
+      "bbox": [
+        463,
+        389,
+        98,
+        30
+      ],
+      "bbox_xyxy": [
+        463,
+        389,
+        561,
+        419
+      ],
+      "center": [
+        512.0,
+        404.0
+      ],
+      "has_text": true,
+      "text": "查看套餐详情",
+      "icon": null,
+      "container": "modal",
+      "aliases": [
+        "查看套餐详情",
+        "套餐详情",
+        "plan details",
+        "pricing"
+      ],
+      "language": "zh"
+    },
+    {
+      "id": "dark_web_modal__modal_cancel",
+      "image_id": "dark_web_modal",
+      "image": "dark_web_modal.png",
+      "instruction": "点击「暂不升级」按钮，关闭弹窗并留在当前方案",
+      "target": "暂不升级",
+      "kind": "button",
+      "bbox": [
+        302,
+        440,
+        190,
+        46
+      ],
+      "bbox_xyxy": [
+        302,
+        440,
+        492,
+        486
+      ],
+      "center": [
+        397.0,
+        463.0
+      ],
+      "has_text": true,
+      "text": "暂不升级",
+      "icon": null,
+      "container": "modal",
+      "aliases": [
+        "暂不升级",
+        "取消",
+        "稍后",
+        "cancel",
+        "not now"
+      ],
+      "language": "zh"
+    },
+    {
+      "id": "dark_web_modal__modal_confirm",
+      "image_id": "dark_web_modal",
+      "image": "dark_web_modal.png",
+      "instruction": "点击「确认升级」按钮，确认升级到 Pro 方案",
+      "target": "确认升级",
+      "kind": "button",
+      "bbox": [
+        532,
+        440,
+        190,
+        46
+      ],
+      "bbox_xyxy": [
+        532,
+        440,
+        722,
+        486
+      ],
+      "center": [
+        627.0,
+        463.0
+      ],
+      "has_text": true,
+      "text": "确认升级",
+      "icon": null,
+      "container": "modal",
+      "aliases": [
+        "确认升级",
+        "升级",
+        "确认",
+        "confirm",
+        "upgrade"
+      ],
+      "language": "zh"
+    }
+  ]
+}

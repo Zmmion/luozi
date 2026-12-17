@@ -1,0 +1,348 @@
+{
+  "schema_version": "1.0",
+  "generated_by": "eval/metrics.py",
+  "sources": {
+    "files": [
+      "eval\\examples\\sample_traces.jsonl"
+    ],
+    "invalid_lines": 0,
+    "blank_lines": 0
+  },
+  "summary": {
+    "events": 41,
+    "events_with_task_id": 40,
+    "events_without_task_id": 1,
+    "tasks": 6,
+    "tasks_verified": 4,
+    "tasks_unverified": 2,
+    "task_success_count": 2,
+    "task_success_rate": 0.5,
+    "overall_success_rate": 0.333333,
+    "verified_coverage": 0.666667,
+    "claimed_success_count": 5,
+    "false_success_count": 3,
+    "false_success_rate": 0.6,
+    "false_success_rate_all_tasks": 0.5,
+    "false_success_unverified_count": 1,
+    "false_success_verified_failed_count": 2,
+    "grounding_total": 13,
+    "grounding_top1_hits": 11,
+    "grounding_top1_hit_rate": 0.846154,
+    "grounding_center_hits": 9,
+    "grounding_center_hit_rate": 0.692308,
+    "latency_mean_ms": 129.948,
+    "latency_median_ms": 142.5,
+    "latency_p50_ms": 142.5,
+    "latency_p95_ms": 236.0,
+    "latency_count": 29
+  },
+  "tasks": {
+    "total": 6,
+    "verified": 4,
+    "unverified": 2,
+    "claimed_success": 5,
+    "success": 2,
+    "verified_failed": 2,
+    "task_success_rate": 0.5,
+    "overall_success_rate": 0.333333,
+    "verified_coverage": 0.666667,
+    "claimed_success_rate": 0.833333,
+    "false_success": {
+      "count": 3,
+      "rate_among_claimed": 0.6,
+      "rate_among_tasks": 0.5,
+      "unverified_count": 1,
+      "verified_failed_count": 2
+    },
+    "unverified_no_claim": 1,
+    "per_task": [
+      {
+        "task_id": "t-001",
+        "status": "success",
+        "success": true,
+        "claimed_success": true,
+        "verified": true,
+        "verify_success": true,
+        "false_success": false,
+        "claim_events": 1,
+        "verify_events": 1,
+        "events": 7,
+        "ground_events": 2,
+        "ground_top1_hits": 2,
+        "ground_center_evaluated": 2,
+        "ground_center_hits": 2,
+        "latency_ms_sum": 637.5
+      },
+      {
+        "task_id": "t-002",
+        "status": "false_success_verified_failed",
+        "success": false,
+        "claimed_success": true,
+        "verified": true,
+        "verify_success": false,
+        "false_success": true,
+        "claim_events": 1,
+        "verify_events": 1,
+        "events": 9,
+        "ground_events": 3,
+        "ground_top1_hits": 3,
+        "ground_center_evaluated": 3,
+        "ground_center_hits": 2,
+        "latency_ms_sum": 848.0
+      },
+      {
+        "task_id": "t-003",
+        "status": "false_success_unverified",
+        "success": false,
+        "claimed_success": true,
+        "verified": false,
+        "verify_success": null,
+        "false_success": true,
+        "claim_events": 1,
+        "verify_events": 0,
+        "events": 4,
+        "ground_events": 1,
+        "ground_top1_hits": 1,
+        "ground_center_evaluated": 1,
+        "ground_center_hits": 1,
+        "latency_ms_sum": 254.0
+      },
+      {
+        "task_id": "t-004",
+        "status": "unverified_no_claim",
+        "success": false,
+        "claimed_success": false,
+        "verified": false,
+        "verify_success": null,
+        "false_success": false,
+        "claim_events": 0,
+        "verify_events": 0,
+        "events": 5,
+        "ground_events": 2,
+        "ground_top1_hits": 1,
+        "ground_center_evaluated": 2,
+        "ground_center_hits": 1,
+        "latency_ms_sum": 580.0
+      },
+      {
+        "task_id": "t-005",
+        "status": "success",
+        "success": true,
+        "claimed_success": true,
+        "verified": true,
+        "verify_success": true,
+        "false_success": false,
+        "claim_events": 1,
+        "verify_events": 1,
+        "events": 10,
+        "ground_events": 4,
+        "ground_top1_hits": 3,
+        "ground_center_evaluated": 4,
+        "ground_center_hits": 2,
+        "latency_ms_sum": 994.0
+      },
+      {
+        "task_id": "t-006",
+        "status": "false_success_verified_failed",
+        "success": false,
+        "claimed_success": true,
+        "verified": true,
+        "verify_success": false,
+        "false_success": true,
+        "claim_events": 1,
+        "verify_events": 1,
+        "events": 5,
+        "ground_events": 1,
+        "ground_top1_hits": 1,
+        "ground_center_evaluated": 1,
+        "ground_center_hits": 1,
+        "latency_ms_sum": 455.0
+      }
+    ]
+  },
+  "grounding": {
+    "total": 13,
+    "top1_evaluated": 13,
+    "top1_hits": 11,
+    "top1_hit_rate": 0.846154,
+    "top1_unscored": 0,
+    "center_evaluated": 13,
+    "center_hits": 9,
+    "center_hit_rate": 0.692308,
+    "center_unscored": 0,
+    "center_distance_px": {
+      "count": 13,
+      "mean_px": 14.085,
+      "median_px": 6.0,
+      "p50_px": 6.0,
+      "p95_px": 44.8,
+      "min_px": 2.0,
+      "max_px": 55.0
+    },
+    "by_target_kind": {
+      "button": {
+        "total": 5,
+        "top1_evaluated": 5,
+        "top1_hits": 4,
+        "top1_hit_rate": 0.8,
+        "center_evaluated": 5,
+        "center_hits": 3,
+        "center_hit_rate": 0.6
+      },
+      "icon_label": {
+        "total": 1,
+        "top1_evaluated": 1,
+        "top1_hits": 1,
+        "top1_hit_rate": 1.0,
+        "center_evaluated": 1,
+        "center_hits": 1,
+        "center_hit_rate": 1.0
+      },
+      "icon_only": {
+        "total": 3,
+        "top1_evaluated": 3,
+        "top1_hits": 2,
+        "top1_hit_rate": 0.666667,
+        "center_evaluated": 3,
+        "center_hits": 2,
+        "center_hit_rate": 0.666667
+      },
+      "input": {
+        "total": 3,
+        "top1_evaluated": 3,
+        "top1_hits": 3,
+        "top1_hit_rate": 1.0,
+        "center_evaluated": 3,
+        "center_hits": 2,
+        "center_hit_rate": 0.666667
+      },
+      "toggle": {
+        "total": 1,
+        "top1_evaluated": 1,
+        "top1_hits": 1,
+        "top1_hit_rate": 1.0,
+        "center_evaluated": 1,
+        "center_hits": 1,
+        "center_hit_rate": 1.0
+      }
+    }
+  },
+  "latency_ms": {
+    "overall": {
+      "count": 29,
+      "mean_ms": 129.948,
+      "median_ms": 142.5,
+      "p50_ms": 142.5,
+      "p95_ms": 236.0,
+      "min_ms": 35.0,
+      "max_ms": 260.0
+    },
+    "by_kind": {
+      "action": {
+        "count": 12,
+        "mean_ms": 44.667,
+        "median_ms": 45.0,
+        "p50_ms": 45.0,
+        "p95_ms": 53.35,
+        "min_ms": 35.0,
+        "max_ms": 55.0
+      },
+      "ground": {
+        "count": 13,
+        "mean_ms": 180.962,
+        "median_ms": 178.0,
+        "p50_ms": 178.0,
+        "p95_ms": 242.0,
+        "min_ms": 121.0,
+        "max_ms": 260.0
+      },
+      "verify": {
+        "count": 4,
+        "mean_ms": 220.0,
+        "median_ms": 222.5,
+        "p50_ms": 222.5,
+        "p95_ms": 238.5,
+        "min_ms": 195.0,
+        "max_ms": 240.0
+      }
+    },
+    "by_stage": {
+      "execute": {
+        "count": 12,
+        "mean_ms": 44.667,
+        "median_ms": 45.0,
+        "p50_ms": 45.0,
+        "p95_ms": 53.35,
+        "min_ms": 35.0,
+        "max_ms": 55.0
+      },
+      "locate": {
+        "count": 13,
+        "mean_ms": 180.962,
+        "median_ms": 178.0,
+        "p50_ms": 178.0,
+        "p95_ms": 242.0,
+        "min_ms": 121.0,
+        "max_ms": 260.0
+      },
+      "verify": {
+        "count": 4,
+        "mean_ms": 220.0,
+        "median_ms": 222.5,
+        "p50_ms": 222.5,
+        "p95_ms": 238.5,
+        "min_ms": 195.0,
+        "max_ms": 240.0
+      }
+    },
+    "by_action": {
+      "click": {
+        "count": 13,
+        "mean_ms": 180.962,
+        "median_ms": 178.0,
+        "p50_ms": 178.0,
+        "p95_ms": 242.0,
+        "min_ms": 121.0,
+        "max_ms": 260.0
+      },
+      "click_here": {
+        "count": 8,
+        "mean_ms": 41.25,
+        "median_ms": 41.5,
+        "p50_ms": 41.5,
+        "p95_ms": 46.0,
+        "min_ms": 35.0,
+        "max_ms": 46.0
+      },
+      "type_text": {
+        "count": 4,
+        "mean_ms": 51.5,
+        "median_ms": 51.5,
+        "p50_ms": 51.5,
+        "p95_ms": 54.55,
+        "min_ms": 48.0,
+        "max_ms": 55.0
+      }
+    },
+    "by_route": {
+      "vision": {
+        "count": 25,
+        "mean_ms": 115.54,
+        "median_ms": 121.0,
+        "p50_ms": 121.0,
+        "p95_ms": 226.0,
+        "min_ms": 35.0,
+        "max_ms": 260.0
+      }
+    }
+  },
+  "event_counts": {
+    "total": 41,
+    "with_task_id": 40,
+    "without_task_id": 1,
+    "claim_events": 5,
+    "verify_events": 4,
+    "ignored_verify_events": 0,
+    "grounding_events": 13
+  }
+}

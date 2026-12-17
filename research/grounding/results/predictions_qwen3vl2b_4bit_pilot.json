@@ -1,0 +1,105 @@
+{
+  "schema_version": "1.0",
+  "model": "hf:qwen3vl:Qwen3-VL-2B-Instruct",
+  "kind": "model",
+  "latency_source": "measured",
+  "bbox_format": "xyxy",
+  "predictions": [
+    {
+      "target_id": "light_web_article__nav_finance",
+      "latency_ms": 3517.26,
+      "confidence": 0.7963982203374679,
+      "point": [
+        275.97,
+        35.52
+      ],
+      "bbox": [
+        246.78,
+        19.84,
+        305.15,
+        51.2
+      ],
+      "bbox_format": "xyxy"
+    },
+    {
+      "target_id": "dark_web_console__rail_home",
+      "latency_ms": 2468.15,
+      "confidence": 0.8213099663777705,
+      "point": [
+        46.08,
+        134.4
+      ],
+      "bbox": [
+        22.53,
+        112.0,
+        69.63,
+        156.8
+      ],
+      "bbox_format": "xyxy"
+    },
+    {
+      "target_id": "light_desktop_files__desktop_projects",
+      "latency_ms": 2500.53,
+      "confidence": 0.7595165380694874,
+      "point": [
+        82.43,
+        93.76
+      ],
+      "bbox": [
+        31.74,
+        43.52,
+        133.12,
+        144.0
+      ],
+      "bbox_format": "xyxy"
+    },
+    {
+      "target_id": "dark_web_settings__back_button",
+      "latency_ms": 2605.65,
+      "confidence": 0.8154964640497453,
+      "point": [
+        67.58,
+        39.36
+      ],
+      "bbox": [
+        37.89,
+        24.32,
+        97.28,
+        54.4
+      ],
+      "bbox_format": "xyxy"
+    },
+    {
+      "target_id": "light_web_login__account_input",
+      "latency_ms": 2926.82,
+      "confidence": 0.8693140707743083,
+      "point": [
+        487.42,
+        212.16
+      ],
+      "bbox": [
+        332.8,
+        190.72,
+        642.05,
+        233.6
+      ],
+      "bbox_format": "xyxy"
+    },
+    {
+      "target_id": "dark_web_modal__modal_close",
+      "latency_ms": 3103.27,
+      "confidence": 0.8572319588328532,
+      "point": [
+        716.8,
+        158.4
+      ],
+      "bbox": [
+        698.37,
+        144.0,
+        735.23,
+        172.8
+      ],
+      "bbox_format": "xyxy"
+    }
+  ]
+}

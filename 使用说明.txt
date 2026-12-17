@@ -1,0 +1,137 @@
+落子 Luozi v2.3.1-dev — 快速使用说明
+====================================
+
+一、这是什么
+    纯视觉、实时语音、快慢双模型的 Windows 桌面操作智能体。
+    Qwen 实时模型负责听/理解/决定下一步；
+    本地 Qwen3-VL-2B “快眼”负责看屏幕、定位控件；
+    Windows 执行器负责真实鼠标键盘操作。
+    不要求语音播报，结果以悬浮窗/文字显示。
+
+二、本机启动
+    双击本目录 start.cmd。
+    成功标志：PowerShell 显示 “Luozi v2.0 ... is running.”，
+    屏幕出现“落子 Luozi”悬浮窗，后端 http://127.0.0.1:8766/
+    点击“开始实时监听”后说话即可。
+    完全退出：双击 stop.cmd。
+
+三、配置千问（换电脑/换 Key）
+    1. 登录 https://platform.qianwenai.com/ ，在 API Keys 页面创建按量付费 Key。
+    2. 保存到 Windows 用户环境变量 DASHSCOPE_API_KEY：
+       [Environment]::SetEnvironmentVariable('DASHSCOPE_API_KEY','sk-你的Key','User')
+    3. 重启本程序；访问 http://127.0.0.1:8766/api/health 应显示 hasKey=true。
+    4. 不要将 Key 写入源码、README 或聊天。
+
+四、本地快眼模型
+    模型目录：research/grounding/models/Qwen3-VL-2B-Instruct（约4.26GB，不上传）
+    安装依赖顺序：见 README / docs/GROUNDING_MODELS.md / requirements-grounding.txt。
+    默认本机用不量化 + dtype auto：RTX 4050 用 bf16（更快更准，6GB 显存余量小）；
+    GTX 1080 Ti 等 Pascal 卡会自动用 float16（不支持原生 bf16，不要手动设 bfloat16）。
+    如果启动/点击时显存不足（OOM），在 PowerShell 设置后重启：
+       $env:LUOZI_GROUNDER_QUANTIZATION = '4bit'
+    4bit 更稳，约 1.5GB 显存，合成基准 88.16% vs bf16 93.42%。
+
+五、纯视觉与保护
+    - 默认 LUOZI_VISION_MODE=pure：planner 只输出目标描述，不报坐标；
+      不默认调用 OCR/UIA/open_app；设置 LUOZI_VISION_MODE=v1 可回退旧工具集。
+    - 置信度低于 LUOZI_CONFIDENCE_THRESHOLD（默认0.70）不会自动点击。
+    - 点击后画面无变化：不自动画“成功”；可能重试/停止，由慢脑判断。
+    - finish 的未验证点击会被拒绝；不要绕过 expect_change 来谎报。
+    - 停止：悬浮窗“停止监听”、连续两次物理 Esc、或鼠标移到左上角。
+    - 默认自动执行、无二次确认；真实操作可能不可逆，请留意。
+    - 开启后音频/屏幕会发送到千问模型；本地快眼在本地 GPU 运行。
+
+六、已验证结果（详细见 README 与 docs）
+    - 本地快眼 Qwen3-VL-2B 合成 76 目标：bf16 93.42% hit / p50 1.51s；
+      4bit 88.16% / p50 1.94s（合成基准，不是真实桌面成功率）。
+    - Qwen 连续流真实 TTS 30/30 答对；1–10fps 费用相同，建议默认4fps。
+    - v2.0.1 P0 修复：重复点击保护、点击二次敏感变化检测、非点击动作前后截图验证、
+      finish 强证据门禁。真机复测“保存”：仅点击 1 次、确认变化、finish 成功
+      （v2.0.0 曾出现 btn_save=2 重复点击）。
+    - 494 个单元测试通过；UI 靶场、语音状态机、流模块等详见 README 与 CHANGELOG.md。
+    - v2.0.2 延迟优化：后端启动即预加载快眼（约7.3s，隐藏在用前）；
+      VAD 可通过 LUOZI_VAD_TYPE/LUOZI_VAD_SILENCE_MS 调节；planner 减少预告文字。
+      如需省显存/空闲不占GPU：设 LUOZI_PRELOAD_GROUNDER=0 后重启。
+    - v2.0.3 快眼双模式（当前默认 API，解决电脑卡顿）：
+      * API 模式：在线 qwen3-vl-plus，不加载本地模型，不占4GB显存；每次定位消耗线上tokens；需要网络。
+      * 本地模式：原先地 Qwen3-VL-2B，占约4GB显存；不消耗快眼tokens。
+      * 切换：双击项目/桌面版本文件夹里的 use-api.cmd 或 use-local.cmd，会自动重启服务。
+        （桌面另有“落子 API快眼”/“落子 本地快眼”快捷方式）
+      * 实测：切 API 后 GPU占用约5.2GB→0.9GB，空闲约0.5GB→5.0GB；
+        真机“保存”任务单击命中、verified、finish 成功，visual_click约2.45s。
+      * 状态接口 /api/status 可见 grounderMode / grounderReady / grounderLoadMs。
+      * 详细说明：docs/GROUNDER_MODES.md
+    - v2.1.0 延迟优化（P0/P1全部 + P2#2推测预定位）：
+      * API快眼：连接复用/预热、8s结果缓存；模型/分辨率A/B保留qwen3-vl-plus@1024；
+        ROI裁剪可开但产品默认关闭（真机曾误裁）；Prompt/Schema压缩24.75%；
+        验证等待自适应轮询；v2.1.1监听恢复5fps且说话开始立即强制关键帧。
+      * 语音未说完就用ASR部分转写推测目标并提前grounding（speculation.py）：
+        命中复用预取结果、失败/帧变/超时安全回退；不直接执行点击。
+        真机TTS：speech_stopped→click 3.31s vs 无推测3.89s（单样本约省0.58s）；
+        文本输入命中预取并正确点击保存（btn_save=1,saved_snapshot=true）。
+      * VAD默认 semantic_vad@300（TTS更快且引擎E2E带停顿整句保留；若真人麦克风切句/抢答，
+        可设 LUOZI_VAD_TYPE=server_vad LUOZI_VAD_SILENCE_MS=450 回退）。
+      * 新env：LUOZI_SPECULATION=0/1、LUOZI_GROUNDER_API_ROI=0/1、
+        LUOZI_GROUNDER_API_CACHE=0/1、LUOZI_VERIFY_ADAPTIVE=0/1；
+        完整列表与实测见 docs/LATENCY_OPTIMIZATION.md、research/latency/report.md。
+      * v2.1.1 速度优先调参（用户不需要省token只求快）：
+        推测预定位更激进：每句最多预取2→4次、debounce 180→60ms、TTL 6→8s、
+        等在飞预取2.0→2.2s、目标变化阈值0.85→0.75；监听帧率3→5fps。
+        安全回退不变（只预取不点击）。缓存/keepalive/预热/Prompt压缩保留。
+      * 597 tests OK（2 skipped）。
+      * v2.2 极速路径实验（按建议尝试，均未默认开启）：
+        - 慢脑直点：visual_click 可给 approx_point/approx_confidence；仅 high 置信
+          才走直点+后台快眼兜底；实时模型实测只给 medium 且坐标不准，强制medium
+          会误点，所以未放开；默认仍快眼定位。担心可设 LUOZI_PLANNER_FASTPATH=0。
+        - 并行grounding：HedgedGrounder 已实现；28目标实测 p50反慢6.5%、token2倍，
+          默认 LUOZI_HEDGE=0 关闭（opt-in=1）。
+        - 详细数据见 docs/FASTPATH_EXPERIMENTS.md、research/latency/hedge_report.md。
+      * 全仓 623 tests OK（2 skipped）。
+      * v2.2.1 修复“打开微信却打开 WPS”：
+        应用启动类点击后再读真实前台窗口标题，若不是目标应用（如WPS而非微信）：
+        不标verified、回执告诉模型前台窗口、禁止说已打开；用户纠正后同位置重试
+        会被阻止；finish时前台窗口不符会拒绝（finish_rejected_wrong_app）。
+        API grounder prompt也收紧：必须精确匹配，不许用WPS等替代微信，不确定返回null。
+        已知限制：只对可识别应用名+启动意图生效；找不到目标图标时应Win搜索或询问。
+全仓 627 tests OK（2 skipped）；详见 docs/APP_LAUNCH_VERIFICATION.md。
+      * v2.2.2 继续修复：本机微信已安装但不在任务栏/桌面可见。新增“系统启动器兜底”：
+        识别到打开应用意图时，从开始菜单快捷方式启动并验证真实前台窗口（app_launched_via_system），
+        无需点图标，避免误点WPS；找不到快捷方式/超时才回退快眼。LUOZI_SYSTEM_APP_LAUNCH=0 可关。
+        键盘 Win 搜索启动也纳入 finish 校验。真机“打开微信”已成功：前景窗口=微信，finish成功。
+        全仓 629 tests OK（2 skipped）。
+      * v2.2.3 修复“只答话不操作”：模型只回复“好的，开始，我这就…”但本轮零工具调用时，
+        引擎自动发系统催办（最多2次）：要求立即调用工具，无法执行则ask_user或如实说明；
+        仍不做会报错“模型只回复说明没有调用工具”。聊天/问句/已有工具调用不触发。
+        可用 LUOZI_TEXT_ONLY_NUDGE_MAX=0 关闭；全仓 633 tests OK（2 skipped）。
+      * v2.2.4 “时动时不动”强化：
+        - 真实模型高置信 fastpath 又误点（DeepSeek→Youdao）→ 默认关闭 LUOZI_PLANNER_FASTPATH=0，
+          回到快眼定位/系统启动，可靠性优先；需要实验可设1（已知会误点）。
+        - 催办不再要求用户最后一句是行动请求：位置提示/纠正（“deep six在第一行第五个”）+
+          助手承诺零工具调用也会催办；每轮上限3；收紧承诺检测避免“你好”误触发。
+        - 新增 DeepSeek 应用别名/ASR变体，打开DeepSeek走系统启动/Win搜索+前台窗口校验。
+        - 真机“打开DeepSeek”成功（Win搜索→DeepSeek→回车→前台DeepSeek Harness→finish），
+          fastpath.used=0，无有道误点。全仓 634 tests OK（2 skipped）。
+      * v2.2.5 催办补强：行动指令后助手只回“好的/收到/行/可以/OK”等纯确认且零工具调用
+        也会自动催办；“你好+好的”闲聊不触发。全仓 635 tests OK（2 skipped）。
+      * v2.3.0 不再催办：实时模型零工具文字回合（承诺“我这就/好的开始”等）触发
+        离线 qwen3.8-omni-flash 强制工具规划器（tool_choice=required + 当前截图/最近上下文），
+        引擎直接执行返回的工具（press_key/visual_click/...）再把结果通知实时模型继续/finish；
+        每轮最多4步；用户说“先不要动手/只告诉我”不触发；LUOZI_FALLBACK_PLANNER=0 可关闭。
+        旧催办路径已删除。全仓 641 tests OK（2 skipped）；详见 docs/FORCED_FALLBACK_PLANNER.md。
+      * v2.3.1 修复强制规划器真实错误：
+        - fallback planner HTTP400 `'function' is a required property - tools.0`：Realtime扁平tools
+          转 Chat Completions嵌套function schema（normalize_tools）；真实API+当前截图重测2.28s成功。
+        - 规划器误选Luozi悬浮窗红色“停止/关闭”按钮 → prompt/上下文/引擎三层拒绝；
+        - `_expected_launch_app` 不再把非应用图标按钮劫持成启动DeepSeek；
+        - 真机回退端到端 fallbackPlanner used=1 ok=1 failed=0；全仓 643 tests OK（2 skipped）。
+
+七、文档入口
+    README.md
+    docs/ARCHITECTURE_V2.md
+    docs/GROUNDING_MODELS.md
+    docs/RESEARCH_SKYDIVE.md
+    docs/VISION_STREAM.md
+    docs/PURE_VISION_PROTOCOL.md
+    docs/VOICE_INTERACTION.md
+    docs/EVAL_HARNESS.md
+    docs/QWEN_CONTINUOUS_EVAL.md

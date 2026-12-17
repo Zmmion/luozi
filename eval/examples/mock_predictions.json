@@ -1,0 +1,1653 @@
+{
+  "schema_version": "1.0",
+  "name": "mock_predictions",
+  "kind": "mock",
+  "model": "MOCK — deterministic geometric jitter baseline (synthetic, NOT an AI model)",
+  "latency_source": "mock_synthetic (NOT measured; lognormal synthetic latency for pipeline demo only)",
+  "seed": 7,
+  "note": "Synthetic mock predictions derived from ground truth (center/inside/near_miss/miss + omitted targets); latency_ms is synthetic and NOT a model measurement. Do NOT report as model performance.",
+  "bbox_format": "xywh",
+  "mock_mode_counts": {
+    "center": 32,
+    "inside": 25,
+    "near_miss": 16,
+    "miss": 1
+  },
+  "mock_weights": {
+    "center": 0.36,
+    "inside": 0.24,
+    "near_miss": 0.2,
+    "miss": 0.08
+  },
+  "multi_candidate_records": 22,
+  "omitted_target_ids": [
+    "dark_web_console__rail_settings",
+    "light_desktop_files__toolbar_refresh"
+  ],
+  "predictions": [
+    {
+      "target_id": "light_web_article__nav_finance",
+      "predictions": [
+        {
+          "point": [
+            268.8,
+            37.9
+          ],
+          "bbox": [
+            239,
+            25,
+            50,
+            26
+          ],
+          "latency_ms": 309.0,
+          "score": 0.97
+        },
+        {
+          "point": [
+            267.1,
+            55.5
+          ],
+          "latency_ms": 337.2,
+          "score": 0.21
+        },
+        {
+          "point": [
+            60.5,
+            361.3
+          ],
+          "latency_ms": 319.0,
+          "score": 0.06
+        }
+      ],
+      "mock_mode": "center"
+    },
+    {
+      "target_id": "light_web_article__nav_tech",
+      "point": [
+        332.4,
+        41.0
+      ],
+      "bbox": [
+        306,
+        27,
+        50,
+        25
+      ],
+      "latency_ms": 242.7,
+      "confidence": 0.83,
+      "mock_mode": "center"
+    },
+    {
+      "target_id": "light_web_article__nav_home",
+      "point": [
+        397.4,
+        39.7
+      ],
+      "bbox": [
+        371,
+        30,
+        49,
+        24
+      ],
+      "latency_ms": 253.1,
+      "confidence": 0.76,
+      "mock_mode": "center"
+    },
+    {
+      "target_id": "light_web_article__search_input",
+      "point": [
+        712.3,
+        74.5
+      ],
+      "bbox": [
+        621,
+        29,
+        196,
+        15
+      ],
+      "latency_ms": 267.0,
+      "confidence": 0.76,
+      "mock_mode": "near_miss"
+    },
+    {
+      "target_id": "light_web_article__search_button",
+      "point": [
+        884.2,
+        71.2
+      ],
+      "bbox": [
+        856,
+        34,
+        15,
+        12
+      ],
+      "latency_ms": 273.1,
+      "confidence": 0.52,
+      "mock_mode": "near_miss"
+    },
+    {
+      "target_id": "light_web_article__bell_button",
+      "predictions": [
+        {
+          "point": [
+            921.1,
+            22.3
+          ],
+          "bbox": [
+            923,
+            28,
+            27,
+            24
+          ],
+          "latency_ms": 209.0,
+          "score": 0.84
+        },
+        {
+          "point": [
+            943.0,
+            42.2
+          ],
+          "latency_ms": 221.8,
+          "score": 0.1
+        },
+        {
+          "point": [
+            26.1,
+            558.7
+          ],
+          "latency_ms": 228.1,
+          "score": 0.04
+        }
+      ],
+      "mock_mode": "inside"
+    },
+    {
+      "target_id": "light_web_article__user_button",
+      "point": [
+        988.8,
+        33.1
+      ],
+      "bbox": [
+        970,
+        21,
+        32,
+        33
+      ],
+      "latency_ms": 203.8,
+      "confidence": 0.58,
+      "mock_mode": "center"
+    },
+    {
+      "target_id": "light_web_article__inline_link",
+      "point": [
+        220.9,
+        497.4
+      ],
+      "bbox": [
+        152,
+        488,
+        131,
+        25
+      ],
+      "latency_ms": 283.2,
+      "confidence": 0.54,
+      "mock_mode": "center"
+    },
+    {
+      "target_id": "light_web_article__action_star",
+      "point": [
+        107.6,
+        505.7
+      ],
+      "bbox": [
+        88,
+        545,
+        66,
+        20
+      ],
+      "latency_ms": 311.4,
+      "confidence": 0.6,
+      "mock_mode": "near_miss"
+    },
+    {
+      "target_id": "light_web_article__action_share",
+      "predictions": [
+        {
+          "point": [
+            230.7,
+            556.3
+          ],
+          "bbox": [
+            186,
+            537,
+            94,
+            36
+          ],
+          "latency_ms": 314.0,
+          "score": 0.98
+        },
+        {
+          "point": [
+            206.9,
+            594.2
+          ],
+          "latency_ms": 324.6,
+          "score": 0.05
+        },
+        {
+          "point": [
+            739.8,
+            223.3
+          ],
+          "latency_ms": 337.0,
+          "score": 0.04
+        }
+      ],
+      "mock_mode": "center"
+    },
+    {
+      "target_id": "light_web_article__action_like",
+      "point": [
+        521.1,
+        567.9
+      ],
+      "bbox": [
+        527,
+        548,
+        26,
+        12
+      ],
+      "latency_ms": 161.8,
+      "confidence": 0.6,
+      "mock_mode": "inside"
+    },
+    {
+      "target_id": "light_web_article__action_comment",
+      "point": [
+        583.3,
+        598.2
+      ],
+      "bbox": [
+        580,
+        544,
+        20,
+        22
+      ],
+      "latency_ms": 281.8,
+      "confidence": 0.98,
+      "mock_mode": "near_miss"
+    },
+    {
+      "target_id": "light_web_article__action_more",
+      "point": [
+        629.5,
+        537.5
+      ],
+      "bbox": [
+        636,
+        539,
+        14,
+        29
+      ],
+      "latency_ms": 171.7,
+      "confidence": 0.6,
+      "mock_mode": "inside"
+    },
+    {
+      "target_id": "light_web_article__hot_workplace",
+      "point": [
+        863.7,
+        189.0
+      ],
+      "bbox": [
+        765,
+        173,
+        200,
+        28
+      ],
+      "latency_ms": 218.2,
+      "confidence": 0.67,
+      "mock_mode": "center"
+    },
+    {
+      "target_id": "light_web_article__hot_battery",
+      "point": [
+        880.8,
+        256.1
+      ],
+      "bbox": [
+        770,
+        238,
+        192,
+        12
+      ],
+      "latency_ms": 153.8,
+      "confidence": 0.88,
+      "mock_mode": "inside"
+    },
+    {
+      "target_id": "light_web_article__hot_opensource",
+      "point": [
+        919.8,
+        289.5
+      ],
+      "bbox": [
+        766,
+        293,
+        189,
+        20
+      ],
+      "latency_ms": 241.2,
+      "confidence": 0.77,
+      "mock_mode": "inside"
+    },
+    {
+      "target_id": "light_web_article__subscribe_button",
+      "predictions": [
+        {
+          "point": [
+            734.1,
+            508.6
+          ],
+          "bbox": [
+            771,
+            518,
+            181,
+            14
+          ],
+          "latency_ms": 151.8,
+          "score": 0.68
+        },
+        {
+          "point": [
+            64.8,
+            208.1
+          ],
+          "latency_ms": 168.7,
+          "score": 0.19
+        },
+        {
+          "point": [
+            995.7,
+            387.3
+          ],
+          "latency_ms": 185.6,
+          "score": 0.06
+        }
+      ],
+      "mock_mode": "near_miss"
+    },
+    {
+      "target_id": "dark_web_console__rail_home",
+      "point": [
+        34.7,
+        127.4
+      ],
+      "bbox": [
+        20,
+        111,
+        39,
+        35
+      ],
+      "latency_ms": 182.0,
+      "confidence": 0.54,
+      "mock_mode": "center"
+    },
+    {
+      "target_id": "dark_web_console__rail_chart",
+      "point": [
+        42.0,
+        187.5
+      ],
+      "bbox": [
+        18,
+        166,
+        37,
+        36
+      ],
+      "latency_ms": 255.7,
+      "confidence": 0.97,
+      "mock_mode": "center"
+    },
+    {
+      "target_id": "dark_web_console__rail_user",
+      "point": [
+        40.9,
+        295.4
+      ],
+      "bbox": [
+        21,
+        276,
+        34,
+        40
+      ],
+      "latency_ms": 164.2,
+      "confidence": 0.67,
+      "mock_mode": "center"
+    },
+    {
+      "target_id": "dark_web_console__search_input",
+      "point": [
+        459.6,
+        38.0
+      ],
+      "bbox": [
+        338,
+        19,
+        242,
+        31
+      ],
+      "latency_ms": 222.2,
+      "confidence": 0.81,
+      "mock_mode": "center"
+    },
+    {
+      "target_id": "dark_web_console__refresh_button",
+      "point": [
+        602.1,
+        49.5
+      ],
+      "bbox": [
+        604,
+        20,
+        26,
+        25
+      ],
+      "latency_ms": 109.9,
+      "confidence": 0.92,
+      "mock_mode": "inside"
+    },
+    {
+      "target_id": "dark_web_console__bell_button",
+      "point": [
+        648.4,
+        49.8
+      ],
+      "bbox": [
+        655,
+        23,
+        15,
+        24
+      ],
+      "latency_ms": 195.1,
+      "confidence": 0.81,
+      "mock_mode": "inside"
+    },
+    {
+      "target_id": "dark_web_console__tab_overview",
+      "point": [
+        855.0,
+        109.3
+      ],
+      "bbox": [
+        852,
+        98,
+        52,
+        23
+      ],
+      "latency_ms": 266.1,
+      "confidence": 0.62,
+      "mock_mode": "inside"
+    },
+    {
+      "target_id": "dark_web_console__tab_alerts",
+      "point": [
+        981.4,
+        126.0
+      ],
+      "bbox": [
+        926,
+        99,
+        59,
+        22
+      ],
+      "latency_ms": 267.4,
+      "confidence": 0.98,
+      "mock_mode": "inside"
+    },
+    {
+      "target_id": "dark_web_console__filter_button",
+      "point": [
+        680.7,
+        310.2
+      ],
+      "bbox": [
+        704,
+        296,
+        132,
+        16
+      ],
+      "latency_ms": 434.8,
+      "confidence": 0.62,
+      "mock_mode": "near_miss"
+    },
+    {
+      "target_id": "dark_web_console__export_button",
+      "point": [
+        912.3,
+        301.2
+      ],
+      "bbox": [
+        862,
+        283,
+        103,
+        34
+      ],
+      "latency_ms": 238.3,
+      "confidence": 0.65,
+      "mock_mode": "center"
+    },
+    {
+      "target_id": "dark_web_console__alert_link_1",
+      "predictions": [
+        {
+          "point": [
+            930.5,
+            382.0
+          ],
+          "bbox": [
+            904,
+            369,
+            49,
+            23
+          ],
+          "latency_ms": 163.4,
+          "score": 0.72
+        },
+        {
+          "point": [
+            940.8,
+            389.4
+          ],
+          "latency_ms": 178.8,
+          "score": 0.21
+        },
+        {
+          "point": [
+            42.6,
+            14.4
+          ],
+          "latency_ms": 188.3,
+          "score": 0.08
+        }
+      ],
+      "mock_mode": "center"
+    },
+    {
+      "target_id": "dark_web_console__alert_link_2",
+      "point": [
+        954.2,
+        416.9
+      ],
+      "bbox": [
+        913,
+        424,
+        39,
+        14
+      ],
+      "latency_ms": 438.5,
+      "confidence": 0.71,
+      "mock_mode": "inside"
+    },
+    {
+      "target_id": "dark_web_console__alert_link_3",
+      "predictions": [
+        {
+          "point": [
+            984.4,
+            478.1
+          ],
+          "bbox": [
+            920,
+            463,
+            17,
+            11
+          ],
+          "latency_ms": 124.2,
+          "score": 0.71
+        },
+        {
+          "point": [
+            900.5,
+            477.3
+          ],
+          "latency_ms": 133.7,
+          "score": 0.23
+        },
+        {
+          "point": [
+            78.5,
+            581.8
+          ],
+          "latency_ms": 138.5,
+          "score": 0.06
+        }
+      ],
+      "mock_mode": "near_miss"
+    },
+    {
+      "target_id": "light_desktop_files__desktop_projects",
+      "point": [
+        79.0,
+        87.2
+      ],
+      "bbox": [
+        37,
+        47,
+        91,
+        90
+      ],
+      "latency_ms": 225.6,
+      "confidence": 0.55,
+      "mock_mode": "center"
+    },
+    {
+      "target_id": "light_desktop_files__desktop_design",
+      "predictions": [
+        {
+          "point": [
+            77.5,
+            204.2
+          ],
+          "bbox": [
+            35,
+            160,
+            91,
+            88
+          ],
+          "latency_ms": 239.5,
+          "score": 0.99
+        },
+        {
+          "point": [
+            79.9,
+            208.4
+          ],
+          "latency_ms": 259.9,
+          "score": 0.32
+        },
+        {
+          "point": [
+            518.3,
+            635.6
+          ],
+          "latency_ms": 277.3,
+          "score": 0.02
+        }
+      ],
+      "mock_mode": "center"
+    },
+    {
+      "target_id": "light_desktop_files__desktop_trash",
+      "point": [
+        81.0,
+        320.7
+      ],
+      "bbox": [
+        35,
+        276,
+        90,
+        88
+      ],
+      "latency_ms": 240.3,
+      "confidence": 0.61,
+      "mock_mode": "center"
+    },
+    {
+      "target_id": "light_desktop_files__task_home",
+      "predictions": [
+        {
+          "point": [
+            411.4,
+            639.0
+          ],
+          "bbox": [
+            418,
+            609,
+            14,
+            17
+          ],
+          "latency_ms": 555.8,
+          "score": 0.75
+        },
+        {
+          "point": [
+            729.4,
+            576.1
+          ],
+          "latency_ms": 595.8,
+          "score": 0.21
+        },
+        {
+          "point": [
+            296.5,
+            237.8
+          ],
+          "latency_ms": 575.3,
+          "score": 0.05
+        }
+      ],
+      "mock_mode": "near_miss"
+    },
+    {
+      "target_id": "light_desktop_files__task_browser",
+      "point": [
+        483.5,
+        615.1
+      ],
+      "bbox": [
+        469,
+        598,
+        28,
+        35
+      ],
+      "latency_ms": 189.6,
+      "confidence": 0.59,
+      "mock_mode": "center"
+    },
+    {
+      "target_id": "light_desktop_files__task_settings",
+      "point": [
+        545.1,
+        613.8
+      ],
+      "bbox": [
+        527,
+        599,
+        29,
+        31
+      ],
+      "latency_ms": 191.6,
+      "confidence": 0.7,
+      "mock_mode": "center"
+    },
+    {
+      "target_id": "light_desktop_files__task_mail",
+      "point": [
+        614.9,
+        602.3
+      ],
+      "bbox": [
+        589,
+        606,
+        17,
+        18
+      ],
+      "latency_ms": 144.5,
+      "confidence": 0.9,
+      "mock_mode": "inside"
+    },
+    {
+      "target_id": "light_desktop_files__title_search",
+      "point": [
+        899.7,
+        99.5
+      ],
+      "bbox": [
+        907,
+        67,
+        12,
+        10
+      ],
+      "latency_ms": 229.3,
+      "confidence": 0.63,
+      "mock_mode": "near_miss"
+    },
+    {
+      "target_id": "light_desktop_files__title_close",
+      "point": [
+        957.0,
+        68.0
+      ],
+      "bbox": [
+        945,
+        59,
+        16,
+        21
+      ],
+      "latency_ms": 172.9,
+      "confidence": 0.98,
+      "mock_mode": "inside"
+    },
+    {
+      "target_id": "light_desktop_files__toolbar_back",
+      "predictions": [
+        {
+          "point": [
+            205.3,
+            121.5
+          ],
+          "bbox": [
+            192,
+            104,
+            24,
+            29
+          ],
+          "latency_ms": 413.0,
+          "score": 0.68
+        },
+        {
+          "point": [
+            300.5,
+            362.2
+          ],
+          "latency_ms": 428.9,
+          "score": 0.1
+        },
+        {
+          "point": [
+            381.5,
+            471.6
+          ],
+          "latency_ms": 425.9,
+          "score": 0.09
+        }
+      ],
+      "mock_mode": "center"
+    },
+    {
+      "target_id": "light_desktop_files__new_folder_button",
+      "point": [
+        856.6,
+        114.9
+      ],
+      "bbox": [
+        813,
+        112,
+        133,
+        17
+      ],
+      "latency_ms": 252.7,
+      "confidence": 0.52,
+      "mock_mode": "inside"
+    },
+    {
+      "target_id": "light_desktop_files__side_docs",
+      "predictions": [
+        {
+          "point": [
+            262.8,
+            214.3
+          ],
+          "bbox": [
+            202,
+            199,
+            123,
+            32
+          ],
+          "latency_ms": 320.1,
+          "score": 0.86
+        },
+        {
+          "point": [
+            248.4,
+            213.9
+          ],
+          "latency_ms": 328.3,
+          "score": 0.23
+        },
+        {
+          "point": [
+            616.9,
+            495.2
+          ],
+          "latency_ms": 350.8,
+          "score": 0.04
+        }
+      ],
+      "mock_mode": "center"
+    },
+    {
+      "target_id": "light_desktop_files__side_pics",
+      "predictions": [
+        {
+          "point": [
+            261.9,
+            261.2
+          ],
+          "bbox": [
+            201,
+            243,
+            120,
+            31
+          ],
+          "latency_ms": 256.2,
+          "score": 0.91
+        },
+        {
+          "point": [
+            255.8,
+            248.2
+          ],
+          "latency_ms": 281.7,
+          "score": 0.04
+        },
+        {
+          "point": [
+            319.4,
+            130.0
+          ],
+          "latency_ms": 267.4,
+          "score": 0.05
+        }
+      ],
+      "mock_mode": "center"
+    },
+    {
+      "target_id": "light_desktop_files__side_downloads",
+      "point": [
+        279.0,
+        293.9
+      ],
+      "bbox": [
+        204,
+        298,
+        114,
+        18
+      ],
+      "latency_ms": 219.0,
+      "confidence": 0.93,
+      "mock_mode": "inside"
+    },
+    {
+      "target_id": "light_desktop_files__file_report",
+      "predictions": [
+        {
+          "point": [
+            373.1,
+            239.1
+          ],
+          "bbox": [
+            375,
+            224,
+            214,
+            16
+          ],
+          "latency_ms": 270.5,
+          "score": 0.78
+        },
+        {
+          "point": [
+            433.5,
+            524.2
+          ],
+          "latency_ms": 283.7,
+          "score": 0.02
+        },
+        {
+          "point": [
+            415.6,
+            564.1
+          ],
+          "latency_ms": 296.1,
+          "score": 0.07
+        }
+      ],
+      "mock_mode": "inside"
+    },
+    {
+      "target_id": "light_desktop_files__file_budget",
+      "point": [
+        91.2,
+        398.2
+      ],
+      "bbox": [
+        366,
+        262,
+        230,
+        40
+      ],
+      "latency_ms": 212.5,
+      "confidence": 0.91,
+      "mock_mode": "miss"
+    },
+    {
+      "target_id": "dark_web_settings__back_button",
+      "predictions": [
+        {
+          "point": [
+            37.1,
+            71.9
+          ],
+          "bbox": [
+            40,
+            28,
+            14,
+            22
+          ],
+          "latency_ms": 317.3,
+          "score": 0.99
+        },
+        {
+          "point": [
+            35.6,
+            55.8
+          ],
+          "latency_ms": 348.7,
+          "score": 0.29
+        },
+        {
+          "point": [
+            139.3,
+            547.7
+          ],
+          "latency_ms": 331.5,
+          "score": 0.1
+        }
+      ],
+      "mock_mode": "near_miss"
+    },
+    {
+      "target_id": "dark_web_settings__search_button",
+      "point": [
+        983.5,
+        54.1
+      ],
+      "bbox": [
+        954,
+        34,
+        27,
+        21
+      ],
+      "latency_ms": 373.2,
+      "confidence": 0.66,
+      "mock_mode": "inside"
+    },
+    {
+      "target_id": "dark_web_settings__nav_general",
+      "predictions": [
+        {
+          "point": [
+            238.4,
+            175.4
+          ],
+          "bbox": [
+            66,
+            168,
+            183,
+            23
+          ],
+          "latency_ms": 263.4,
+          "score": 0.73
+        },
+        {
+          "point": [
+            174.4,
+            223.4
+          ],
+          "latency_ms": 283.5,
+          "score": 0.28
+        },
+        {
+          "point": [
+            651.2,
+            177.8
+          ],
+          "latency_ms": 279.9,
+          "score": 0.08
+        }
+      ],
+      "mock_mode": "inside"
+    },
+    {
+      "target_id": "dark_web_settings__nav_appearance",
+      "point": [
+        162.0,
+        225.2
+      ],
+      "bbox": [
+        62,
+        213,
+        193,
+        32
+      ],
+      "latency_ms": 170.0,
+      "confidence": 0.86,
+      "mock_mode": "center"
+    },
+    {
+      "target_id": "dark_web_settings__nav_notifications",
+      "point": [
+        157.7,
+        282.3
+      ],
+      "bbox": [
+        60,
+        263,
+        197,
+        38
+      ],
+      "latency_ms": 221.0,
+      "confidence": 0.52,
+      "mock_mode": "center"
+    },
+    {
+      "target_id": "dark_web_settings__nav_security",
+      "point": [
+        253.1,
+        296.4
+      ],
+      "bbox": [
+        80,
+        325,
+        161,
+        21
+      ],
+      "latency_ms": 275.3,
+      "confidence": 0.81,
+      "mock_mode": "near_miss"
+    },
+    {
+      "target_id": "dark_web_settings__nav_privacy",
+      "point": [
+        132.4,
+        368.7
+      ],
+      "bbox": [
+        69,
+        371,
+        178,
+        21
+      ],
+      "latency_ms": 242.9,
+      "confidence": 0.76,
+      "mock_mode": "inside"
+    },
+    {
+      "target_id": "dark_web_settings__display_name_input",
+      "predictions": [
+        {
+          "point": [
+            715.6,
+            226.1
+          ],
+          "bbox": [
+            621,
+            231,
+            320,
+            25
+          ],
+          "latency_ms": 193.9,
+          "score": 0.6
+        },
+        {
+          "point": [
+            892.2,
+            124.6
+          ],
+          "latency_ms": 222.5,
+          "score": 0.21
+        },
+        {
+          "point": [
+            411.2,
+            168.8
+          ],
+          "latency_ms": 213.1,
+          "score": 0.07
+        }
+      ],
+      "mock_mode": "inside"
+    },
+    {
+      "target_id": "dark_web_settings__language_dropdown",
+      "point": [
+        928.0,
+        328.9
+      ],
+      "bbox": [
+        619,
+        304,
+        329,
+        34
+      ],
+      "latency_ms": 186.1,
+      "confidence": 0.55,
+      "mock_mode": "inside"
+    },
+    {
+      "target_id": "dark_web_settings__auto_update_toggle",
+      "point": [
+        892.9,
+        414.7
+      ],
+      "bbox": [
+        892,
+        403,
+        43,
+        15
+      ],
+      "latency_ms": 158.6,
+      "confidence": 0.91,
+      "mock_mode": "inside"
+    },
+    {
+      "target_id": "dark_web_settings__telemetry_toggle",
+      "point": [
+        922.7,
+        440.6
+      ],
+      "bbox": [
+        902,
+        470,
+        28,
+        10
+      ],
+      "latency_ms": 188.3,
+      "confidence": 0.59,
+      "mock_mode": "near_miss"
+    },
+    {
+      "target_id": "dark_web_settings__changelog_link",
+      "point": [
+        375.8,
+        539.1
+      ],
+      "bbox": [
+        336,
+        530,
+        82,
+        21
+      ],
+      "latency_ms": 206.5,
+      "confidence": 0.92,
+      "mock_mode": "center"
+    },
+    {
+      "target_id": "dark_web_settings__logout_button",
+      "predictions": [
+        {
+          "point": [
+            750.2,
+            556.7
+          ],
+          "bbox": [
+            648,
+            539,
+            136,
+            24
+          ],
+          "latency_ms": 257.0,
+          "score": 0.87
+        },
+        {
+          "point": [
+            760.8,
+            591.2
+          ],
+          "latency_ms": 266.0,
+          "score": 0.07
+        },
+        {
+          "point": [
+            165.5,
+            624.6
+          ],
+          "latency_ms": 285.6,
+          "score": 0.01
+        }
+      ],
+      "mock_mode": "inside"
+    },
+    {
+      "target_id": "dark_web_settings__save_button",
+      "predictions": [
+        {
+          "point": [
+            881.1,
+            555.2
+          ],
+          "bbox": [
+            803,
+            534,
+            146,
+            36
+          ],
+          "latency_ms": 173.8,
+          "score": 0.85
+        },
+        {
+          "point": [
+            920.2,
+            492.7
+          ],
+          "latency_ms": 191.0,
+          "score": 0.05
+        },
+        {
+          "point": [
+            648.8,
+            527.2
+          ],
+          "latency_ms": 184.9,
+          "score": 0.08
+        }
+      ],
+      "mock_mode": "center"
+    },
+    {
+      "target_id": "light_web_login__account_input",
+      "point": [
+        488.1,
+        214.9
+      ],
+      "bbox": [
+        333,
+        193,
+        310,
+        40
+      ],
+      "latency_ms": 256.8,
+      "confidence": 0.87,
+      "mock_mode": "center"
+    },
+    {
+      "target_id": "light_web_login__password_input",
+      "point": [
+        314.1,
+        281.6
+      ],
+      "bbox": [
+        345,
+        261,
+        282,
+        23
+      ],
+      "latency_ms": 236.4,
+      "confidence": 0.54,
+      "mock_mode": "near_miss"
+    },
+    {
+      "target_id": "light_web_login__password_eye",
+      "predictions": [
+        {
+          "point": [
+            711.8,
+            270.0
+          ],
+          "bbox": [
+            662,
+            261,
+            17,
+            20
+          ],
+          "latency_ms": 224.6,
+          "score": 0.71
+        },
+        {
+          "point": [
+            662.0,
+            286.2
+          ],
+          "latency_ms": 239.5,
+          "score": 0.25
+        },
+        {
+          "point": [
+            266.6,
+            603.1
+          ],
+          "latency_ms": 248.5,
+          "score": 0.02
+        }
+      ],
+      "mock_mode": "near_miss"
+    },
+    {
+      "target_id": "light_web_login__remember_checkbox",
+      "point": [
+        342.0,
+        326.3
+      ],
+      "bbox": [
+        344,
+        311,
+        66,
+        14
+      ],
+      "latency_ms": 200.6,
+      "confidence": 0.94,
+      "mock_mode": "inside"
+    },
+    {
+      "target_id": "light_web_login__forgot_link",
+      "point": [
+        661.6,
+        319.9
+      ],
+      "bbox": [
+        623,
+        307,
+        76,
+        25
+      ],
+      "latency_ms": 362.7,
+      "confidence": 0.93,
+      "mock_mode": "center"
+    },
+    {
+      "target_id": "light_web_login__login_button",
+      "predictions": [
+        {
+          "point": [
+            510.4,
+            378.6
+          ],
+          "bbox": [
+            338,
+            359,
+            350,
+            42
+          ],
+          "latency_ms": 202.5,
+          "score": 0.9
+        },
+        {
+          "point": [
+            677.3,
+            474.1
+          ],
+          "latency_ms": 229.0,
+          "score": 0.06
+        },
+        {
+          "point": [
+            173.5,
+            280.4
+          ],
+          "latency_ms": 225.3,
+          "score": 0.09
+        }
+      ],
+      "mock_mode": "center"
+    },
+    {
+      "target_id": "light_web_login__social_chat",
+      "point": [
+        443.5,
+        482.4
+      ],
+      "bbox": [
+        426,
+        463,
+        38,
+        35
+      ],
+      "latency_ms": 177.5,
+      "confidence": 0.76,
+      "mock_mode": "center"
+    },
+    {
+      "target_id": "light_web_login__social_globe",
+      "point": [
+        512.6,
+        481.8
+      ],
+      "bbox": [
+        496,
+        459,
+        38,
+        39
+      ],
+      "latency_ms": 159.5,
+      "confidence": 0.89,
+      "mock_mode": "center"
+    },
+    {
+      "target_id": "light_web_login__social_mail",
+      "predictions": [
+        {
+          "point": [
+            565.0,
+            518.9
+          ],
+          "bbox": [
+            582,
+            467,
+            12,
+            26
+          ],
+          "latency_ms": 345.5,
+          "score": 0.61
+        },
+        {
+          "point": [
+            446.6,
+            142.1
+          ],
+          "latency_ms": 361.7,
+          "score": 0.26
+        },
+        {
+          "point": [
+            1003.4,
+            189.3
+          ],
+          "latency_ms": 353.7,
+          "score": 0.03
+        }
+      ],
+      "mock_mode": "near_miss"
+    },
+    {
+      "target_id": "light_web_login__register_link",
+      "point": [
+        564.4,
+        586.2
+      ],
+      "bbox": [
+        541,
+        538,
+        38,
+        11
+      ],
+      "latency_ms": 236.8,
+      "confidence": 0.96,
+      "mock_mode": "near_miss"
+    },
+    {
+      "target_id": "dark_web_modal__modal_close",
+      "point": [
+        722.0,
+        158.0
+      ],
+      "bbox": [
+        718,
+        148,
+        11,
+        19
+      ],
+      "latency_ms": 259.7,
+      "confidence": 0.82,
+      "mock_mode": "inside"
+    },
+    {
+      "target_id": "dark_web_modal__plan_details_link",
+      "predictions": [
+        {
+          "point": [
+            514.5,
+            404.8
+          ],
+          "bbox": [
+            466,
+            390,
+            90,
+            25
+          ],
+          "latency_ms": 211.3,
+          "score": 0.79
+        },
+        {
+          "point": [
+            639.7,
+            216.4
+          ],
+          "latency_ms": 236.1,
+          "score": 0.27
+        },
+        {
+          "point": [
+            881.5,
+            234.0
+          ],
+          "latency_ms": 226.0,
+          "score": 0.05
+        }
+      ],
+      "mock_mode": "center"
+    },
+    {
+      "target_id": "dark_web_modal__modal_cancel",
+      "predictions": [
+        {
+          "point": [
+            358.9,
+            476.1
+          ],
+          "bbox": [
+            312,
+            449,
+            168,
+            29
+          ],
+          "latency_ms": 317.5,
+          "score": 0.98
+        },
+        {
+          "point": [
+            413.2,
+            477.8
+          ],
+          "latency_ms": 328.3,
+          "score": 0.35
+        },
+        {
+          "point": [
+            729.6,
+            81.5
+          ],
+          "latency_ms": 338.3,
+          "score": 0.06
+        }
+      ],
+      "mock_mode": "inside"
+    },
+    {
+      "target_id": "dark_web_modal__modal_confirm",
+      "point": [
+        625.2,
+        462.1
+      ],
+      "bbox": [
+        533,
+        441,
+        188,
+        43
+      ],
+      "latency_ms": 325.5,
+      "confidence": 0.53,
+      "mock_mode": "center"
+    }
+  ]
+}

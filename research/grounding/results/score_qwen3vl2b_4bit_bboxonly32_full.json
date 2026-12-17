@@ -1,0 +1,3411 @@
+{
+  "schema_version": "1.0",
+  "generated_by": "eval/score_grounding.py",
+  "ground_truth": {
+    "path": "datasets/synth_grounding/ground_truth.json",
+    "name": "luozi_synth_grounding",
+    "seed": 20261217,
+    "images": 6,
+    "targets": 76,
+    "bbox_format": "xywh"
+  },
+  "predictions": {
+    "path": "research/grounding/results/predictions_qwen3vl2b_4bit_bboxonly32_full.json",
+    "model": "hf:qwen3vl:Qwen3-VL-2B-Instruct",
+    "kind": "model",
+    "latency_source": "measured",
+    "seed": null,
+    "note": null,
+    "name": null,
+    "records": 76,
+    "matched": 76,
+    "unknown_target_ids": [],
+    "unknown_count": 0,
+    "duplicate_records": 0,
+    "invalid_point_records": 0
+  },
+  "config": {
+    "center_hit_radius_px": 16.0,
+    "iou_threshold": 0.5,
+    "pred_bbox_format": "xyxy"
+  },
+  "summary": {
+    "targets": 76,
+    "predicted": 76,
+    "missing": 0,
+    "top1_hits": 67,
+    "top1_hit_rate": 0.881579,
+    "center_hits": 59,
+    "center_hit_rate": 0.776316,
+    "center_distance_px": {
+      "count": 76,
+      "mean_px": 14.757,
+      "median_px": 6.81,
+      "p50_px": 6.81,
+      "p95_px": 54.007,
+      "min_px": 0.983,
+      "max_px": 148.185
+    },
+    "iou": {
+      "evaluated": 76,
+      "coverage": 1.0,
+      "mean": 0.58,
+      "median": 0.603,
+      "p50": 0.603,
+      "p95": 0.901,
+      "min": 0.0,
+      "max": 0.926,
+      "iou_hit_count": 54,
+      "iou_hit_rate": 0.710526,
+      "iou_hit_rate_all_targets": 0.710526
+    },
+    "latency_ms": {
+      "count": 76,
+      "mean_ms": 1991.282,
+      "median_ms": 1944.795,
+      "p50_ms": 1944.795,
+      "p95_ms": 2407.245,
+      "min_ms": 1653.05,
+      "max_ms": 2523.04
+    },
+    "candidates": {
+      "evaluated": 0,
+      "any_hit": 0,
+      "any_hit_rate": null
+    },
+    "by_kind": {
+      "button": {
+        "targets": 9,
+        "predicted": 9,
+        "top1_hits": 9,
+        "top1_hit_rate": 1.0,
+        "center_hits": 9,
+        "center_hit_rate": 1.0,
+        "mean_center_distance_px": 5.059,
+        "mean_iou": 0.826
+      },
+      "checkbox": {
+        "targets": 1,
+        "predicted": 1,
+        "top1_hits": 1,
+        "top1_hit_rate": 1.0,
+        "center_hits": 0,
+        "center_hit_rate": 0.0,
+        "mean_center_distance_px": 38.078,
+        "mean_iou": 0.127
+      },
+      "dropdown": {
+        "targets": 1,
+        "predicted": 1,
+        "top1_hits": 1,
+        "top1_hit_rate": 1.0,
+        "center_hits": 1,
+        "center_hit_rate": 1.0,
+        "mean_center_distance_px": 4.222,
+        "mean_iou": 0.785
+      },
+      "icon_label": {
+        "targets": 7,
+        "predicted": 7,
+        "top1_hits": 6,
+        "top1_hit_rate": 0.857143,
+        "center_hits": 5,
+        "center_hit_rate": 0.714286,
+        "mean_center_distance_px": 14.645,
+        "mean_iou": 0.728
+      },
+      "icon_only": {
+        "targets": 27,
+        "predicted": 27,
+        "top1_hits": 23,
+        "top1_hit_rate": 0.851852,
+        "center_hits": 22,
+        "center_hit_rate": 0.814815,
+        "mean_center_distance_px": 17.745,
+        "mean_iou": 0.501
+      },
+      "input": {
+        "targets": 5,
+        "predicted": 5,
+        "top1_hits": 5,
+        "top1_hit_rate": 1.0,
+        "center_hits": 5,
+        "center_hit_rate": 1.0,
+        "mean_center_distance_px": 3.304,
+        "mean_iou": 0.791
+      },
+      "tab": {
+        "targets": 2,
+        "predicted": 2,
+        "top1_hits": 1,
+        "top1_hit_rate": 0.5,
+        "center_hits": 1,
+        "center_hit_rate": 0.5,
+        "mean_center_distance_px": 40.531,
+        "mean_iou": 0.386
+      },
+      "text_link": {
+        "targets": 22,
+        "predicted": 22,
+        "top1_hits": 19,
+        "top1_hit_rate": 0.863636,
+        "center_hits": 14,
+        "center_hit_rate": 0.636364,
+        "mean_center_distance_px": 15.821,
+        "mean_iou": 0.502
+      },
+      "toggle": {
+        "targets": 2,
+        "predicted": 2,
+        "top1_hits": 2,
+        "top1_hit_rate": 1.0,
+        "center_hits": 2,
+        "center_hit_rate": 1.0,
+        "mean_center_distance_px": 3.231,
+        "mean_iou": 0.668
+      }
+    },
+    "by_image": {
+      "dark_web_console.png": {
+        "targets": 14,
+        "predicted": 14,
+        "top1_hits": 12,
+        "top1_hit_rate": 0.857143,
+        "center_hits": 12,
+        "center_hit_rate": 0.857143,
+        "mean_center_distance_px": 17.11,
+        "mean_iou": 0.535
+      },
+      "dark_web_modal.png": {
+        "targets": 4,
+        "predicted": 4,
+        "top1_hits": 4,
+        "top1_hit_rate": 1.0,
+        "center_hits": 4,
+        "center_hit_rate": 1.0,
+        "mean_center_distance_px": 3.697,
+        "mean_iou": 0.696
+      },
+      "dark_web_settings.png": {
+        "targets": 14,
+        "predicted": 14,
+        "top1_hits": 12,
+        "top1_hit_rate": 0.857143,
+        "center_hits": 10,
+        "center_hit_rate": 0.714286,
+        "mean_center_distance_px": 12.284,
+        "mean_iou": 0.567
+      },
+      "light_desktop_files.png": {
+        "targets": 17,
+        "predicted": 17,
+        "top1_hits": 15,
+        "top1_hit_rate": 0.882353,
+        "center_hits": 14,
+        "center_hit_rate": 0.823529,
+        "mean_center_distance_px": 11.461,
+        "mean_iou": 0.62
+      },
+      "light_web_article.png": {
+        "targets": 17,
+        "predicted": 17,
+        "top1_hits": 14,
+        "top1_hit_rate": 0.823529,
+        "center_hits": 10,
+        "center_hit_rate": 0.588235,
+        "mean_center_distance_px": 24.628,
+        "mean_iou": 0.52
+      },
+      "light_web_login.png": {
+        "targets": 10,
+        "predicted": 10,
+        "top1_hits": 10,
+        "top1_hit_rate": 1.0,
+        "center_hits": 9,
+        "center_hit_rate": 0.9,
+        "mean_center_distance_px": 8.175,
+        "mean_iou": 0.647
+      }
+    },
+    "by_text_group": {
+      "no_text": {
+        "targets": 29,
+        "predicted": 29,
+        "top1_hits": 25,
+        "top1_hit_rate": 0.862069,
+        "center_hits": 24,
+        "center_hit_rate": 0.827586,
+        "mean_center_distance_px": 16.744,
+        "mean_iou": 0.513
+      },
+      "with_text": {
+        "targets": 47,
+        "predicted": 47,
+        "top1_hits": 42,
+        "top1_hit_rate": 0.893617,
+        "center_hits": 35,
+        "center_hit_rate": 0.744681,
+        "mean_center_distance_px": 13.532,
+        "mean_iou": 0.621
+      }
+    },
+    "by_container": {
+      "alert_list": {
+        "targets": 3,
+        "predicted": 3,
+        "top1_hits": 3,
+        "top1_hit_rate": 1.0,
+        "center_hits": 3,
+        "center_hit_rate": 1.0,
+        "mean_center_distance_px": 11.646,
+        "mean_iou": 0.547
+      },
+      "alert_panel": {
+        "targets": 2,
+        "predicted": 2,
+        "top1_hits": 2,
+        "top1_hit_rate": 1.0,
+        "center_hits": 2,
+        "center_hit_rate": 1.0,
+        "mean_center_distance_px": 6.853,
+        "mean_iou": 0.805
+      },
+      "article_actions": {
+        "targets": 5,
+        "predicted": 5,
+        "top1_hits": 3,
+        "top1_hit_rate": 0.6,
+        "center_hits": 3,
+        "center_hit_rate": 0.6,
+        "mean_center_distance_px": 23.103,
+        "mean_iou": 0.423
+      },
+      "article_body": {
+        "targets": 1,
+        "predicted": 1,
+        "top1_hits": 1,
+        "top1_hit_rate": 1.0,
+        "center_hits": 0,
+        "center_hit_rate": 0.0,
+        "mean_center_distance_px": 22.196,
+        "mean_iou": 0.421
+      },
+      "desktop": {
+        "targets": 3,
+        "predicted": 3,
+        "top1_hits": 3,
+        "top1_hit_rate": 1.0,
+        "center_hits": 3,
+        "center_hit_rate": 1.0,
+        "mean_center_distance_px": 2.555,
+        "mean_iou": 0.88
+      },
+      "file_list": {
+        "targets": 2,
+        "predicted": 2,
+        "top1_hits": 2,
+        "top1_hit_rate": 1.0,
+        "center_hits": 1,
+        "center_hit_rate": 0.5,
+        "mean_center_distance_px": 18.826,
+        "mean_iou": 0.607
+      },
+      "login_form": {
+        "targets": 10,
+        "predicted": 10,
+        "top1_hits": 10,
+        "top1_hit_rate": 1.0,
+        "center_hits": 9,
+        "center_hit_rate": 0.9,
+        "mean_center_distance_px": 8.175,
+        "mean_iou": 0.647
+      },
+      "modal": {
+        "targets": 4,
+        "predicted": 4,
+        "top1_hits": 4,
+        "top1_hit_rate": 1.0,
+        "center_hits": 4,
+        "center_hit_rate": 1.0,
+        "mean_center_distance_px": 3.697,
+        "mean_iou": 0.696
+      },
+      "settings_actions": {
+        "targets": 3,
+        "predicted": 3,
+        "top1_hits": 3,
+        "top1_hit_rate": 1.0,
+        "center_hits": 2,
+        "center_hit_rate": 0.666667,
+        "mean_center_distance_px": 13.809,
+        "mean_iou": 0.593
+      },
+      "settings_form": {
+        "targets": 4,
+        "predicted": 4,
+        "top1_hits": 4,
+        "top1_hit_rate": 1.0,
+        "center_hits": 4,
+        "center_hit_rate": 1.0,
+        "mean_center_distance_px": 3.196,
+        "mean_iou": 0.726
+      },
+      "settings_nav": {
+        "targets": 5,
+        "predicted": 5,
+        "top1_hits": 3,
+        "top1_hit_rate": 0.6,
+        "center_hits": 3,
+        "center_hit_rate": 0.6,
+        "mean_center_distance_px": 18.965,
+        "mean_iou": 0.425
+      },
+      "sidebar": {
+        "targets": 8,
+        "predicted": 8,
+        "top1_hits": 7,
+        "top1_hit_rate": 0.875,
+        "center_hits": 4,
+        "center_hit_rate": 0.5,
+        "mean_center_distance_px": 21.605,
+        "mean_iou": 0.559
+      },
+      "tabs": {
+        "targets": 2,
+        "predicted": 2,
+        "top1_hits": 1,
+        "top1_hit_rate": 0.5,
+        "center_hits": 1,
+        "center_hit_rate": 0.5,
+        "mean_center_distance_px": 40.531,
+        "mean_iou": 0.386
+      },
+      "taskbar": {
+        "targets": 4,
+        "predicted": 4,
+        "top1_hits": 3,
+        "top1_hit_rate": 0.75,
+        "center_hits": 3,
+        "center_hit_rate": 0.75,
+        "mean_center_distance_px": 18.077,
+        "mean_iou": 0.51
+      },
+      "top_bar": {
+        "targets": 5,
+        "predicted": 5,
+        "top1_hits": 5,
+        "top1_hit_rate": 1.0,
+        "center_hits": 4,
+        "center_hit_rate": 0.8,
+        "mean_center_distance_px": 9.782,
+        "mean_iou": 0.546
+      },
+      "top_nav": {
+        "targets": 7,
+        "predicted": 7,
+        "top1_hits": 6,
+        "top1_hit_rate": 0.857143,
+        "center_hits": 6,
+        "center_hit_rate": 0.857143,
+        "mean_center_distance_px": 27.428,
+        "mean_iou": 0.53
+      },
+      "window_sidebar": {
+        "targets": 3,
+        "predicted": 3,
+        "top1_hits": 2,
+        "top1_hit_rate": 0.666667,
+        "center_hits": 2,
+        "center_hit_rate": 0.666667,
+        "mean_center_distance_px": 15.263,
+        "mean_iou": 0.527
+      },
+      "window_titlebar": {
+        "targets": 2,
+        "predicted": 2,
+        "top1_hits": 2,
+        "top1_hit_rate": 1.0,
+        "center_hits": 2,
+        "center_hit_rate": 1.0,
+        "mean_center_distance_px": 7.01,
+        "mean_iou": 0.49
+      },
+      "window_toolbar": {
+        "targets": 3,
+        "predicted": 3,
+        "top1_hits": 3,
+        "top1_hit_rate": 1.0,
+        "center_hits": 3,
+        "center_hit_rate": 1.0,
+        "mean_center_distance_px": 5.802,
+        "mean_iou": 0.695
+      }
+    }
+  },
+  "per_target": [
+    {
+      "target_id": "light_web_article__nav_finance",
+      "image": "light_web_article.png",
+      "instruction": "点击顶部导航栏中的「财经」链接",
+      "kind": "text_link",
+      "has_text": true,
+      "container": "top_nav",
+      "gt_bbox_xyxy": [
+        238.0,
+        22.0,
+        294.0,
+        52.0
+      ],
+      "gt_center": [
+        266.0,
+        37.0
+      ],
+      "predicted": true,
+      "predicted_by": "direct",
+      "point": [
+        273.92,
+        37.76
+      ],
+      "point_derived": false,
+      "pred_bbox_xyxy": [
+        246.78,
+        19.84,
+        301.06,
+        55.68
+      ],
+      "hit": true,
+      "center_distance_px": 7.956,
+      "center_hit": true,
+      "iou": 0.641345,
+      "iou_hit": true,
+      "candidate_count": 0,
+      "any_candidate_hit": null,
+      "latency_ms": 2327.67
+    },
+    {
+      "target_id": "light_web_article__nav_tech",
+      "image": "light_web_article.png",
+      "instruction": "点击顶部导航栏中的「科技」链接",
+      "kind": "text_link",
+      "has_text": true,
+      "container": "top_nav",
+      "gt_bbox_xyxy": [
+        304.0,
+        24.0,
+        360.0,
+        54.0
+      ],
+      "gt_center": [
+        332.0,
+        39.0
+      ],
+      "predicted": true,
+      "predicted_by": "direct",
+      "point": [
+        337.92,
+        35.52
+      ],
+      "point_derived": false,
+      "pred_bbox_xyxy": [
+        312.32,
+        19.2,
+        363.52,
+        51.84
+      ],
+      "hit": true,
+      "center_distance_px": 6.867,
+      "center_hit": true,
+      "iou": 0.655914,
+      "iou_hit": true,
+      "candidate_count": 0,
+      "any_candidate_hit": null,
+      "latency_ms": 1838.4
+    },
+    {
+      "target_id": "light_web_article__nav_home",
+      "image": "light_web_article.png",
+      "instruction": "点击顶部导航栏中的「首页」链接",
+      "kind": "text_link",
+      "has_text": true,
+      "container": "top_nav",
+      "gt_bbox_xyxy": [
+        370.0,
+        25.0,
+        426.0,
+        55.0
+      ],
+      "gt_center": [
+        398.0,
+        40.0
+      ],
+      "predicted": true,
+      "predicted_by": "direct",
+      "point": [
+        400.38,
+        35.84
+      ],
+      "point_derived": false,
+      "pred_bbox_xyxy": [
+        378.88,
+        19.84,
+        421.89,
+        51.84
+      ],
+      "hit": true,
+      "center_distance_px": 4.793,
+      "center_hit": true,
+      "iou": 0.606956,
+      "iou_hit": true,
+      "candidate_count": 0,
+      "any_candidate_hit": null,
+      "latency_ms": 1766.32
+    },
+    {
+      "target_id": "light_web_article__search_input",
+      "image": "light_web_article.png",
+      "instruction": "在顶部搜索框中输入要搜索的文章关键词",
+      "kind": "input",
+      "has_text": true,
+      "container": "top_nav",
+      "gt_bbox_xyxy": [
+        609.0,
+        18.0,
+        837.0,
+        54.0
+      ],
+      "gt_center": [
+        723.0,
+        36.0
+      ],
+      "predicted": true,
+      "predicted_by": "direct",
+      "point": [
+        721.41,
+        35.84
+      ],
+      "point_derived": false,
+      "pred_bbox_xyxy": [
+        612.35,
+        19.84,
+        830.46,
+        51.84
+      ],
+      "hit": true,
+      "center_distance_px": 1.598,
+      "center_hit": true,
+      "iou": 0.850331,
+      "iou_hit": true,
+      "candidate_count": 0,
+      "any_candidate_hit": null,
+      "latency_ms": 1882.22
+    },
+    {
+      "target_id": "light_web_article__search_button",
+      "image": "light_web_article.png",
+      "instruction": "点击顶部搜索框右侧的放大镜图标，提交搜索",
+      "kind": "icon_only",
+      "has_text": false,
+      "container": "top_nav",
+      "gt_bbox_xyxy": [
+        847.0,
+        18.0,
+        885.0,
+        56.0
+      ],
+      "gt_center": [
+        866.0,
+        37.0
+      ],
+      "predicted": true,
+      "predicted_by": "direct",
+      "point": [
+        717.82,
+        35.84
+      ],
+      "point_derived": false,
+      "pred_bbox_xyxy": [
+        616.45,
+        19.84,
+        819.2,
+        51.84
+      ],
+      "hit": false,
+      "center_distance_px": 148.185,
+      "center_hit": false,
+      "iou": 0.0,
+      "iou_hit": false,
+      "candidate_count": 0,
+      "any_candidate_hit": null,
+      "latency_ms": 1903.76
+    },
+    {
+      "target_id": "light_web_article__bell_button",
+      "image": "light_web_article.png",
+      "instruction": "点击右上角的铃铛图标，查看消息通知",
+      "kind": "icon_only",
+      "has_text": false,
+      "container": "top_nav",
+      "gt_bbox_xyxy": [
+        916.0,
+        17.0,
+        956.0,
+        57.0
+      ],
+      "gt_center": [
+        936.0,
+        37.0
+      ],
+      "predicted": true,
+      "predicted_by": "direct",
+      "point": [
+        925.7,
+        33.6
+      ],
+      "point_derived": false,
+      "pred_bbox_xyxy": [
+        909.31,
+        15.36,
+        942.08,
+        51.84
+      ],
+      "hit": true,
+      "center_distance_px": 10.847,
+      "center_hit": true,
+      "iou": 0.481565,
+      "iou_hit": false,
+      "candidate_count": 0,
+      "any_candidate_hit": null,
+      "latency_ms": 1889.26
+    },
+    {
+      "target_id": "light_web_article__user_button",
+      "image": "light_web_article.png",
+      "instruction": "点击右上角的人物头像图标，打开个人中心",
+      "kind": "icon_only",
+      "has_text": false,
+      "container": "top_nav",
+      "gt_bbox_xyxy": [
+        966.0,
+        17.0,
+        1006.0,
+        57.0
+      ],
+      "gt_center": [
+        986.0,
+        37.0
+      ],
+      "predicted": true,
+      "predicted_by": "direct",
+      "point": [
+        974.34,
+        35.52
+      ],
+      "point_derived": false,
+      "pred_bbox_xyxy": [
+        953.34,
+        19.2,
+        995.33,
+        51.84
+      ],
+      "hit": true,
+      "center_distance_px": 11.754,
+      "center_hit": true,
+      "iou": 0.475522,
+      "iou_hit": false,
+      "candidate_count": 0,
+      "any_candidate_hit": null,
+      "latency_ms": 1892.98
+    },
+    {
+      "target_id": "light_web_article__inline_link",
+      "image": "light_web_article.png",
+      "instruction": "点击文章正文中的「查看完整评测报告」链接",
+      "kind": "text_link",
+      "has_text": true,
+      "container": "article_body",
+      "gt_bbox_xyxy": [
+        150.0,
+        482.0,
+        288.0,
+        514.0
+      ],
+      "gt_center": [
+        219.0,
+        498.0
+      ],
+      "predicted": true,
+      "predicted_by": "direct",
+      "point": [
+        197.63,
+        504.0
+      ],
+      "point_derived": false,
+      "pred_bbox_xyxy": [
+        113.66,
+        496.0,
+        281.6,
+        512.0
+      ],
+      "hit": true,
+      "center_distance_px": 22.196,
+      "center_hit": false,
+      "iou": 0.421336,
+      "iou_hit": false,
+      "candidate_count": 0,
+      "any_candidate_hit": null,
+      "latency_ms": 1937.27
+    },
+    {
+      "target_id": "light_web_article__action_star",
+      "image": "light_web_article.png",
+      "instruction": "点击文章底部的「收藏」按钮（左侧带星形图标）",
+      "kind": "icon_label",
+      "has_text": true,
+      "container": "article_actions",
+      "gt_bbox_xyxy": [
+        72.0,
+        532.0,
+        172.0,
+        576.0
+      ],
+      "gt_center": [
+        122.0,
+        554.0
+      ],
+      "predicted": true,
+      "predicted_by": "direct",
+      "point": [
+        174.59,
+        550.08
+      ],
+      "point_derived": false,
+      "pred_bbox_xyxy": [
+        72.7,
+        525.44,
+        276.48,
+        574.72
+      ],
+      "hit": false,
+      "center_distance_px": 52.736,
+      "center_hit": false,
+      "iou": 0.415884,
+      "iou_hit": false,
+      "candidate_count": 0,
+      "any_candidate_hit": null,
+      "latency_ms": 1832.72
+    },
+    {
+      "target_id": "light_web_article__action_share",
+      "image": "light_web_article.png",
+      "instruction": "点击文章底部的「分享」按钮（左侧带分享图标）",
+      "kind": "icon_label",
+      "has_text": true,
+      "container": "article_actions",
+      "gt_bbox_xyxy": [
+        184.0,
+        532.0,
+        284.0,
+        576.0
+      ],
+      "gt_center": [
+        234.0,
+        554.0
+      ],
+      "predicted": true,
+      "predicted_by": "direct",
+      "point": [
+        230.4,
+        551.36
+      ],
+      "point_derived": false,
+      "pred_bbox_xyxy": [
+        184.32,
+        528.0,
+        276.48,
+        574.72
+      ],
+      "hit": true,
+      "center_distance_px": 4.464,
+      "center_hit": true,
+      "iou": 0.825618,
+      "iou_hit": true,
+      "candidate_count": 0,
+      "any_candidate_hit": null,
+      "latency_ms": 1822.88
+    },
+    {
+      "target_id": "light_web_article__action_like",
+      "image": "light_web_article.png",
+      "instruction": "点击文章底部的爱心图标，为文章点赞",
+      "kind": "icon_only",
+      "has_text": false,
+      "container": "article_actions",
+      "gt_bbox_xyxy": [
+        518.0,
+        534.0,
+        558.0,
+        574.0
+      ],
+      "gt_center": [
+        538.0,
+        554.0
+      ],
+      "predicted": true,
+      "predicted_by": "direct",
+      "point": [
+        542.21,
+        547.2
+      ],
+      "point_derived": false,
+      "pred_bbox_xyxy": [
+        527.36,
+        528.0,
+        557.06,
+        566.4
+      ],
+      "hit": true,
+      "center_distance_px": 7.998,
+      "center_hit": true,
+      "iou": 0.541154,
+      "iou_hit": true,
+      "candidate_count": 0,
+      "any_candidate_hit": null,
+      "latency_ms": 1974.08
+    },
+    {
+      "target_id": "light_web_article__action_comment",
+      "image": "light_web_article.png",
+      "instruction": "点击文章底部的评论气泡图标，查看评论区",
+      "kind": "icon_only",
+      "has_text": false,
+      "container": "article_actions",
+      "gt_bbox_xyxy": [
+        570.0,
+        534.0,
+        610.0,
+        574.0
+      ],
+      "gt_center": [
+        590.0,
+        554.0
+      ],
+      "predicted": true,
+      "predicted_by": "direct",
+      "point": [
+        540.67,
+        553.6
+      ],
+      "point_derived": false,
+      "pred_bbox_xyxy": [
+        524.29,
+        540.8,
+        557.06,
+        566.4
+      ],
+      "hit": false,
+      "center_distance_px": 49.332,
+      "center_hit": false,
+      "iou": 0.0,
+      "iou_hit": false,
+      "candidate_count": 0,
+      "any_candidate_hit": null,
+      "latency_ms": 2010.53
+    },
+    {
+      "target_id": "light_web_article__action_more",
+      "image": "light_web_article.png",
+      "instruction": "点击文章底部的三个点图标，打开更多操作菜单",
+      "kind": "icon_only",
+      "has_text": false,
+      "container": "article_actions",
+      "gt_bbox_xyxy": [
+        622.0,
+        534.0,
+        662.0,
+        574.0
+      ],
+      "gt_center": [
+        642.0,
+        554.0
+      ],
+      "predicted": true,
+      "predicted_by": "direct",
+      "point": [
+        641.02,
+        553.92
+      ],
+      "point_derived": false,
+      "pred_bbox_xyxy": [
+        626.69,
+        544.64,
+        655.36,
+        563.2
+      ],
+      "hit": true,
+      "center_distance_px": 0.983,
+      "center_hit": true,
+      "iou": 0.332572,
+      "iou_hit": false,
+      "candidate_count": 0,
+      "any_candidate_hit": null,
+      "latency_ms": 1952.31
+    },
+    {
+      "target_id": "light_web_article__hot_workplace",
+      "image": "light_web_article.png",
+      "instruction": "点击右侧「热门推荐」中的「AI 助手走进办公室」链接",
+      "kind": "text_link",
+      "has_text": true,
+      "container": "sidebar",
+      "gt_bbox_xyxy": [
+        760.0,
+        170.0,
+        968.0,
+        206.0
+      ],
+      "gt_center": [
+        864.0,
+        188.0
+      ],
+      "predicted": true,
+      "predicted_by": "direct",
+      "point": [
+        835.58,
+        186.24
+      ],
+      "point_derived": false,
+      "pred_bbox_xyxy": [
+        749.57,
+        172.8,
+        921.6,
+        199.68
+      ],
+      "hit": true,
+      "center_distance_px": 28.474,
+      "center_hit": false,
+      "iou": 0.559167,
+      "iou_hit": true,
+      "candidate_count": 0,
+      "any_candidate_hit": null,
+      "latency_ms": 1922.72
+    },
+    {
+      "target_id": "light_web_article__hot_battery",
+      "image": "light_web_article.png",
+      "instruction": "点击右侧「热门推荐」中的「固态电池量产提速」链接",
+      "kind": "text_link",
+      "has_text": true,
+      "container": "sidebar",
+      "gt_bbox_xyxy": [
+        760.0,
+        226.0,
+        968.0,
+        262.0
+      ],
+      "gt_center": [
+        864.0,
+        244.0
+      ],
+      "predicted": true,
+      "predicted_by": "direct",
+      "point": [
+        845.31,
+        243.2
+      ],
+      "point_derived": false,
+      "pred_bbox_xyxy": [
+        748.54,
+        230.4,
+        942.08,
+        256.0
+      ],
+      "hit": true,
+      "center_distance_px": 18.707,
+      "center_hit": false,
+      "iou": 0.599026,
+      "iou_hit": true,
+      "candidate_count": 0,
+      "any_candidate_hit": null,
+      "latency_ms": 1888.58
+    },
+    {
+      "target_id": "light_web_article__hot_opensource",
+      "image": "light_web_article.png",
+      "instruction": "点击右侧「热门推荐」中的「开源模型生态观察」链接",
+      "kind": "text_link",
+      "has_text": true,
+      "container": "sidebar",
+      "gt_bbox_xyxy": [
+        760.0,
+        282.0,
+        968.0,
+        318.0
+      ],
+      "gt_center": [
+        864.0,
+        300.0
+      ],
+      "predicted": true,
+      "predicted_by": "direct",
+      "point": [
+        827.39,
+        297.6
+      ],
+      "point_derived": false,
+      "pred_bbox_xyxy": [
+        742.4,
+        278.4,
+        912.38,
+        316.8
+      ],
+      "hit": true,
+      "center_distance_px": 36.689,
+      "center_hit": false,
+      "iou": 0.608652,
+      "iou_hit": true,
+      "candidate_count": 0,
+      "any_candidate_hit": null,
+      "latency_ms": 1919.15
+    },
+    {
+      "target_id": "light_web_article__subscribe_button",
+      "image": "light_web_article.png",
+      "instruction": "点击侧栏底部的「订阅周刊」按钮，订阅每周精选",
+      "kind": "button",
+      "has_text": true,
+      "container": "sidebar",
+      "gt_bbox_xyxy": [
+        760.0,
+        506.0,
+        960.0,
+        552.0
+      ],
+      "gt_center": [
+        860.0,
+        529.0
+      ],
+      "predicted": true,
+      "predicted_by": "direct",
+      "point": [
+        856.06,
+        525.76
+      ],
+      "point_derived": false,
+      "pred_bbox_xyxy": [
+        759.81,
+        504.32,
+        952.32,
+        547.2
+      ],
+      "hit": true,
+      "center_distance_px": 5.101,
+      "center_hit": true,
+      "iou": 0.831327,
+      "iou_hit": true,
+      "candidate_count": 0,
+      "any_candidate_hit": null,
+      "latency_ms": 1881.43
+    },
+    {
+      "target_id": "dark_web_console__rail_home",
+      "image": "dark_web_console.png",
+      "instruction": "点击左侧导航栏的主页图标，回到服务概览",
+      "kind": "icon_only",
+      "has_text": false,
+      "container": "sidebar",
+      "gt_bbox_xyxy": [
+        17.0,
+        106.0,
+        61.0,
+        150.0
+      ],
+      "gt_center": [
+        39.0,
+        128.0
+      ],
+      "predicted": true,
+      "predicted_by": "direct",
+      "point": [
+        44.03,
+        132.48
+      ],
+      "point_derived": false,
+      "pred_bbox_xyxy": [
+        22.53,
+        108.8,
+        65.54,
+        156.16
+      ],
+      "hit": true,
+      "center_distance_px": 6.736,
+      "center_hit": true,
+      "iou": 0.663723,
+      "iou_hit": true,
+      "candidate_count": 0,
+      "any_candidate_hit": null,
+      "latency_ms": 2016.81
+    },
+    {
+      "target_id": "dark_web_console__rail_chart",
+      "image": "dark_web_console.png",
+      "instruction": "点击左侧导航栏的柱状图图标，查看指标监控",
+      "kind": "icon_only",
+      "has_text": false,
+      "container": "sidebar",
+      "gt_bbox_xyxy": [
+        17.0,
+        164.0,
+        61.0,
+        208.0
+      ],
+      "gt_center": [
+        39.0,
+        186.0
+      ],
+      "predicted": true,
+      "predicted_by": "direct",
+      "point": [
+        46.08,
+        182.4
+      ],
+      "point_derived": false,
+      "pred_bbox_xyxy": [
+        22.53,
+        160.0,
+        69.63,
+        204.8
+      ],
+      "hit": true,
+      "center_distance_px": 7.943,
+      "center_hit": true,
+      "iou": 0.633787,
+      "iou_hit": true,
+      "candidate_count": 0,
+      "any_candidate_hit": null,
+      "latency_ms": 2401.73
+    },
+    {
+      "target_id": "dark_web_console__rail_settings",
+      "image": "dark_web_console.png",
+      "instruction": "Click the gear icon in the left navigation rail to open settings",
+      "kind": "icon_only",
+      "has_text": false,
+      "container": "sidebar",
+      "gt_bbox_xyxy": [
+        17.0,
+        218.0,
+        61.0,
+        262.0
+      ],
+      "gt_center": [
+        39.0,
+        240.0
+      ],
+      "predicted": true,
+      "predicted_by": "direct",
+      "point": [
+        44.03,
+        182.4
+      ],
+      "point_derived": false,
+      "pred_bbox_xyxy": [
+        22.53,
+        144.0,
+        65.54,
+        220.8
+      ],
+      "hit": false,
+      "center_distance_px": 57.819,
+      "center_hit": false,
+      "iou": 0.020991,
+      "iou_hit": false,
+      "candidate_count": 0,
+      "any_candidate_hit": null,
+      "latency_ms": 2047.99
+    },
+    {
+      "target_id": "dark_web_console__rail_user",
+      "image": "dark_web_console.png",
+      "instruction": "点击左侧导航栏的人物图标，打开账户与团队管理",
+      "kind": "icon_only",
+      "has_text": false,
+      "container": "sidebar",
+      "gt_bbox_xyxy": [
+        17.0,
+        274.0,
+        61.0,
+        318.0
+      ],
+      "gt_center": [
+        39.0,
+        296.0
+      ],
+      "predicted": true,
+      "predicted_by": "direct",
+      "point": [
+        49.15,
+        290.88
+      ],
+      "point_derived": false,
+      "pred_bbox_xyxy": [
+        18.43,
+        265.6,
+        79.87,
+        316.16
+      ],
+      "hit": true,
+      "center_distance_px": 11.368,
+      "center_hit": true,
+      "iou": 0.55263,
+      "iou_hit": true,
+      "candidate_count": 0,
+      "any_candidate_hit": null,
+      "latency_ms": 1808.78
+    },
+    {
+      "target_id": "dark_web_console__search_input",
+      "image": "dark_web_console.png",
+      "instruction": "在顶部搜索框中输入服务名、指标或告警关键词",
+      "kind": "input",
+      "has_text": true,
+      "container": "top_bar",
+      "gt_bbox_xyxy": [
+        337.0,
+        16.0,
+        585.0,
+        54.0
+      ],
+      "gt_center": [
+        461.0,
+        35.0
+      ],
+      "predicted": true,
+      "predicted_by": "direct",
+      "point": [
+        467.97,
+        32.32
+      ],
+      "point_derived": false,
+      "pred_bbox_xyxy": [
+        352.26,
+        19.84,
+        583.68,
+        44.8
+      ],
+      "hit": true,
+      "center_distance_px": 7.467,
+      "center_hit": true,
+      "iou": 0.612929,
+      "iou_hit": true,
+      "candidate_count": 0,
+      "any_candidate_hit": null,
+      "latency_ms": 1866.8
+    },
+    {
+      "target_id": "dark_web_console__refresh_button",
+      "image": "dark_web_console.png",
+      "instruction": "Click the refresh icon in the top bar to reload the latest metrics",
+      "kind": "icon_only",
+      "has_text": false,
+      "container": "top_bar",
+      "gt_bbox_xyxy": [
+        597.0,
+        15.0,
+        635.0,
+        53.0
+      ],
+      "gt_center": [
+        616.0,
+        34.0
+      ],
+      "predicted": true,
+      "predicted_by": "direct",
+      "point": [
+        611.84,
+        29.12
+      ],
+      "point_derived": false,
+      "pred_bbox_xyxy": [
+        598.02,
+        15.36,
+        625.66,
+        42.88
+      ],
+      "hit": true,
+      "center_distance_px": 6.412,
+      "center_hit": true,
+      "iou": 0.526768,
+      "iou_hit": true,
+      "candidate_count": 0,
+      "any_candidate_hit": null,
+      "latency_ms": 1952.24
+    },
+    {
+      "target_id": "dark_web_console__bell_button",
+      "image": "dark_web_console.png",
+      "instruction": "点击右上角的通知铃铛图标，查看未读告警提醒",
+      "kind": "icon_only",
+      "has_text": false,
+      "container": "top_bar",
+      "gt_bbox_xyxy": [
+        645.0,
+        15.0,
+        683.0,
+        53.0
+      ],
+      "gt_center": [
+        664.0,
+        34.0
+      ],
+      "predicted": true,
+      "predicted_by": "direct",
+      "point": [
+        652.8,
+        29.44
+      ],
+      "point_derived": false,
+      "pred_bbox_xyxy": [
+        629.76,
+        15.36,
+        675.84,
+        43.52
+      ],
+      "hit": true,
+      "center_distance_px": 12.093,
+      "center_hit": true,
+      "iou": 0.463631,
+      "iou_hit": false,
+      "candidate_count": 0,
+      "any_candidate_hit": null,
+      "latency_ms": 1980.3
+    },
+    {
+      "target_id": "dark_web_console__tab_overview",
+      "image": "dark_web_console.png",
+      "instruction": "点击「概览」标签页，查看整体运行状态",
+      "kind": "tab",
+      "has_text": true,
+      "container": "tabs",
+      "gt_bbox_xyxy": [
+        838.0,
+        92.0,
+        912.0,
+        130.0
+      ],
+      "gt_center": [
+        875.0,
+        111.0
+      ],
+      "predicted": true,
+      "predicted_by": "direct",
+      "point": [
+        878.59,
+        113.92
+      ],
+      "point_derived": false,
+      "pred_bbox_xyxy": [
+        844.8,
+        96.64,
+        912.38,
+        131.2
+      ],
+      "hit": true,
+      "center_distance_px": 4.628,
+      "center_hit": true,
+      "iou": 0.771496,
+      "iou_hit": true,
+      "candidate_count": 0,
+      "any_candidate_hit": null,
+      "latency_ms": 1972.11
+    },
+    {
+      "target_id": "dark_web_console__tab_alerts",
+      "image": "dark_web_console.png",
+      "instruction": "点击「告警」标签页，查看全部告警事件",
+      "kind": "tab",
+      "has_text": true,
+      "container": "tabs",
+      "gt_bbox_xyxy": [
+        918.0,
+        92.0,
+        992.0,
+        130.0
+      ],
+      "gt_center": [
+        955.0,
+        111.0
+      ],
+      "predicted": true,
+      "predicted_by": "direct",
+      "point": [
+        878.59,
+        112.96
+      ],
+      "point_derived": false,
+      "pred_bbox_xyxy": [
+        844.8,
+        94.72,
+        912.38,
+        131.2
+      ],
+      "hit": false,
+      "center_distance_px": 76.435,
+      "center_hit": false,
+      "iou": 0.0,
+      "iou_hit": false,
+      "candidate_count": 0,
+      "any_candidate_hit": null,
+      "latency_ms": 1865.5
+    },
+    {
+      "target_id": "dark_web_console__filter_button",
+      "image": "dark_web_console.png",
+      "instruction": "点击告警列表右上角的「最近 24 小时」筛选按钮，切换统计时间范围",
+      "kind": "button",
+      "has_text": true,
+      "container": "alert_panel",
+      "gt_bbox_xyxy": [
+        692.0,
+        282.0,
+        846.0,
+        320.0
+      ],
+      "gt_center": [
+        769.0,
+        301.0
+      ],
+      "predicted": true,
+      "predicted_by": "direct",
+      "point": [
+        768.0,
+        300.16
+      ],
+      "point_derived": false,
+      "pred_bbox_xyxy": [
+        691.2,
+        284.16,
+        844.8,
+        316.16
+      ],
+      "hit": true,
+      "center_distance_px": 1.306,
+      "center_hit": true,
+      "iou": 0.831904,
+      "iou_hit": true,
+      "candidate_count": 0,
+      "any_candidate_hit": null,
+      "latency_ms": 1925.08
+    },
+    {
+      "target_id": "dark_web_console__export_button",
+      "image": "dark_web_console.png",
+      "instruction": "Click the 导出报表 button to export the current alert report as CSV",
+      "kind": "button",
+      "has_text": true,
+      "container": "alert_panel",
+      "gt_bbox_xyxy": [
+        858.0,
+        282.0,
+        968.0,
+        320.0
+      ],
+      "gt_center": [
+        913.0,
+        301.0
+      ],
+      "predicted": true,
+      "predicted_by": "direct",
+      "point": [
+        900.61,
+        300.48
+      ],
+      "point_derived": false,
+      "pred_bbox_xyxy": [
+        840.7,
+        282.24,
+        960.51,
+        318.72
+      ],
+      "hit": true,
+      "center_distance_px": 12.401,
+      "center_hit": true,
+      "iou": 0.777278,
+      "iou_hit": true,
+      "candidate_count": 0,
+      "any_candidate_hit": null,
+      "latency_ms": 2328.5
+    },
+    {
+      "target_id": "dark_web_console__alert_link_1",
+      "image": "dark_web_console.png",
+      "instruction": "在「最近告警」列表中，点击第 1 条告警（支付网关）的「查看」链接",
+      "kind": "text_link",
+      "has_text": true,
+      "container": "alert_list",
+      "gt_bbox_xyxy": [
+        900.0,
+        366.0,
+        958.0,
+        398.0
+      ],
+      "gt_center": [
+        929.0,
+        382.0
+      ],
+      "predicted": true,
+      "predicted_by": "direct",
+      "point": [
+        916.48,
+        382.4
+      ],
+      "point_derived": false,
+      "pred_bbox_xyxy": [
+        890.88,
+        368.0,
+        942.08,
+        396.8
+      ],
+      "hit": true,
+      "center_distance_px": 12.526,
+      "center_hit": true,
+      "iou": 0.572015,
+      "iou_hit": true,
+      "candidate_count": 0,
+      "any_candidate_hit": null,
+      "latency_ms": 1991.63
+    },
+    {
+      "target_id": "dark_web_console__alert_link_2",
+      "image": "dark_web_console.png",
+      "instruction": "在「最近告警」列表中，点击第 2 条告警（对象存储）的「查看」链接",
+      "kind": "text_link",
+      "has_text": true,
+      "container": "alert_list",
+      "gt_bbox_xyxy": [
+        900.0,
+        410.0,
+        958.0,
+        442.0
+      ],
+      "gt_center": [
+        929.0,
+        426.0
+      ],
+      "predicted": true,
+      "predicted_by": "direct",
+      "point": [
+        916.48,
+        424.0
+      ],
+      "point_derived": false,
+      "pred_bbox_xyxy": [
+        890.88,
+        410.24,
+        942.08,
+        437.76
+      ],
+      "hit": true,
+      "center_distance_px": 12.679,
+      "center_hit": true,
+      "iou": 0.549621,
+      "iou_hit": true,
+      "candidate_count": 0,
+      "any_candidate_hit": null,
+      "latency_ms": 2139.42
+    },
+    {
+      "target_id": "dark_web_console__alert_link_3",
+      "image": "dark_web_console.png",
+      "instruction": "在「最近告警」列表中，点击第 3 条告警（语音网关）的「查看」链接",
+      "kind": "text_link",
+      "has_text": true,
+      "container": "alert_list",
+      "gt_bbox_xyxy": [
+        900.0,
+        454.0,
+        958.0,
+        486.0
+      ],
+      "gt_center": [
+        929.0,
+        470.0
+      ],
+      "predicted": true,
+      "predicted_by": "direct",
+      "point": [
+        921.6,
+        463.68
+      ],
+      "point_derived": false,
+      "pred_bbox_xyxy": [
+        890.88,
+        451.2,
+        952.32,
+        476.16
+      ],
+      "hit": true,
+      "center_distance_px": 9.732,
+      "center_hit": true,
+      "iou": 0.519885,
+      "iou_hit": true,
+      "candidate_count": 0,
+      "any_candidate_hit": null,
+      "latency_ms": 2011.42
+    },
+    {
+      "target_id": "light_desktop_files__desktop_projects",
+      "image": "light_desktop_files.png",
+      "instruction": "双击桌面左侧的「项目资料」文件夹图标，打开该项目目录",
+      "kind": "icon_label",
+      "has_text": true,
+      "container": "desktop",
+      "gt_bbox_xyxy": [
+        32.0,
+        42.0,
+        130.0,
+        138.0
+      ],
+      "gt_center": [
+        81.0,
+        90.0
+      ],
+      "predicted": true,
+      "predicted_by": "direct",
+      "point": [
+        79.36,
+        93.76
+      ],
+      "point_derived": false,
+      "pred_bbox_xyxy": [
+        31.74,
+        43.52,
+        126.98,
+        144.0
+      ],
+      "hit": true,
+      "center_distance_px": 4.102,
+      "center_hit": true,
+      "iou": 0.897012,
+      "iou_hit": true,
+      "candidate_count": 0,
+      "any_candidate_hit": null,
+      "latency_ms": 1866.07
+    },
+    {
+      "target_id": "light_desktop_files__desktop_design",
+      "image": "light_desktop_files.png",
+      "instruction": "双击桌面左侧的「设计稿」图片图标，查看界面设计稿",
+      "kind": "icon_label",
+      "has_text": true,
+      "container": "desktop",
+      "gt_bbox_xyxy": [
+        32.0,
+        156.0,
+        130.0,
+        252.0
+      ],
+      "gt_center": [
+        81.0,
+        204.0
+      ],
+      "predicted": true,
+      "predicted_by": "direct",
+      "point": [
+        79.87,
+        202.56
+      ],
+      "point_derived": false,
+      "pred_bbox_xyxy": [
+        34.82,
+        156.8,
+        124.93,
+        248.32
+      ],
+      "hit": true,
+      "center_distance_px": 1.83,
+      "center_hit": true,
+      "iou": 0.87658,
+      "iou_hit": true,
+      "candidate_count": 0,
+      "any_candidate_hit": null,
+      "latency_ms": 1979.09
+    },
+    {
+      "target_id": "light_desktop_files__desktop_trash",
+      "image": "light_desktop_files.png",
+      "instruction": "双击桌面左侧的「回收站」图标，清空已删除的文件",
+      "kind": "icon_label",
+      "has_text": true,
+      "container": "desktop",
+      "gt_bbox_xyxy": [
+        32.0,
+        274.0,
+        130.0,
+        370.0
+      ],
+      "gt_center": [
+        81.0,
+        322.0
+      ],
+      "predicted": true,
+      "predicted_by": "direct",
+      "point": [
+        79.36,
+        322.56
+      ],
+      "point_derived": false,
+      "pred_bbox_xyxy": [
+        31.74,
+        268.8,
+        126.98,
+        376.32
+      ],
+      "hit": true,
+      "center_distance_px": 1.733,
+      "center_hit": true,
+      "iou": 0.865904,
+      "iou_hit": true,
+      "candidate_count": 0,
+      "any_candidate_hit": null,
+      "latency_ms": 2352.57
+    },
+    {
+      "target_id": "light_desktop_files__task_home",
+      "image": "light_desktop_files.png",
+      "instruction": "点击底部任务栏的主页图标，打开开始菜单",
+      "kind": "icon_only",
+      "has_text": false,
+      "container": "taskbar",
+      "gt_bbox_xyxy": [
+        405.0,
+        595.0,
+        445.0,
+        635.0
+      ],
+      "gt_center": [
+        425.0,
+        615.0
+      ],
+      "predicted": true,
+      "predicted_by": "direct",
+      "point": [
+        428.03,
+        614.08
+      ],
+      "point_derived": false,
+      "pred_bbox_xyxy": [
+        411.65,
+        595.84,
+        444.42,
+        632.32
+      ],
+      "hit": true,
+      "center_distance_px": 3.167,
+      "center_hit": true,
+      "iou": 0.747156,
+      "iou_hit": true,
+      "candidate_count": 0,
+      "any_candidate_hit": null,
+      "latency_ms": 2080.83
+    },
+    {
+      "target_id": "light_desktop_files__task_browser",
+      "image": "light_desktop_files.png",
+      "instruction": "点击底部任务栏的地球图标，打开浏览器",
+      "kind": "icon_only",
+      "has_text": false,
+      "container": "taskbar",
+      "gt_bbox_xyxy": [
+        463.0,
+        595.0,
+        503.0,
+        635.0
+      ],
+      "gt_center": [
+        483.0,
+        615.0
+      ],
+      "predicted": true,
+      "predicted_by": "direct",
+      "point": [
+        480.77,
+        612.8
+      ],
+      "point_derived": false,
+      "pred_bbox_xyxy": [
+        465.92,
+        595.84,
+        495.62,
+        629.76
+      ],
+      "hit": true,
+      "center_distance_px": 3.133,
+      "center_hit": true,
+      "iou": 0.62964,
+      "iou_hit": true,
+      "candidate_count": 0,
+      "any_candidate_hit": null,
+      "latency_ms": 2211.47
+    },
+    {
+      "target_id": "light_desktop_files__task_settings",
+      "image": "light_desktop_files.png",
+      "instruction": "点击底部任务栏的齿轮图标，打开系统设置",
+      "kind": "icon_only",
+      "has_text": false,
+      "container": "taskbar",
+      "gt_bbox_xyxy": [
+        521.0,
+        595.0,
+        561.0,
+        635.0
+      ],
+      "gt_center": [
+        541.0,
+        615.0
+      ],
+      "predicted": true,
+      "predicted_by": "direct",
+      "point": [
+        480.77,
+        609.6
+      ],
+      "point_derived": false,
+      "pred_bbox_xyxy": [
+        465.92,
+        592.0,
+        495.62,
+        627.2
+      ],
+      "hit": false,
+      "center_distance_px": 60.472,
+      "center_hit": false,
+      "iou": 0.0,
+      "iou_hit": false,
+      "candidate_count": 0,
+      "any_candidate_hit": null,
+      "latency_ms": 2252.65
+    },
+    {
+      "target_id": "light_desktop_files__task_mail",
+      "image": "light_desktop_files.png",
+      "instruction": "点击底部任务栏的信封图标，打开邮件应用",
+      "kind": "icon_only",
+      "has_text": false,
+      "container": "taskbar",
+      "gt_bbox_xyxy": [
+        579.0,
+        595.0,
+        619.0,
+        635.0
+      ],
+      "gt_center": [
+        599.0,
+        615.0
+      ],
+      "predicted": true,
+      "predicted_by": "direct",
+      "point": [
+        593.92,
+        612.8
+      ],
+      "point_derived": false,
+      "pred_bbox_xyxy": [
+        574.46,
+        595.84,
+        613.38,
+        629.76
+      ],
+      "hit": true,
+      "center_distance_px": 5.536,
+      "center_hit": true,
+      "iou": 0.664864,
+      "iou_hit": true,
+      "candidate_count": 0,
+      "any_candidate_hit": null,
+      "latency_ms": 2044.21
+    },
+    {
+      "target_id": "light_desktop_files__title_search",
+      "image": "light_desktop_files.png",
+      "instruction": "点击窗口右上角的放大镜图标，搜索文件",
+      "kind": "icon_only",
+      "has_text": false,
+      "container": "window_titlebar",
+      "gt_bbox_xyxy": [
+        896.0,
+        51.0,
+        930.0,
+        85.0
+      ],
+      "gt_center": [
+        913.0,
+        68.0
+      ],
+      "predicted": true,
+      "predicted_by": "direct",
+      "point": [
+        905.73,
+        60.48
+      ],
+      "point_derived": false,
+      "pred_bbox_xyxy": [
+        891.9,
+        47.36,
+        919.55,
+        73.6
+      ],
+      "hit": true,
+      "center_distance_px": 10.46,
+      "center_hit": true,
+      "iou": 0.394447,
+      "iou_hit": false,
+      "candidate_count": 0,
+      "any_candidate_hit": null,
+      "latency_ms": 1880.64
+    },
+    {
+      "target_id": "light_desktop_files__title_close",
+      "image": "light_desktop_files.png",
+      "instruction": "点击窗口右上角的 × 图标，关闭文件资源管理器窗口",
+      "kind": "icon_only",
+      "has_text": false,
+      "container": "window_titlebar",
+      "gt_bbox_xyxy": [
+        940.0,
+        51.0,
+        974.0,
+        85.0
+      ],
+      "gt_center": [
+        957.0,
+        68.0
+      ],
+      "predicted": true,
+      "predicted_by": "direct",
+      "point": [
+        954.37,
+        65.6
+      ],
+      "point_derived": false,
+      "pred_bbox_xyxy": [
+        942.08,
+        51.84,
+        966.66,
+        79.36
+      ],
+      "hit": true,
+      "center_distance_px": 3.56,
+      "center_hit": true,
+      "iou": 0.585157,
+      "iou_hit": true,
+      "candidate_count": 0,
+      "any_candidate_hit": null,
+      "latency_ms": 1960.54
+    },
+    {
+      "target_id": "light_desktop_files__toolbar_back",
+      "image": "light_desktop_files.png",
+      "instruction": "点击工具栏左侧的返回箭头，回到上一个文件夹",
+      "kind": "icon_only",
+      "has_text": false,
+      "container": "window_toolbar",
+      "gt_bbox_xyxy": [
+        186.0,
+        102.0,
+        222.0,
+        138.0
+      ],
+      "gt_center": [
+        204.0,
+        120.0
+      ],
+      "predicted": true,
+      "predicted_by": "direct",
+      "point": [
+        204.8,
+        122.88
+      ],
+      "point_derived": false,
+      "pred_bbox_xyxy": [
+        184.32,
+        104.96,
+        225.28,
+        140.8
+      ],
+      "hit": true,
+      "center_distance_px": 2.989,
+      "center_hit": true,
+      "iou": 0.755408,
+      "iou_hit": true,
+      "candidate_count": 0,
+      "any_candidate_hit": null,
+      "latency_ms": 2402.62
+    },
+    {
+      "target_id": "light_desktop_files__toolbar_refresh",
+      "image": "light_desktop_files.png",
+      "instruction": "Click the refresh icon in the toolbar to reload the file list",
+      "kind": "icon_only",
+      "has_text": false,
+      "container": "window_toolbar",
+      "gt_bbox_xyxy": [
+        230.0,
+        102.0,
+        266.0,
+        138.0
+      ],
+      "gt_center": [
+        248.0,
+        120.0
+      ],
+      "predicted": true,
+      "predicted_by": "direct",
+      "point": [
+        239.1,
+        123.2
+      ],
+      "point_derived": false,
+      "pred_bbox_xyxy": [
+        217.09,
+        105.6,
+        261.12,
+        140.8
+      ],
+      "hit": true,
+      "center_distance_px": 9.458,
+      "center_hit": true,
+      "iou": 0.548708,
+      "iou_hit": true,
+      "candidate_count": 0,
+      "any_candidate_hit": null,
+      "latency_ms": 1961.58
+    },
+    {
+      "target_id": "light_desktop_files__new_folder_button",
+      "image": "light_desktop_files.png",
+      "instruction": "点击工具栏右侧的「新建文件夹」按钮，在当前位置创建文件夹",
+      "kind": "button",
+      "has_text": true,
+      "container": "window_toolbar",
+      "gt_bbox_xyxy": [
+        806.0,
+        100.0,
+        958.0,
+        136.0
+      ],
+      "gt_center": [
+        882.0,
+        118.0
+      ],
+      "predicted": true,
+      "predicted_by": "direct",
+      "point": [
+        878.59,
+        121.6
+      ],
+      "point_derived": false,
+      "pred_bbox_xyxy": [
+        806.91,
+        102.4,
+        950.27,
+        140.8
+      ],
+      "hit": true,
+      "center_distance_px": 4.959,
+      "center_hit": true,
+      "iou": 0.781947,
+      "iou_hit": true,
+      "candidate_count": 0,
+      "any_candidate_hit": null,
+      "latency_ms": 1868.94
+    },
+    {
+      "target_id": "light_desktop_files__side_docs",
+      "image": "light_desktop_files.png",
+      "instruction": "点击文件窗口左侧的「文档」链接，切换到文档目录",
+      "kind": "text_link",
+      "has_text": true,
+      "container": "window_sidebar",
+      "gt_bbox_xyxy": [
+        198.0,
+        196.0,
+        326.0,
+        234.0
+      ],
+      "gt_center": [
+        262.0,
+        215.0
+      ],
+      "predicted": true,
+      "predicted_by": "direct",
+      "point": [
+        257.54,
+        214.4
+      ],
+      "point_derived": false,
+      "pred_bbox_xyxy": [
+        189.44,
+        195.2,
+        325.63,
+        233.6
+      ],
+      "hit": true,
+      "center_distance_px": 4.5,
+      "center_hit": true,
+      "iou": 0.906338,
+      "iou_hit": true,
+      "candidate_count": 0,
+      "any_candidate_hit": null,
+      "latency_ms": 1914.72
+    },
+    {
+      "target_id": "light_desktop_files__side_pics",
+      "image": "light_desktop_files.png",
+      "instruction": "点击文件窗口左侧的「图片」链接，切换到图片目录",
+      "kind": "text_link",
+      "has_text": true,
+      "container": "window_sidebar",
+      "gt_bbox_xyxy": [
+        198.0,
+        242.0,
+        326.0,
+        280.0
+      ],
+      "gt_center": [
+        262.0,
+        261.0
+      ],
+      "predicted": true,
+      "predicted_by": "direct",
+      "point": [
+        256.0,
+        248.0
+      ],
+      "point_derived": false,
+      "pred_bbox_xyxy": [
+        184.32,
+        236.8,
+        327.68,
+        259.2
+      ],
+      "hit": true,
+      "center_distance_px": 14.318,
+      "center_hit": true,
+      "iou": 0.374826,
+      "iou_hit": false,
+      "candidate_count": 0,
+      "any_candidate_hit": null,
+      "latency_ms": 1899.19
+    },
+    {
+      "target_id": "light_desktop_files__side_downloads",
+      "image": "light_desktop_files.png",
+      "instruction": "点击文件窗口左侧的「下载」链接，切换到下载目录",
+      "kind": "text_link",
+      "has_text": true,
+      "container": "window_sidebar",
+      "gt_bbox_xyxy": [
+        198.0,
+        288.0,
+        326.0,
+        326.0
+      ],
+      "gt_center": [
+        262.0,
+        307.0
+      ],
+      "predicted": true,
+      "predicted_by": "direct",
+      "point": [
+        254.98,
+        280.96
+      ],
+      "point_derived": false,
+      "pred_bbox_xyxy": [
+        174.08,
+        243.2,
+        335.87,
+        318.72
+      ],
+      "hit": false,
+      "center_distance_px": 26.97,
+      "center_hit": false,
+      "iou": 0.299019,
+      "iou_hit": false,
+      "candidate_count": 0,
+      "any_candidate_hit": null,
+      "latency_ms": 1865.73
+    },
+    {
+      "target_id": "light_desktop_files__file_report",
+      "image": "light_desktop_files.png",
+      "instruction": "在文件列表中点击「季度报告.pdf」文件，选中或打开它",
+      "kind": "icon_label",
+      "has_text": true,
+      "container": "file_list",
+      "gt_bbox_xyxy": [
+        366.0,
+        210.0,
+        596.0,
+        250.0
+      ],
+      "gt_center": [
+        481.0,
+        230.0
+      ],
+      "predicted": true,
+      "predicted_by": "direct",
+      "point": [
+        456.19,
+        224.0
+      ],
+      "point_derived": false,
+      "pred_bbox_xyxy": [
+        359.42,
+        204.8,
+        552.96,
+        243.2
+      ],
+      "hit": true,
+      "center_distance_px": 25.525,
+      "center_hit": false,
+      "iou": 0.59541,
+      "iou_hit": true,
+      "candidate_count": 0,
+      "any_candidate_hit": null,
+      "latency_ms": 1848.48
+    },
+    {
+      "target_id": "light_desktop_files__file_budget",
+      "image": "light_desktop_files.png",
+      "instruction": "在文件列表中点击「预算表.xlsx」文件，选中或打开它",
+      "kind": "icon_label",
+      "has_text": true,
+      "container": "file_list",
+      "gt_bbox_xyxy": [
+        366.0,
+        262.0,
+        596.0,
+        302.0
+      ],
+      "gt_center": [
+        481.0,
+        282.0
+      ],
+      "predicted": true,
+      "predicted_by": "direct",
+      "point": [
+        471.55,
+        289.6
+      ],
+      "point_derived": false,
+      "pred_bbox_xyxy": [
+        359.42,
+        272.0,
+        583.68,
+        307.2
+      ],
+      "hit": true,
+      "center_distance_px": 12.127,
+      "center_hit": true,
+      "iou": 0.618201,
+      "iou_hit": true,
+      "candidate_count": 0,
+      "any_candidate_hit": null,
+      "latency_ms": 1979.55
+    },
+    {
+      "target_id": "dark_web_settings__back_button",
+      "image": "dark_web_settings.png",
+      "instruction": "点击左上角的返回箭头图标，返回上一页",
+      "kind": "icon_only",
+      "has_text": false,
+      "container": "top_bar",
+      "gt_bbox_xyxy": [
+        32.0,
+        20.0,
+        72.0,
+        60.0
+      ],
+      "gt_center": [
+        52.0,
+        40.0
+      ],
+      "predicted": true,
+      "predicted_by": "direct",
+      "point": [
+        68.1,
+        39.36
+      ],
+      "point_derived": false,
+      "pred_bbox_xyxy": [
+        35.84,
+        21.76,
+        100.35,
+        56.96
+      ],
+      "hit": true,
+      "center_distance_px": 16.113,
+      "center_hit": false,
+      "iou": 0.489943,
+      "iou_hit": false,
+      "candidate_count": 0,
+      "any_candidate_hit": null,
+      "latency_ms": 1653.05
+    },
+    {
+      "target_id": "dark_web_settings__search_button",
+      "image": "dark_web_settings.png",
+      "instruction": "点击右上角的放大镜图标，搜索设置项",
+      "kind": "icon_only",
+      "has_text": false,
+      "container": "top_bar",
+      "gt_bbox_xyxy": [
+        948.0,
+        20.0,
+        988.0,
+        60.0
+      ],
+      "gt_center": [
+        968.0,
+        40.0
+      ],
+      "predicted": true,
+      "predicted_by": "direct",
+      "point": [
+        965.63,
+        33.6
+      ],
+      "point_derived": false,
+      "pred_bbox_xyxy": [
+        947.2,
+        15.36,
+        984.06,
+        51.84
+      ],
+      "hit": true,
+      "center_distance_px": 6.825,
+      "center_hit": true,
+      "iou": 0.639103,
+      "iou_hit": true,
+      "candidate_count": 0,
+      "any_candidate_hit": null,
+      "latency_ms": 1912.31
+    },
+    {
+      "target_id": "dark_web_settings__nav_general",
+      "image": "dark_web_settings.png",
+      "instruction": "点击左侧设置导航中的「通用」项",
+      "kind": "text_link",
+      "has_text": true,
+      "container": "settings_nav",
+      "gt_bbox_xyxy": [
+        58.0,
+        156.0,
+        260.0,
+        198.0
+      ],
+      "gt_center": [
+        159.0,
+        177.0
+      ],
+      "predicted": true,
+      "predicted_by": "direct",
+      "point": [
+        154.62,
+        176.0
+      ],
+      "point_derived": false,
+      "pred_bbox_xyxy": [
+        53.25,
+        153.6,
+        256.0,
+        198.4
+      ],
+      "hit": true,
+      "center_distance_px": 4.493,
+      "center_hit": true,
+      "iou": 0.89891,
+      "iou_hit": true,
+      "candidate_count": 0,
+      "any_candidate_hit": null,
+      "latency_ms": 1768.13
+    },
+    {
+      "target_id": "dark_web_settings__nav_appearance",
+      "image": "dark_web_settings.png",
+      "instruction": "点击左侧设置导航中的「外观与主题」项",
+      "kind": "text_link",
+      "has_text": true,
+      "container": "settings_nav",
+      "gt_bbox_xyxy": [
+        58.0,
+        208.0,
+        260.0,
+        250.0
+      ],
+      "gt_center": [
+        159.0,
+        229.0
+      ],
+      "predicted": true,
+      "predicted_by": "direct",
+      "point": [
+        159.74,
+        223.36
+      ],
+      "point_derived": false,
+      "pred_bbox_xyxy": [
+        69.63,
+        190.72,
+        249.86,
+        256.0
+      ],
+      "hit": true,
+      "center_distance_px": 5.688,
+      "center_hit": true,
+      "iou": 0.596988,
+      "iou_hit": true,
+      "candidate_count": 0,
+      "any_candidate_hit": null,
+      "latency_ms": 1987.21
+    },
+    {
+      "target_id": "dark_web_settings__nav_notifications",
+      "image": "dark_web_settings.png",
+      "instruction": "点击左侧设置导航中的「通知」项",
+      "kind": "text_link",
+      "has_text": true,
+      "container": "settings_nav",
+      "gt_bbox_xyxy": [
+        58.0,
+        260.0,
+        260.0,
+        302.0
+      ],
+      "gt_center": [
+        159.0,
+        281.0
+      ],
+      "predicted": true,
+      "predicted_by": "direct",
+      "point": [
+        162.82,
+        244.16
+      ],
+      "point_derived": false,
+      "pred_bbox_xyxy": [
+        75.78,
+        224.64,
+        249.86,
+        263.68
+      ],
+      "hit": false,
+      "center_distance_px": 37.038,
+      "center_hit": false,
+      "iou": 0.043759,
+      "iou_hit": false,
+      "candidate_count": 0,
+      "any_candidate_hit": null,
+      "latency_ms": 1804.77
+    },
+    {
+      "target_id": "dark_web_settings__nav_security",
+      "image": "dark_web_settings.png",
+      "instruction": "点击左侧设置导航中的「账户与安全」项",
+      "kind": "text_link",
+      "has_text": true,
+      "container": "settings_nav",
+      "gt_bbox_xyxy": [
+        58.0,
+        312.0,
+        260.0,
+        354.0
+      ],
+      "gt_center": [
+        159.0,
+        333.0
+      ],
+      "predicted": true,
+      "predicted_by": "direct",
+      "point": [
+        151.55,
+        338.88
+      ],
+      "point_derived": false,
+      "pred_bbox_xyxy": [
+        75.78,
+        323.2,
+        227.33,
+        354.56
+      ],
+      "hit": true,
+      "center_distance_px": 9.491,
+      "center_hit": true,
+      "iou": 0.544732,
+      "iou_hit": true,
+      "candidate_count": 0,
+      "any_candidate_hit": null,
+      "latency_ms": 1974.94
+    },
+    {
+      "target_id": "dark_web_settings__nav_privacy",
+      "image": "dark_web_settings.png",
+      "instruction": "点击左侧设置导航中的「隐私」项",
+      "kind": "text_link",
+      "has_text": true,
+      "container": "settings_nav",
+      "gt_bbox_xyxy": [
+        58.0,
+        364.0,
+        260.0,
+        406.0
+      ],
+      "gt_center": [
+        159.0,
+        385.0
+      ],
+      "predicted": true,
+      "predicted_by": "direct",
+      "point": [
+        142.34,
+        350.72
+      ],
+      "point_derived": false,
+      "pred_bbox_xyxy": [
+        79.87,
+        333.44,
+        204.8,
+        368.0
+      ],
+      "hit": false,
+      "center_distance_px": 38.114,
+      "center_hit": false,
+      "iou": 0.040621,
+      "iou_hit": false,
+      "candidate_count": 0,
+      "any_candidate_hit": null,
+      "latency_ms": 1965.89
+    },
+    {
+      "target_id": "dark_web_settings__display_name_input",
+      "image": "dark_web_settings.png",
+      "instruction": "点击「显示名称」输入框，修改显示名称",
+      "kind": "input",
+      "has_text": true,
+      "container": "settings_form",
+      "gt_bbox_xyxy": [
+        612.0,
+        218.0,
+        952.0,
+        262.0
+      ],
+      "gt_center": [
+        782.0,
+        240.0
+      ],
+      "predicted": true,
+      "predicted_by": "direct",
+      "point": [
+        783.36,
+        238.4
+      ],
+      "point_derived": false,
+      "pred_bbox_xyxy": [
+        619.52,
+        211.2,
+        947.2,
+        265.6
+      ],
+      "hit": true,
+      "center_distance_px": 2.1,
+      "center_hit": true,
+      "iou": 0.784953,
+      "iou_hit": true,
+      "candidate_count": 0,
+      "any_candidate_hit": null,
+      "latency_ms": 1764.43
+    },
+    {
+      "target_id": "dark_web_settings__language_dropdown",
+      "image": "dark_web_settings.png",
+      "instruction": "Click the 界面语言 dropdown to choose a different language for the app",
+      "kind": "dropdown",
+      "has_text": true,
+      "container": "settings_form",
+      "gt_bbox_xyxy": [
+        612.0,
+        298.0,
+        952.0,
+        342.0
+      ],
+      "gt_center": [
+        782.0,
+        320.0
+      ],
+      "predicted": true,
+      "predicted_by": "direct",
+      "point": [
+        778.24,
+        321.92
+      ],
+      "point_derived": false,
+      "pred_bbox_xyxy": [
+        614.4,
+        304.0,
+        942.08,
+        339.84
+      ],
+      "hit": true,
+      "center_distance_px": 4.222,
+      "center_hit": true,
+      "iou": 0.78503,
+      "iou_hit": true,
+      "candidate_count": 0,
+      "any_candidate_hit": null,
+      "latency_ms": 1937.35
+    },
+    {
+      "target_id": "dark_web_settings__auto_update_toggle",
+      "image": "dark_web_settings.png",
+      "instruction": "点击「自动检查更新」右侧的开关（当前为开启状态），关闭自动更新",
+      "kind": "toggle",
+      "has_text": false,
+      "container": "settings_form",
+      "gt_bbox_xyxy": [
+        886.0,
+        396.0,
+        940.0,
+        426.0
+      ],
+      "gt_center": [
+        913.0,
+        411.0
+      ],
+      "predicted": true,
+      "predicted_by": "direct",
+      "point": [
+        908.8,
+        409.92
+      ],
+      "point_derived": false,
+      "pred_bbox_xyxy": [
+        871.42,
+        391.04,
+        946.18,
+        428.8
+      ],
+      "hit": true,
+      "center_distance_px": 4.337,
+      "center_hit": true,
+      "iou": 0.57387,
+      "iou_hit": true,
+      "candidate_count": 0,
+      "any_candidate_hit": null,
+      "latency_ms": 1861.29
+    },
+    {
+      "target_id": "dark_web_settings__telemetry_toggle",
+      "image": "dark_web_settings.png",
+      "instruction": "点击「发送使用统计」右侧的开关（当前为关闭状态），开启匿名使用统计",
+      "kind": "toggle",
+      "has_text": false,
+      "container": "settings_form",
+      "gt_bbox_xyxy": [
+        886.0,
+        462.0,
+        940.0,
+        492.0
+      ],
+      "gt_center": [
+        913.0,
+        477.0
+      ],
+      "predicted": true,
+      "predicted_by": "direct",
+      "point": [
+        911.87,
+        475.2
+      ],
+      "point_derived": false,
+      "pred_bbox_xyxy": [
+        881.66,
+        457.6,
+        942.08,
+        492.8
+      ],
+      "hit": true,
+      "center_distance_px": 2.125,
+      "center_hit": true,
+      "iou": 0.761713,
+      "iou_hit": true,
+      "candidate_count": 0,
+      "any_candidate_hit": null,
+      "latency_ms": 1981.41
+    },
+    {
+      "target_id": "dark_web_settings__changelog_link",
+      "image": "dark_web_settings.png",
+      "instruction": "点击面板左下角的「查看更新日志」链接，了解 v2.0 的更新内容",
+      "kind": "text_link",
+      "has_text": true,
+      "container": "settings_actions",
+      "gt_bbox_xyxy": [
+        330.0,
+        524.0,
+        424.0,
+        556.0
+      ],
+      "gt_center": [
+        377.0,
+        540.0
+      ],
+      "predicted": true,
+      "predicted_by": "direct",
+      "point": [
+        352.26,
+        529.92
+      ],
+      "point_derived": false,
+      "pred_bbox_xyxy": [
+        307.2,
+        519.04,
+        397.31,
+        540.8
+      ],
+      "hit": true,
+      "center_distance_px": 26.715,
+      "center_hit": false,
+      "iou": 0.294636,
+      "iou_hit": false,
+      "candidate_count": 0,
+      "any_candidate_hit": null,
+      "latency_ms": 2443.9
+    },
+    {
+      "target_id": "dark_web_settings__logout_button",
+      "image": "dark_web_settings.png",
+      "instruction": "点击「退出登录」按钮，退出当前账户",
+      "kind": "button",
+      "has_text": true,
+      "container": "settings_actions",
+      "gt_bbox_xyxy": [
+        640.0,
+        532.0,
+        794.0,
+        576.0
+      ],
+      "gt_center": [
+        717.0,
+        554.0
+      ],
+      "predicted": true,
+      "predicted_by": "direct",
+      "point": [
+        715.26,
+        547.84
+      ],
+      "point_derived": false,
+      "pred_bbox_xyxy": [
+        640.0,
+        525.44,
+        790.53,
+        570.24
+      ],
+      "hit": true,
+      "center_distance_px": 6.401,
+      "center_hit": true,
+      "iou": 0.741455,
+      "iou_hit": true,
+      "candidate_count": 0,
+      "any_candidate_hit": null,
+      "latency_ms": 1925.31
+    },
+    {
+      "target_id": "dark_web_settings__save_button",
+      "image": "dark_web_settings.png",
+      "instruction": "点击「保存更改」按钮，保存并应用当前设置",
+      "kind": "button",
+      "has_text": true,
+      "container": "settings_actions",
+      "gt_bbox_xyxy": [
+        800.0,
+        532.0,
+        954.0,
+        576.0
+      ],
+      "gt_center": [
+        877.0,
+        554.0
+      ],
+      "predicted": true,
+      "predicted_by": "direct",
+      "point": [
+        868.86,
+        552.32
+      ],
+      "point_derived": false,
+      "pred_bbox_xyxy": [
+        790.53,
+        525.44,
+        947.2,
+        579.2
+      ],
+      "hit": true,
+      "center_distance_px": 8.312,
+      "center_hit": true,
+      "iou": 0.742601,
+      "iou_hit": true,
+      "candidate_count": 0,
+      "any_candidate_hit": null,
+      "latency_ms": 2523.04
+    },
+    {
+      "target_id": "light_web_login__account_input",
+      "image": "light_web_login.png",
+      "instruction": "在登录表单的「手机号或邮箱」输入框中输入账号",
+      "kind": "input",
+      "has_text": true,
+      "container": "login_form",
+      "gt_bbox_xyxy": [
+        332.0,
+        190.0,
+        646.0,
+        236.0
+      ],
+      "gt_center": [
+        489.0,
+        213.0
+      ],
+      "predicted": true,
+      "predicted_by": "direct",
+      "point": [
+        487.42,
+        212.16
+      ],
+      "point_derived": false,
+      "pred_bbox_xyxy": [
+        331.78,
+        190.72,
+        643.07,
+        233.6
+      ],
+      "hit": true,
+      "center_distance_px": 1.789,
+      "center_hit": true,
+      "iou": 0.922873,
+      "iou_hit": true,
+      "candidate_count": 0,
+      "any_candidate_hit": null,
+      "latency_ms": 2421.12
+    },
+    {
+      "target_id": "light_web_login__password_input",
+      "image": "light_web_login.png",
+      "instruction": "点击登录表单中的「请输入密码」输入框，输入登录密码",
+      "kind": "input",
+      "has_text": true,
+      "container": "login_form",
+      "gt_bbox_xyxy": [
+        332.0,
+        246.0,
+        646.0,
+        292.0
+      ],
+      "gt_center": [
+        489.0,
+        269.0
+      ],
+      "predicted": true,
+      "predicted_by": "direct",
+      "point": [
+        486.4,
+        266.56
+      ],
+      "point_derived": false,
+      "pred_bbox_xyxy": [
+        327.68,
+        248.32,
+        645.12,
+        284.8
+      ],
+      "hit": true,
+      "center_distance_px": 3.566,
+      "center_hit": true,
+      "iou": 0.782286,
+      "iou_hit": true,
+      "candidate_count": 0,
+      "any_candidate_hit": null,
+      "latency_ms": 1812.59
+    },
+    {
+      "target_id": "light_web_login__password_eye",
+      "image": "light_web_login.png",
+      "instruction": "点击密码框右侧的眼睛图标，显示或隐藏密码",
+      "kind": "icon_only",
+      "has_text": false,
+      "container": "login_form",
+      "gt_bbox_xyxy": [
+        654.0,
+        248.0,
+        694.0,
+        290.0
+      ],
+      "gt_center": [
+        674.0,
+        269.0
+      ],
+      "predicted": true,
+      "predicted_by": "direct",
+      "point": [
+        670.21,
+        263.36
+      ],
+      "point_derived": false,
+      "pred_bbox_xyxy": [
+        653.31,
+        248.32,
+        687.1,
+        278.4
+      ],
+      "hit": true,
+      "center_distance_px": 6.795,
+      "center_hit": true,
+      "iou": 0.585415,
+      "iou_hit": true,
+      "candidate_count": 0,
+      "any_candidate_hit": null,
+      "latency_ms": 2388.27
+    },
+    {
+      "target_id": "light_web_login__remember_checkbox",
+      "image": "light_web_login.png",
+      "instruction": "点击「记住我」复选框（当前已勾选），取消或保持记住登录状态",
+      "kind": "checkbox",
+      "has_text": true,
+      "container": "login_form",
+      "gt_bbox_xyxy": [
+        332.0,
+        306.0,
+        424.0,
+        334.0
+      ],
+      "gt_center": [
+        378.0,
+        320.0
+      ],
+      "predicted": true,
+      "predicted_by": "direct",
+      "point": [
+        339.97,
+        318.08
+      ],
+      "point_derived": false,
+      "pred_bbox_xyxy": [
+        327.68,
+        309.76,
+        352.26,
+        326.4
+      ],
+      "hit": true,
+      "center_distance_px": 38.078,
+      "center_hit": false,
+      "iou": 0.127319,
+      "iou_hit": false,
+      "candidate_count": 0,
+      "any_candidate_hit": null,
+      "latency_ms": 2005.99
+    },
+    {
+      "target_id": "light_web_login__forgot_link",
+      "image": "light_web_login.png",
+      "instruction": "点击登录表单右侧的「忘记密码？」链接，找回账号密码",
+      "kind": "text_link",
+      "has_text": true,
+      "container": "login_form",
+      "gt_bbox_xyxy": [
+        621.0,
+        304.0,
+        702.0,
+        336.0
+      ],
+      "gt_center": [
+        661.5,
+        320.0
+      ],
+      "predicted": true,
+      "predicted_by": "direct",
+      "point": [
+        655.36,
+        318.08
+      ],
+      "point_derived": false,
+      "pred_bbox_xyxy": [
+        619.52,
+        309.76,
+        691.2,
+        326.4
+      ],
+      "hit": true,
+      "center_distance_px": 6.433,
+      "center_hit": true,
+      "iou": 0.446425,
+      "iou_hit": false,
+      "candidate_count": 0,
+      "any_candidate_hit": null,
+      "latency_ms": 2510.74
+    },
+    {
+      "target_id": "light_web_login__login_button",
+      "image": "light_web_login.png",
+      "instruction": "点击登录卡片中的「登录」按钮提交账号信息",
+      "kind": "button",
+      "has_text": true,
+      "container": "login_form",
+      "gt_bbox_xyxy": [
+        332.0,
+        354.0,
+        694.0,
+        402.0
+      ],
+      "gt_center": [
+        513.0,
+        378.0
+      ],
+      "predicted": true,
+      "predicted_by": "direct",
+      "point": [
+        509.95,
+        380.8
+      ],
+      "point_derived": false,
+      "pred_bbox_xyxy": [
+        328.7,
+        355.2,
+        691.2,
+        406.4
+      ],
+      "hit": true,
+      "center_distance_px": 4.14,
+      "center_hit": true,
+      "iou": 0.878963,
+      "iou_hit": true,
+      "candidate_count": 0,
+      "any_candidate_hit": null,
+      "latency_ms": 1993.09
+    },
+    {
+      "target_id": "light_web_login__social_chat",
+      "image": "light_web_login.png",
+      "instruction": "点击「聊天气泡」图标，使用聊天账号快捷登录",
+      "kind": "icon_only",
+      "has_text": false,
+      "container": "login_form",
+      "gt_bbox_xyxy": [
+        420.0,
+        458.0,
+        466.0,
+        504.0
+      ],
+      "gt_center": [
+        443.0,
+        481.0
+      ],
+      "predicted": true,
+      "predicted_by": "direct",
+      "point": [
+        446.98,
+        478.08
+      ],
+      "point_derived": false,
+      "pred_bbox_xyxy": [
+        421.89,
+        454.4,
+        472.06,
+        501.76
+      ],
+      "hit": true,
+      "center_distance_px": 4.936,
+      "center_hit": true,
+      "iou": 0.753476,
+      "iou_hit": true,
+      "candidate_count": 0,
+      "any_candidate_hit": null,
+      "latency_ms": 1933.55
+    },
+    {
+      "target_id": "light_web_login__social_globe",
+      "image": "light_web_login.png",
+      "instruction": "点击地球图标，使用企业账号或 SSO 登录",
+      "kind": "icon_only",
+      "has_text": false,
+      "container": "login_form",
+      "gt_bbox_xyxy": [
+        490.0,
+        458.0,
+        536.0,
+        504.0
+      ],
+      "gt_center": [
+        513.0,
+        481.0
+      ],
+      "predicted": true,
+      "predicted_by": "direct",
+      "point": [
+        512.0,
+        479.36
+      ],
+      "point_derived": false,
+      "pred_bbox_xyxy": [
+        486.4,
+        454.4,
+        537.6,
+        504.32
+      ],
+      "hit": true,
+      "center_distance_px": 1.921,
+      "center_hit": true,
+      "iou": 0.827887,
+      "iou_hit": true,
+      "candidate_count": 0,
+      "any_candidate_hit": null,
+      "latency_ms": 1869.67
+    },
+    {
+      "target_id": "light_web_login__social_mail",
+      "image": "light_web_login.png",
+      "instruction": "点击信封图标，使用邮箱验证码登录",
+      "kind": "icon_only",
+      "has_text": false,
+      "container": "login_form",
+      "gt_bbox_xyxy": [
+        560.0,
+        458.0,
+        606.0,
+        504.0
+      ],
+      "gt_center": [
+        583.0,
+        481.0
+      ],
+      "predicted": true,
+      "predicted_by": "direct",
+      "point": [
+        588.29,
+        477.12
+      ],
+      "point_derived": false,
+      "pred_bbox_xyxy": [
+        568.32,
+        455.04,
+        608.26,
+        499.2
+      ],
+      "hit": true,
+      "center_distance_px": 6.56,
+      "center_hit": true,
+      "iou": 0.667036,
+      "iou_hit": true,
+      "candidate_count": 0,
+      "any_candidate_hit": null,
+      "latency_ms": 1978.47
+    },
+    {
+      "target_id": "light_web_login__register_link",
+      "image": "light_web_login.png",
+      "instruction": "点击卡片底部的「立即注册」链接，创建新的落子账号",
+      "kind": "text_link",
+      "has_text": true,
+      "container": "login_form",
+      "gt_bbox_xyxy": [
+        519.0,
+        529.0,
+        587.0,
+        561.0
+      ],
+      "gt_center": [
+        553.0,
+        545.0
+      ],
+      "predicted": true,
+      "predicted_by": "direct",
+      "point": [
+        547.84,
+        539.52
+      ],
+      "point_derived": false,
+      "pred_bbox_xyxy": [
+        517.12,
+        530.56,
+        578.56,
+        548.48
+      ],
+      "hit": true,
+      "center_distance_px": 7.527,
+      "center_hit": true,
+      "iou": 0.483016,
+      "iou_hit": false,
+      "candidate_count": 0,
+      "any_candidate_hit": null,
+      "latency_ms": 1883.4
+    },
+    {
+      "target_id": "dark_web_modal__modal_close",
+      "image": "dark_web_modal.png",
+      "instruction": "点击弹窗右上角的 × 图标，关闭升级确认弹窗",
+      "kind": "icon_only",
+      "has_text": false,
+      "container": "modal",
+      "gt_bbox_xyxy": [
+        704.0,
+        140.0,
+        740.0,
+        176.0
+      ],
+      "gt_center": [
+        722.0,
+        158.0
+      ],
+      "predicted": true,
+      "predicted_by": "direct",
+      "point": [
+        716.29,
+        157.76
+      ],
+      "point_derived": false,
+      "pred_bbox_xyxy": [
+        700.42,
+        144.0,
+        732.16,
+        171.52
+      ],
+      "hit": true,
+      "center_distance_px": 5.715,
+      "center_hit": true,
+      "iou": 0.55572,
+      "iou_hit": true,
+      "candidate_count": 0,
+      "any_candidate_hit": null,
+      "latency_ms": 1992.66
+    },
+    {
+      "target_id": "dark_web_modal__plan_details_link",
+      "image": "dark_web_modal.png",
+      "instruction": "点击弹窗中的「查看套餐详情」链接，查看各档套餐的完整权益对比",
+      "kind": "text_link",
+      "has_text": true,
+      "container": "modal",
+      "gt_bbox_xyxy": [
+        463.0,
+        389.0,
+        561.0,
+        419.0
+      ],
+      "gt_center": [
+        512.0,
+        404.0
+      ],
+      "predicted": true,
+      "predicted_by": "direct",
+      "point": [
+        509.44,
+        409.6
+      ],
+      "point_derived": false,
+      "pred_bbox_xyxy": [
+        465.92,
+        403.2,
+        552.96,
+        416.0
+      ],
+      "hit": true,
+      "center_distance_px": 6.157,
+      "center_hit": true,
+      "iou": 0.37895,
+      "iou_hit": false,
+      "candidate_count": 0,
+      "any_candidate_hit": null,
+      "latency_ms": 2020.72
+    },
+    {
+      "target_id": "dark_web_modal__modal_cancel",
+      "image": "dark_web_modal.png",
+      "instruction": "点击「暂不升级」按钮，关闭弹窗并留在当前方案",
+      "kind": "button",
+      "has_text": true,
+      "container": "modal",
+      "gt_bbox_xyxy": [
+        302.0,
+        440.0,
+        492.0,
+        486.0
+      ],
+      "gt_center": [
+        397.0,
+        463.0
+      ],
+      "predicted": true,
+      "predicted_by": "direct",
+      "point": [
+        396.29,
+        461.76
+      ],
+      "point_derived": false,
+      "pred_bbox_xyxy": [
+        301.06,
+        440.32,
+        491.52,
+        483.2
+      ],
+      "hit": true,
+      "center_distance_px": 1.429,
+      "center_hit": true,
+      "iou": 0.92555,
+      "iou_hit": true,
+      "candidate_count": 0,
+      "any_candidate_hit": null,
+      "latency_ms": 1814.26
+    },
+    {
+      "target_id": "dark_web_modal__modal_confirm",
+      "image": "dark_web_modal.png",
+      "instruction": "点击「确认升级」按钮，确认升级到 Pro 方案",
+      "kind": "button",
+      "has_text": true,
+      "container": "modal",
+      "gt_bbox_xyxy": [
+        532.0,
+        440.0,
+        722.0,
+        486.0
+      ],
+      "gt_center": [
+        627.0,
+        463.0
+      ],
+      "predicted": true,
+      "predicted_by": "direct",
+      "point": [
+        626.18,
+        461.76
+      ],
+      "point_derived": false,
+      "pred_bbox_xyxy": [
+        531.46,
+        440.32,
+        720.9,
+        483.2
+      ],
+      "hit": true,
+      "center_distance_px": 1.487,
+      "center_hit": true,
+      "iou": 0.924328,
+      "iou_hit": true,
+      "candidate_count": 0,
+      "any_candidate_hit": null,
+      "latency_ms": 1890.41
+    }
+  ]
+}

@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>落子 Luozi · 实时桌面智能体</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brandMark" aria-hidden="true">
+          <svg viewBox="0 0 36 36"><path d="M7 7l22 4-9 7 9 7-22 4 5-11z" fill="currentColor"/></svg>
+        </div>
+        <div>
+<div class="brandName">落子 <span>Luozi</span></div>
+<div class="brandSub">纯视觉 · 实时语音 · 自动执行</div>
+        </div>
+      </div>
+      <div class="topMeta">
+        <div class="metaChip">
+          <span class="metaLabel">实时模型</span>
+          <span class="metaValue">Qwen3.8-Omni-Flash-Realtime</span>
+        </div>
+        <div class="metaChip regionChip">
+          <span class="metaLabel">接入</span>
+          <span class="metaValue">千问 AI · 北京</span>
+        </div>
+        <div id="statusPill" class="statusPill idle">
+          <span class="statusDot"></span>
+          <span id="statusText">待机</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="commandBar">
+      <div class="goalWrap">
+        <div class="eyebrow">当前目标</div>
+        <div id="goalText" class="goalText">还没有任务。点击“开始实时监听”，然后直接说出你想做的事。</div>
+      </div>
+      <div class="controls">
+        <button id="startBtn" class="btn primary" type="button">
+          <span class="btnDot"></span><span id="startBtnLabel">开始实时监听</span>
+        </button>
+        <button id="muteBtn" class="btn ghost" type="button" disabled>静音</button>
+        <button id="stopBtn" class="btn danger" type="button" disabled>停止</button>
+      </div>
+    </section>
+
+    <main class="deckGrid">
+      <section class="panel voicePanel">
+        <div class="panelHead">
+          <div class="panelTitle"><span class="titleIcon micIcon"></span>实时语音</div>
+          <span id="micBadge" class="smallBadge">未连接</span>
+        </div>
+
+        <div class="voiceStage">
+          <div id="waveBars" class="waveBars" aria-hidden="true"></div>
+          <div class="voiceOverlay">
+            <span id="activityDot" class="activityDot"></span>
+            <span id="voiceStateText">等待开始</span>
+          </div>
+        </div>
+
+        <div class="livePhraseBox">
+          <div class="fieldLabel">你刚刚说</div>
+          <div id="livePhrase" class="livePhrase mutedText">还没有听到语音</div>
+        </div>
+
+        <div class="transcriptHead">
+          <span>对话记录</span>
+          <span id="transcriptCount" class="tinyText">0 条</span>
+        </div>
+        <div id="transcriptList" class="transcriptList">
+          <div class="inlineEmpty">开始监听后，你的语音转写和模型回复会实时出现在这里。</div>
+        </div>
+
+        <form id="textForm" class="textForm" autocomplete="off">
+          <input id="textInput" type="text" placeholder="或输入任务，例如：打开记事本并输入 hello" disabled>
+          <button id="sendBtn" class="sendBtn" type="submit" disabled>发送</button>
+        </form>
+      </section>
+
+      <section class="panel planPanel">
+        <div class="panelHead">
+          <div class="panelTitle"><span class="titleIcon planIcon"></span>执行计划</div>
+          <span id="planRevBadge" class="smallBadge">尚未生成</span>
+        </div>
+
+        <div id="planEmpty" class="planEmpty">
+          <div class="emptyOrb">
+            <div class="orbRing"></div>
+            <div class="orbCore"></div>
+          </div>
+          <div class="emptyTitle">说一句，计划就出现在这里</div>
+          <div class="emptyDesc">例如：“帮我制定计划，在记事本里输入今天的工作要点，不要保存。”</div>
+          <div class="emptyFlow">
+            <span>语音识别</span><i></i><span>屏幕理解</span><i></i><span>计划生成</span><i></i><span>下一步预测</span>
+          </div>
+        </div>
+
+        <div id="planContent" class="planContent" hidden>
+          <div class="planGoal">
+            <div class="eyebrow">目标</div>
+            <div id="planGoalText" class="planGoalText"></div>
+            <div id="planNote" class="planNote" hidden></div>
+          </div>
+          <div id="planSteps" class="planSteps"></div>
+          <div class="planFootnote">执行模式：模型会自动调用真实鼠标键盘完成计划，全程无二次确认；请随时点击“停止”或连续按 Esc 紧急中止。</div>
+        </div>
+
+        <div id="predictionCard" class="predictionCard empty">
+          <div class="predictionHead">
+            <div class="predictionTitle"><span class="spark"></span>下一步预测</div>
+            <div id="confidenceWrap" class="confidenceWrap" hidden>
+              <span id="confidenceValue">--%</span>
+              <div class="confidenceTrack"><div id="confidenceBar" class="confidenceBar"></div></div>
+            </div>
+          </div>
+          <div id="predictionAction" class="predictionAction">等待模型预测</div>
+          <div id="predictionTarget" class="predictionTarget" hidden></div>
+          <div id="predictionReason" class="predictionReason">模型会在生成计划后给出最可能的下一步。</div>
+        </div>
+      </section>
+
+      <section class="panel screenPanel">
+        <div class="panelHead">
+          <div class="panelTitle"><span class="titleIcon screenIcon"></span>屏幕画面</div>
+          <span id="frameBadge" class="smallBadge">未开始</span>
+        </div>
+        <div id="screenFrame" class="screenFrame">
+          <img id="screenImg" alt="最新屏幕画面">
+          <div id="screenPlaceholder" class="screenPlaceholder">
+            <div class="screenPlaceholderIcon"></div>
+            <div>开始监听后，这里会显示持续传给模型的屏幕帧</div>
+          </div>
+          <div id="liveRibbon" class="liveRibbon" hidden><span></span>LIVE · 约 1 fps</div>
+          <div class="scanGlow"></div>
+        </div>
+        <div class="frameMetaRow">
+          <span id="frameMeta">等待屏幕捕获</span>
+          <span id="frameSentMeta"></span>
+        </div>
+
+        <div class="metricGrid">
+          <div class="metric">
+            <div class="metricLabel">首响应延迟</div>
+            <div class="metricValue"><span id="latencyValue">--</span><small> ms</small></div>
+          </div>
+          <div class="metric">
+            <div class="metricLabel">本次 Tokens</div>
+            <div class="metricValue" id="tokensValue">0</div>
+          </div>
+          <div class="metric">
+            <div class="metricLabel">语音时长</div>
+            <div class="metricValue"><span id="audioSecValue">0.0</span><small> s</small></div>
+          </div>
+          <div class="metric">
+            <div class="metricLabel">屏幕帧</div>
+            <div class="metricValue"><span id="framesValue">0</span><small> 发送</small></div>
+          </div>
+        </div>
+
+        <div class="privacyNote">
+          <div class="privacyIcon">!</div>
+          <div>
+            <b id="privacyState">已停止共享</b>：开启后麦克风音频和屏幕画面会持续发送到阿里云千问实时模型，
+            模型会直接使用鼠标键盘执行操作；可随时停止。API Key 不会进入浏览器。
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bottomBar">
+      <div class="timelineTitle">实时事件</div>
+      <div id="eventLog" class="eventLog">
+        <span class="eventItem initial"><i></i><time>--:--:--</time><span>控制台就绪，等待开始</span></span>
+      </div>
+      <div class="shortcutHint"><kbd>Esc</kbd><kbd>Esc</kbd><span>停止监听</span></div>
+    </footer>
+  </div>
+  <div id="toast" class="toast" role="alert"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
