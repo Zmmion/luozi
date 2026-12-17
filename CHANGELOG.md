@@ -1,5 +1,15 @@
 # Changelog
 
+## v2.3.1-dev API-only 清理 — 2026-12-17
+
+- 用户确认**不再使用本地快眼模型，始终使用 API**；本地模型/权重、wheels、CUDA/torch 依赖此前已丢失，不恢复并清除残留。
+- 删除本地模型相关入口/脚本：`use-local.cmd`、`requirements-grounding.txt`、`research/grounding/download_model.py`、`fetch_wheels.py`、`run_ablation.py`、`run_grounding_eval.py`。
+- `tools/switch_grounder.ps1` 改为 API-only（仅接受 `api`，写入项目/共享 `grounder_mode.txt=api` 并重启）；桌面 `落子 本地快眼.lnk` 与 14 个桌面版本中的本地模式脚本/模型 Junction 已清理（共移除 81 个文件 + 14 个失效 Junction）。
+- 文档更新：README/INSTALL/SECURITY/GIT_WORKFLOW/使用说明/GROUNDER_MODES/GROUNDING_MODELS/desktop_release_note 明确 **API-only**；历史本地模式章节仅作研究归档。
+- 保留 `grounding/hf_grounder.py` 等休眠代码与契约测试（不加载、不运行、无依赖）；API 模式不受影响。若以后要连代码/测试一起删，可另行处理。
+- 验证：API 服务 `phase=idle, grounderMode=api, grounderReady=True`；overlay 窗口「落子 Luozi」可见；dashboard HTTP 200、`/api/health` `ok=true, hasKey=true`；全仓 **643 tests OK（2 skipped）**。
+- `research/freefall-src`（外部参考克隆）未下载；仅研究参考，非运行所需。
+
 ## v2.3.1-dev 恢复补充 — 2026-12-17 — requests 依赖 + 合成基准 LF 输出
 
 - 环境更新后工作区部分丢失：从桌面完整 bundle（`v2.3.1-dev`）恢复全部 231 个跟踪文件与 2 个提交；`.venv` 与 `research/grounding/{models,wheels}`、`research/freefall-src` 等未跟踪大文件需重建/重下。

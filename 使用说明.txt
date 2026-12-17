@@ -22,14 +22,10 @@
     3. 重启本程序；访问 http://127.0.0.1:8766/api/health 应显示 hasKey=true。
     4. 不要将 Key 写入源码、README 或聊天。
 
-四、本地快眼模型
-    模型目录：research/grounding/models/Qwen3-VL-2B-Instruct（约4.26GB，不上传）
-    安装依赖顺序：见 README / docs/GROUNDING_MODELS.md / requirements-grounding.txt。
-    默认本机用不量化 + dtype auto：RTX 4050 用 bf16（更快更准，6GB 显存余量小）；
-    GTX 1080 Ti 等 Pascal 卡会自动用 float16（不支持原生 bf16，不要手动设 bfloat16）。
-    如果启动/点击时显存不足（OOM），在 PowerShell 设置后重启：
-       $env:LUOZI_GROUNDER_QUANTIZATION = '4bit'
-    4bit 更稳，约 1.5GB 显存，合成基准 88.16% vs bf16 93.42%。
+四、本地快眼模型（已删除，仅 API）
+    2026-12-17 起仅使用在线 API 快眼；本地快眼模型/wheels/CUDA依赖及
+    use-local.cmd、requirements-grounding.txt、模型下载/评估脚本已删除。
+    请始终使用 use-api.cmd；历史本地模式说明仅作归档。
 
 五、纯视觉与保护
     - 默认 LUOZI_VISION_MODE=pure：planner 只输出目标描述，不报坐标；
@@ -54,9 +50,8 @@
       如需省显存/空闲不占GPU：设 LUOZI_PRELOAD_GROUNDER=0 后重启。
     - v2.0.3 快眼双模式（当前默认 API，解决电脑卡顿）：
       * API 模式：在线 qwen3-vl-plus，不加载本地模型，不占4GB显存；每次定位消耗线上tokens；需要网络。
-      * 本地模式：原先地 Qwen3-VL-2B，占约4GB显存；不消耗快眼tokens。
-      * 切换：双击项目/桌面版本文件夹里的 use-api.cmd 或 use-local.cmd，会自动重启服务。
-        （桌面另有“落子 API快眼”/“落子 本地快眼”快捷方式）
+      * 本地模式：已删除（本地快眼模型/wheels/入口脚本不再提供）；现在仅 API。
+      * 切换：双击 use-api.cmd 会自动重启服务并设置 API 模式。
       * 实测：切 API 后 GPU占用约5.2GB→0.9GB，空闲约0.5GB→5.0GB；
         真机“保存”任务单击命中、verified、finish 成功，visual_click约2.45s。
       * 状态接口 /api/status 可见 grounderMode / grounderReady / grounderLoadMs。

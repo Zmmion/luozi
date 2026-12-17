@@ -1,5 +1,7 @@
 # 快眼模式：local（本机 GPU） vs api（在线千问）
 
+> **2026-12-17 起：仅 API 模式（API-only）**。本地快眼模型、wheels、CUDA/torch 依赖以及 `use-local.cmd`、`requirements-grounding.txt`、模型下载/评估脚本已删除；本文中 local 模式的说明仅作历史归档，当前不可用。
+
 从 v2.0.3-dev 起，“快眼”FastVisualPointer 的 grounding 后端可以二选一：
 
 | | local（本机） | api（在线） |

@@ -4,6 +4,8 @@
 
 > **Windows 安装包**：GitHub Releases → `luozi-v2.3.1-dev-windows-installer.zip`。解压后双击 `install.cmd`（自动创建 `.venv`、安装依赖、隐私输入 API Key、创建桌面快捷方式），然后双击 `start.cmd`。详见 [INSTALL.md](INSTALL.md)。
 
+> **2026-12-17 恢复后：仅 API 快眼（API-only）**：本地快眼模型/权重、wheels、CUDA/torch 依赖与模型下载脚本已删除；`use-local.cmd`、`requirements-grounding.txt`、`research/grounding/{download_model,fetch_wheels,run_ablation,run_grounding_eval}.py` 不再存在。现在只使用在线 `qwen3-vl-plus` 快眼 + Qwen Realtime + 强制回退规划器；历史章节中的本地模式说明仅作研究归档。
+
 > **纯视觉 · 实时语音 · 快慢双模型 Windows Computer Use Agent**  
 > 目标形态接近 OpenAI Skydive：持续听你说话、持续看屏幕、直接操作电脑；不靠 UIA/DOM/OCR 作为主要定位方式，不需要语音播报。
 
@@ -233,7 +235,7 @@ WindowsActionExecutor（真实鼠标键盘/剪贴板中文输入）
 
 ## 4. 快速启动（v2）
 
-本机工作区已经具备 `.venv`（junction 到原 v1.10 环境）与全部依赖/模型，可直接：
+本机工作区具备重建后的 API-only `.venv` 与全部 API 依赖，可直接：
 
 ```powershell
 cd D:\APP\deepseek\许愿池\luozi
@@ -242,18 +244,14 @@ cd D:\APP\deepseek\许愿池\luozi
 
 启动后：本地后端 `http://127.0.0.1:8766/`，健康检查 `/api/health` 中 `"app":"Luozi"`；屏幕悬浮窗标题 **落子 Luozi**。点“开始实时监听”即可。
 
-新机器/重装依赖大致流程（详见 [GROUNDING_MODELS.md](docs/GROUNDING_MODELS.md) §9–10）：
+新机器/重装依赖（API-only）：
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-# 先装 CUDA torch/torchvision（见 requirements-grounding.txt 注释），再：
-.\.venv\Scripts\python.exe -m pip install -r requirements-grounding.txt
-# 下载本地快眼模型（约4.26GB）
-.\.venv\Scripts\python.exe research\grounding\download_model.py --repo Qwen/Qwen3-VL-2B-Instruct --out research\grounding\models\Qwen3-VL-2B-Instruct --conns 8
 ```
 
-当前运行环境（本机已就绪）：torch 2.6.0+cu124、transformers 4.57.6、Qwen3-VL-2B-Instruct 本地权重、RapidOCR（v1 fallback 仍可用）。
+当前运行环境（本机已就绪）：API-only 依赖（fastapi/uvicorn/websockets/requests/pillow/mss/pyautogui/sounddevice/numpy/rapidocr 等）；**不含 torch/CUDA/本地快眼模型**。`use-api.cmd` 设置 API 模式并重启服务；不再提供本地模式。
 
 ### 每次发版到桌面
 
@@ -358,7 +356,6 @@ luozi/
 ├─ docs/                       架构、调研、模型、协议、语音、评测报告
 ├─ start.cmd / stop.cmd        一键启动/退出
 ├─ requirements.txt            基础依赖
-├─ requirements-grounding.txt  本地快眼可选依赖
 └─ VERSION                     2.0.0-dev
 ```
 

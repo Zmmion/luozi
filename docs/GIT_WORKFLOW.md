@@ -8,7 +8,7 @@
 
 - `engine.py` / `qwen_client.py` / `action_planner.py` / `vision_policy.py` / `vision_prompt.py` / `vision_stream.py` / `speculation.py` / `voice_intents.py`
 - `grounding/`、`capture.py`、`executor.py`、`overlay.py`、`server.py`、`telemetry.py`
-- `static/` 控制台页面、`tools/` 运维/发布脚本、`start.ps1`、`stop.ps1`、`use-api.cmd`、`use-local.cmd`
+- `static/` 控制台页面、`tools/` 运维/发布脚本、`start.ps1`、`stop.ps1`、`use-api.cmd`
 - `tests/`（643 tests）、`docs/`、`benchmarks/`、`experiments/`、`eval/`、`datasets/`、`research/` 中的文本/小型数据
 - `README.md`、`使用说明.txt`、`CHANGELOG.md`、`VERSION`、`LICENSE`、`SECURITY.md`、`.env.example`
 
@@ -21,7 +21,7 @@
 - `*.zip`、`*.7z`、`*.bundle`（桌面发布包不进仓库）
 - `.vscode/`、`.idea/`、`.pytest_cache/`、`Thumbs.db`、`.DS_Store` 等本机杂物
 
-运行时开关 `grounder_mode.txt` 当前内容为 `api`，会被跟踪；`use-api.cmd` / `use-local.cmd` 会改写它，切换后工作区可能显示 modified，这是正常运行时状态。
+运行时开关 `grounder_mode.txt` 当前内容为 `api`，会被跟踪；`use-api.cmd` 会改写它，切换后工作区可能显示 modified，这是正常运行时状态。本版本仅支持 API 快眼（API-only），本地快眼模型/入口已删除。
 
 ## 2. 环境要求
 
@@ -29,7 +29,7 @@
 - Python 3.12（开发环境 3.12.14）
 - Git for Windows（`git --version` 可用）
 - API 模式（默认）：在线 Qwen 兼容 API key（`DASHSCOPE_API_KEY`），可联网；显存占用低
-- 本地快眼模式（可选）：NVIDIA GPU ~6GB，按 `requirements-grounding.txt` 安装 CUDA torch 等（见文件头注释）
+- 仅 API 快眼：不需要 NVIDIA GPU/本地模型（本地快眼模型、wheels、`use-local.cmd`、`requirements-grounding.txt` 与模型下载/评估脚本均已删除）
 
 ### 安装 Python 依赖
 
@@ -38,7 +38,6 @@ cd <repo>
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -U pip
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-# 可选本地快眼：按 requirements-grounding.txt 安装 CUDA torch 后再装该文件
 ```
 
 ### 配置 API Key（不要写进仓库）
@@ -59,9 +58,6 @@ python -m venv .venv
 ```powershell
 # 默认 API 快眼模式（grounder_mode.txt=api）
 .\use-api.cmd
-# 或本地 GPU 快眼（首次需下载/安装额外模型与 CUDA 依赖）
-.\use-local.cmd
-
 # 启动服务（后台，overlay + 8766 端口）
 .\start.ps1
 # 可选打开完整控制台

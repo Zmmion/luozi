@@ -3,12 +3,13 @@
 这是当前版本的源码 / 文档 / 测试快照（由 tools\release_to_desktop.ps1 生成）。
 
 本机可直接双击 start.cmd：
-  - .venv 与 research\grounding\models 是指向工作区的目录联接；
+  - .venv 是指向工作区的目录联接；
+  - 2026-12-17 起仅支持 API 快眼；本地快眼模型/入口已删除；
   - 若工作区服务已在运行，start.cmd 会复用同一个 Luozi 服务与悬浮窗。
 
-移动 / 打包此文件夹前请删除 .venv 与 research\grounding\models 联接，
-并按 README.md、docs\GROUNDING_MODELS.md、requirements-grounding.txt 重新安装。
-模型权重约 4.26GB，不复制进桌面源码快照。
+移动 / 打包此文件夹前请删除 .venv 联接，并按 README.md、
+INSTALL.md、docs\GIT_WORKFLOW.md 使用 API-only 依赖重新安装。
+不再使用/下载本地快眼模型。
 
 旧版 v1（工作区与桌面备份）已按用户要求删除，当前只保留 v2。
 此脚本只创建新版本目录，不会删除桌面上的其他文件。

@@ -1,5 +1,7 @@
 # 落子 v2.0 纯视觉 GUI Grounding 模型选型与实测（GROUNDING_MODELS）
 
+> **2026-12-17 起：API-only**。本地快眼模型、wheels、CUDA/torch 依赖及下载/评测脚本已删除；本文仅作历史研究归档，当前版本只使用在线 API 快眼。
+
 > 状态：v2.0 调研 + 契约/适配器已落地；**真实模型推理结果见 §7**（由 `research/grounding/run_grounding_eval.py` 在本机生成，原始输出与逐目标延迟均落盘可复核）。
 > 日期：2026-12-17（Asia/Shanghai）。调研/测试机器：Windows 11，i5-13500H，16 GB RAM，NVIDIA GeForce RTX 4050 Laptop GPU **6 GB**（`nvidia-smi` 实测总 6141 MiB，模型加载前空闲约 4549–4661 MiB，桌面已占约 1.25 GB）。
 > Python：`D:\APP\deepseek\许愿池\luozi\.venv\Scripts\python.exe`（3.12.14；原 v1 环境已迁入 v2 的 `.venv`）。

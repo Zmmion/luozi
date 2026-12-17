@@ -8,7 +8,7 @@
 - Python **3.12**（3.10–3.13 可尝试；推荐 3.12）
 - 网络连接（安装依赖、调用在线模型 API）
 - 你自己的 Qwen/DashScope API Key（`DASHSCOPE_API_KEY`，不要提交到任何文件）
-- 可选：NVIDIA GPU（约6GB显存）用于本地快眼；安装包默认走 **API 快眼**，无需本地模型
+- **仅 API 快眼**：不需要 NVIDIA GPU/本地模型；本地快眼模型/wheels/脚本已删除
 
 > 当前机器原本没有全局 git；安装包不依赖 git，直接解压即可使用。
 
@@ -56,17 +56,16 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1 -Start
 .\start.ps1 -Dashboard  # 启动并打开控制台页面
 .\stop.ps1              # 停止
 .\use-api.cmd           # 在线 API 快眼（安装包默认；低显存）
-.\use-local.cmd         # 本地 GPU 快眼（需另外安装 CUDA/PyTorch/模型，不在安装包内）
 ```
 
-本地快眼安装见 `requirements-grounding.txt` 文件头与 `docs/GROUNDING_MODELS.md`；模型/权重约数GB，未打包。
+本版本已移除本地快眼：`use-local.cmd`、`requirements-grounding.txt`、模型下载/评估脚本均不再提供；请始终使用 API 快眼。`docs/GROUNDING_MODELS.md` 等仅作历史研究归档。
 
 ## 5. 安装包包含 / 不包含
 
 包含：
 
 - 全部产品源码（`engine.py`、`action_planner.py`、`grounding/`、`overlay.py`、`server.py` 等）
-- `static/` 控制台、`start.ps1`/`stop.ps1`/`use-api.cmd`/`use-local.cmd`
+- `static/` 控制台、`start.ps1`/`stop.ps1`/`use-api.cmd`
 - `install.cmd` / `install.ps1` / `INSTALL.md` / `README.md` / `使用说明.txt` / `CHANGELOG.md`
 - `docs/`、`tests/`、`tools/`、`benchmarks/`、`datasets/`、`experiments/`、`research/` 中的文本与小型数据（合计约10MB）
 - `SECURITY.md`、`.env.example`、`.gitignore`、`.gitattributes`、`LICENSE`
@@ -74,7 +73,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1 -Start
 不包含：
 
 - `.venv`（数百MB~5GB，由 install 脚本在本机创建）
-- 本地快眼模型权重/wheels（数GB）
+- 本地快眼模型权重/wheels/CUDA 依赖（已删除，不再支持本地模式）
 - `.env`/API Key/日志/屏幕或录音数据/运行状态
 - Git 历史（GitHub 仓库/`*.bundle` 另提供）
 
@@ -105,4 +104,4 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1 -Start
 - **没有 Python**：安装 Python 3.12，勾选 Add to PATH，再重新运行 `install.cmd`。
 - **启动后提示缺少 Key**：设置 `DASHSCOPE_API_KEY` 用户环境变量并重启服务。
 - **麦克风没声音**：Windows 隐私设置允许麦克风；`check_mic.py`；`/api/status` 看 `micName`。
-- **本地快眼不可用**：安装包默认 API 模式，不包含 CUDA/模型；用 `use-api.cmd`，或按文档另装本地快眼。
+- **本地快眼**：已删除，不再支持；请使用 API 模式（`use-api.cmd`）。
