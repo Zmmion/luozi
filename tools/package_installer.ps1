@@ -22,7 +22,7 @@ if (Test-Path -LiteralPath $Stage) { Remove-Item -LiteralPath $Stage -Recurse -F
 New-Item -ItemType Directory -Path $Stage -Force | Out-Null
 
 $xd = @(
-    ".git", ".venv", "__pycache__", "models", "wheels", "logs", "freefall-src",
+    ".git", ".venv", "__pycache__", "models", "wheels", "logs",
     "out_visiontest", "out_visiontest2", ".pytest_cache", ".ruff_cache", ".mypy_cache"
 )
 $rcArgs = @($Root, $Stage, "/E", "/XD") + $xd + @(

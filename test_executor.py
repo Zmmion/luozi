@@ -15,7 +15,7 @@ from executor import WindowsActionExecutor
 
 def main() -> int:
     root = tk.Tk()
-    root.title("Freefall executor test")
+    root.title("Luozi executor test")
     root.overrideredirect(True)
     root.geometry("620x360+300+300")
     root.attributes("-topmost", True)

@@ -81,7 +81,7 @@ async def main(path: str, typed_text: str | None = None) -> int:
         if e.get("final"):
             print(" ", e.get("role"), "|", e.get("text", "")[:300])
     if eng.last_frame_b64:
-        Path(tempfile.gettempdir(), "freefall_deck_last_frame.jpg").write_bytes(base64.b64decode(eng.last_frame_b64))
+        Path(tempfile.gettempdir(), "luozi_last_frame.jpg").write_bytes(base64.b64decode(eng.last_frame_b64))
         print("saved final screen frame")
     ok = bool(eng.finish_summary and any((a.get("action") or {}).get("ok") and (a.get("action") or {}).get("name") not in {"finish"} for a in on("action")))
     print("EXECUTION_FLOW_OK" if ok else "EXECUTION_FLOW_FAILED")

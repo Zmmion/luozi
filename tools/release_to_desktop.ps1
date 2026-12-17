@@ -36,7 +36,7 @@ New-Item -ItemType Directory -Path $Dest | Out-Null
 # robocopy prunes heavy directories while copying (never copy 4GB weights then
 # delete them). Directory names below are unique in this repository.
 $xd = @(
-    ".venv", "__pycache__", "models", "wheels", "logs", "freefall-src",
+    ".venv", "__pycache__", "models", "wheels", "logs",
     "out_visiontest", "out_visiontest2"
 )
 $rcArgs = @($Root, $Dest, "/E", "/XD") + $xd + @("/XF", "target_state.json", "/NFL", "/NDL", "/NJH", "/NJS", "/NP", "/R:1", "/W:1")

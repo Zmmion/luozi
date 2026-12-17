@@ -38,7 +38,7 @@ from tkinter import font as tkfont
 
 from websockets.sync.client import connect as ws_connect
 
-BACKEND = os.environ.get("FREEFALL_DECK_URL", "ws://127.0.0.1:8766/ws")
+BACKEND = os.environ.get("LUOZI_BACKEND_URL", "ws://127.0.0.1:8766/ws")
 DASHBOARD = "http://127.0.0.1:8766/"
 
 BG = "#0a1626"
@@ -72,7 +72,7 @@ PHASE = {
 
 def _state_path() -> Path:
     base = os.environ.get("APPDATA") or str(Path.home())
-    return Path(base) / "FreefallDeck" / "overlay.json"
+    return Path(base) / "Luozi" / "overlay.json"
 
 
 class BackendLink:

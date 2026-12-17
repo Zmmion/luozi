@@ -1,4 +1,4 @@
-"""Microphone and screen capture for Freefall Realtime Deck."""
+"""Microphone and screen capture for Luozi (落子)."""
 
 from __future__ import annotations
 

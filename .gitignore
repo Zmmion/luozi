@@ -6,7 +6,6 @@ target_state.json
 .overlay_state.json
 
 # v2.0: research clones, downloaded model weights, logs and runtime artifacts
-research/freefall-src/
 research/grounding/models/
 research/grounding/wheels/
 research/**/logs/

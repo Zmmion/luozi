@@ -1,5 +1,7 @@
 # 落子 v2.0 调研报告：OpenAI Skydive 与 Freefall
 
+> **归档/来源说明**：本文是对外部项目（OpenAI Skydive、社区 Freefall 客户端）的独立调研，仅用于架构与协议参考；Luozi 不是 Freefall 的 fork，不含其源码。文中 `research/freefall-src/` 参考克隆已移除，源码路径均为历史记录；当前产品为 API-only（本地快眼模型与入口已删除）。
+
 - 调研日期：2026-12-17
 - 调研范围：OpenAI Skydive 公开资料；`colonelpanic8/freefall` 源码（MIT）；当前 `luozi` v1.10 原型实现
 - 源码 pin：`main @ baedbf3fbe107b3420e665c3fb3f3c2281cefaff`（2026-12-17T04:30:03Z，v0.11.0）

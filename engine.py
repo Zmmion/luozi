@@ -1,4 +1,4 @@
-"""Realtime orchestration for Freefall Realtime Deck.
+"""Realtime orchestration for Luozi (落子).
 
 One session streams microphone audio (16 kHz PCM16) and screen frames
 (<= 1 fps JPEG) to Qwen3.8-Omni-Flash-Realtime. Model text and tool calls are

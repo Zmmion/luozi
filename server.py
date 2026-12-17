@@ -129,7 +129,7 @@ def main() -> None:
     parser.add_argument("--port", type=int, default=8766)
     parser.add_argument("--model", default=MODEL)
     parser.add_argument("--base-url", default=DEFAULT_BASE)
-    parser.add_argument("--test-audio-file", default=os.environ.get("FREEFALL_DECK_TEST_AUDIO"))
+    parser.add_argument("--test-audio-file", default=os.environ.get("LUOZI_TEST_AUDIO_FILE"))
     args = parser.parse_args()
 
     import uvicorn

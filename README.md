@@ -47,7 +47,7 @@
 
 | 工作流 | 结果 |
 |---|---|
-| Skydive / Freefall 事实调研 | [RESEARCH_SKYDIVE.md](docs/RESEARCH_SKYDIVE.md)：Freefall 源码快照 + 协议/媒体参数/双模型蓝本 |
+| Skydive / Freefall 事实调研（外部资料，仅参考） | [RESEARCH_SKYDIVE.md](docs/RESEARCH_SKYDIVE.md)：外部项目协议/媒体参数/双模型设计蓝本；参考源码快照已移除，仓库不含其源码 |
 | 本地纯视觉 grounding | 真实跑通 **Qwen3-VL-2B-Instruct**；76 目标合成基准最高 **93.42% hit / 81.58% center / p50 1.51s**（bf16）；适配器/契约/67 tests |
 | 自适应连续视觉流 | [vision_stream.py](vision_stream.py)，1/5/12fps 三档 + diff/keyframe/丢旧帧；真实主屏基准；40 tests |
 | 纯视觉快慢双模型协议 | [vision_policy.py](vision_policy.py)、[vision_prompt.py](vision_prompt.py)：planner 不报坐标；快眼 preview/click/verify/低置信度不盲点；79 tests |
@@ -350,8 +350,7 @@ luozi/
 ├─ benchmarks/                 ui_gallery 真实 Windows 靶场 + smoke 证据
 ├─ experiments/                Qwen 帧率/连续流真实评测、vision_stream 基准
 ├─ research/
-│   ├─ freefall-src/           Freefall v0.11.0 源码快照（MIT，不入 git）
-│   └─ grounding/              Qwen3-VL 权重/wheels/评测脚本/结果/日志（权重不入 git）
+│   └─ grounding/              历史研究卡片/结果（本地模型、wheels、下载/评测脚本已移除）
 ├─ tests/                      643 个 unittest
 ├─ docs/                       架构、调研、模型、协议、语音、评测报告
 ├─ start.cmd / stop.cmd        一键启动/退出
@@ -372,11 +371,12 @@ luozi/
 
 ---
 
-## 7. 与 Skydive / Freefall 的关系
+## 7. 与 Skydive / Freefall 的关系（外部参考与来源说明）
 
 - **Skydive** 是 OpenAI ChatGPT macOS 端的新界面/harness，底模 GPT-6.1 Terra；官方确认整桌面实时视频 + 连续音频 token，是常驻音视频 agent，而不是“每次请求截图再推理”的回合式功能。它 reportedly 比旧 computer use 快 10x+（官方自测）。
 - **Freefall** 是社区（MIT）通过抓包逆向的第三方原生客户端，负责 WebRTC/H.264/Opus/SCTP 传输与输入注入；**它不是模型**，模型推理全在 OpenAI 服务端。抓包可复刻协议，但不能获得模型能力。
-- **落子 v2** 目前是独立开源/自研路线：Qwen Realtime 作慢脑 + 本地 Qwen3-VL 作快眼 + 真实执行器 + 自适应 JPEG 视觉流。它是“接近 Skydive 形态的开源原型”，不是 OpenAI 服务的替代/盗版；要接近 Skydive 的实时性还需视频流/模型/数据训练持续投入。
+- **落子 Luozi 是独立自研的 Python 实现，不是 Freefall 的 fork 或衍生代码**；本仓库不包含 Freefall 源码。v2.0 调研阶段曾阅读/分析外部项目的架构与协议，仅用于设计参考；实现采用自有的 Qwen API + Realtime + 执行器 + 视觉流方案，与 OpenAI/Freefall 的私有端点、账号与代码无关。
+- 当前版本为 **API-only**：Qwen Realtime 作慢脑 + 在线 `qwen3-vl-plus` 快眼 + 强制工具回退规划器 + 真实执行器 + 自适应 JPEG 视觉流；本地快眼模型/入口已删除。
 
 更详细证据分级与引用见 [RESEARCH_SKYDIVE.md](docs/RESEARCH_SKYDIVE.md)。
 
@@ -388,7 +388,7 @@ luozi/
 - 默认高授权自动执行、无二次确认；真实鼠标键盘会改变电脑，可能不可逆。
 - 停止：悬浮窗停止、连续两次物理 Esc、或鼠标移到屏幕左上角；`stop.cmd` 完全退出（但已加载的 grounder 显存随 server 退出释放）。
 - API Key 只从环境变量读取；本仓库不包含 Key。
-- 模型权重、wheels、Freefall 源码、日志/临时输出均已加入 `.gitignore`；分享源码时不要打包 `research/grounding/models` 或 `wheels`。
+- 模型权重、wheels、外部参考克隆、日志/临时输出均已排除；分享源码时不要打包 `research/grounding/models` 或 `wheels`。
 - 合成图与测试 UI 截图不含私人桌面；真机截图没有提交到仓库。
 
 ---
@@ -405,9 +405,9 @@ luozi/
 
 ## 10. 致谢与来源
 
-- 开源客户端：[colonelpanic8/freefall](https://github.com/colonelpanic8/freefall)（MIT；本仓库只保存研究快照，不含其源码修改）
+- 外部参考项目：[colonelpanic8/freefall](https://github.com/colonelpanic8/freefall)（MIT；仅作调研/架构参考，本仓库不含其源码；参考克隆已移除）
 - 慢脑模型：Qwen3.8-Omni-Flash-Realtime（阿里云千问 AI 平台）
 - 本机快眼模型：[Qwen/Qwen3-VL-2B-Instruct](https://hf-mirror.com/Qwen/Qwen3-VL-2B-Instruct)（Apache-2.0）
 - Skydive 公开资料：OpenAI 官方/帮助中心/System Card、VentureBeat、TechCrunch 等（引用见 `docs/RESEARCH_SKYDIVE.md`）
 
-> 说明：`research/freefall-src/` 与本地模型权重只用于研究与推理，发布源码包时会排除。
+> 说明：Freefall/Skydive 仅作为外部参考资料与致谢对象出现；Luozi 的代码、品牌、许可证与运行时均不依赖它们。本地模型权重已删除。

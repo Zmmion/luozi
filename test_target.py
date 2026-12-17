@@ -22,12 +22,12 @@ def main() -> int:
     state = {"entry": "", "button_clicks": 0, "clicked_text": ""}
     save(state)
     root = tk.Tk()
-    root.title("Freefall 执行测试靶场")
+    root.title("Luozi 执行测试靶场")
     root.geometry("980x560+50+220")
     root.attributes("-topmost", True)
     root.configure(bg="#0a1a2b")
 
-    tk.Label(root, text="FREEFALL 执行测试靶场", font=("Microsoft YaHei UI", 25, "bold"), bg="#0a1a2b", fg="#76f0df").place(x=42, y=24)
+    tk.Label(root, text="LUOZI 执行测试靶场", font=("Microsoft YaHei UI", 25, "bold"), bg="#0a1a2b", fg="#76f0df").place(x=42, y=24)
     tk.Label(root, text="请在下方输入框输入：你好世界", font=("Microsoft YaHei UI", 17), bg="#0a1a2b", fg="#c3d8ed").place(x=45, y=90)
     entry = tk.Entry(root, font=("Microsoft YaHei UI", 26), bg="#ffffff", fg="#07121f", insertbackground="#07121f")
     entry.place(x=45, y=150, width=870, height=70)

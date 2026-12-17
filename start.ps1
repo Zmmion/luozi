@@ -20,7 +20,7 @@ if (-not (Test-Path -LiteralPath $Python)) {
 
 $Port = 8766
 $HealthUrl = "http://127.0.0.1:$Port/api/health"
-$LogDir = Join-Path $env:TEMP "FreefallDeck"
+$LogDir = Join-Path $env:TEMP "Luozi"
 New-Item -ItemType Directory -Force -Path $LogDir | Out-Null
 
 function Get-DeckHealth {

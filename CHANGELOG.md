@@ -1,5 +1,15 @@
 # Changelog
 
+## v2.3.1-dev 品牌统一 — 2026-12-17 — Freefall Realtime Deck → Luozi（落子）
+
+- 用户确认：项目是独立自研实现，不是 Freefall fork；将自用品牌从早期代号 **Freefall Realtime Deck** 统一改为 **Luozi（落子）**。
+- 代码/产品品牌：`capture.py`、`engine.py`、`grounding.py`、`qwen_client.py` SYSTEM_INSTRUCTIONS 改为 Luozi；测试靶场/窗口标题改为 `Luozi`/`LUOZI`。
+- 环境变量/路径：`FREEFALL_DECK_URL` → `LUOZI_BACKEND_URL`；`FREEFALL_DECK_TEST_AUDIO` → `LUOZI_TEST_AUDIO_FILE`；临时目录 `FreefallDeck` → `Luozi`；`freefall_deck_*` 临时文件 → `luozi_*`；overlay 状态目录 `FreefallDeck` → `Luozi`。
+- `LICENSE` 版权行：`Freefall Realtime Deck contributors` → `Luozi contributors`（如要写你的法定姓名/组织，可直接替换）。
+- 删除外项目补丁 `patches/freefall-qwen-adapter.patch`；`.gitignore`/打包脚本移除 `research/freefall-src` 条目（参考克隆已不存在）。
+- README 第7节改为“外部参考与来源说明”：明确 **Luozi 是独立自研，不是 Freefall fork、不含其源码**；保留对 Skydive/Freefall 外部项目的致谢/调研引用（仅归档说明，不再宣称保存源码快照）；`docs/RESEARCH_SKYDIVE.md` 顶部补充归档说明。
+- 验证：全仓 **643 tests OK（2 skipped）**；`use-api.cmd` 重启后 overlay「落子 Luozi」/dashboard/health 正常；旧品牌自用字符串在代码/配置中为 0，仅历史 CHANGELOG 与外部调研/致谢保留 Freefall 作为外部项目名。
+
 ## v2.3.1-dev API-only 清理 — 2026-12-17
 
 - 用户确认**不再使用本地快眼模型，始终使用 API**；本地模型/权重、wheels、CUDA/torch 依赖此前已丢失，不恢复并清除残留。

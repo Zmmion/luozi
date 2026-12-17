@@ -1,4 +1,4 @@
-"""OCR-anchored visual grounding for Freefall Realtime Deck.
+"""OCR-anchored visual grounding for Luozi (落子).
 
 Qwen Omni gives approximate pixel locations, but small UI labels can be
 missed by tens of pixels. For visible text targets (buttons, links, desktop
@@ -40,7 +40,7 @@ def capture_native_png(path: str | None = None) -> str:
     from PIL import Image
 
     if path is None:
-        path = os.path.join(tempfile.gettempdir(), "freefall_deck_ocr_frame.png")
+        path = os.path.join(tempfile.gettempdir(), "luozi_ocr_frame.png")
     with mss.mss() as sct:
         monitor = sct.monitors[1]
         shot = sct.grab(monitor)

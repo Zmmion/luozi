@@ -15,7 +15,7 @@
 `.gitignore` 排除（**不要提交**）：
 
 - `.venv/`（约5GB）、`__pycache__/`、`*.pyc`
-- `research/grounding/models/`、`research/grounding/wheels/`、`research/freefall-src/`、`*.safetensors`、`*.bin`、`*.ckpt`（模型/研究克隆，数GB）
+- `research/grounding/models/`、`research/grounding/wheels/`、`*.safetensors`、`*.bin`、`*.ckpt`（模型/大二进制；本地模型已删除）
 - 各类 `logs/`、`*.log`、`target_state.json`、`datasets/runtime/`、`benchmarks/out*/`、`experiments/vision_stream/out/`
 - `.env`、`.env.*`（保留 `.env.example`）
 - `*.zip`、`*.7z`、`*.bundle`（桌面发布包不进仓库）
