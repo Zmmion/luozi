@@ -151,6 +151,31 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\release_to_desktop.p
 
 会生成 `D:\User\Desktop\版本<X>-dev` 快照（保留旧版本），配合 `luozi-v<X>-dev-source.zip` 与快捷方式。详见 `tools/` 与 `CHANGELOG.md`。
 
+### 8.1 Windows 安装包（GitHub Release 资产）
+
+`v2.3.1-dev` 起提供可直接分发的安装包：
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\package_installer.ps1
+```
+
+产物（`D:\User\Desktop\luozi-v2.3.1-dev-windows-installer.zip`）包含全部源码 + `install.cmd` / `install.ps1` / `INSTALL.md`，不含 `.venv`/模型/密钥。最终用户解压后双击 `install.cmd`：
+
+- 查找 Python 3.12（找不到可自动下载安装官方 Python 3.12）
+- 创建 `.venv`、安装 `requirements.txt`
+- 隐私输入 `DASHSCOPE_API_KEY` 并写入 Windows 用户环境变量（不写文件）
+- 创建桌面快捷方式 `落子 Luozi.lnk`、设置 API 模式
+- 之后双击 `start.cmd` 使用
+
+GitHub Release `v2.3.1-dev` 附件：
+
+- `luozi-v2.3.1-dev-windows-installer.zip`：推荐安装包（约5MB，需 Python+网络+自己的 API Key）
+- `luozi-v2.3.1-dev-source.zip`：纯源码包
+- `luozi-v2.3.1-dev.bundle`：完整 Git 仓库 bundle
+- `SHA256SUMS.txt`：上面三个文件的 SHA-256
+
+说明：安装包/Release 资产不进 Git 历史（`.gitignore` 排除 `*.zip`、`*.bundle`）。
+
 ## 9. 说明与限制
 
 - 本仓库是 **Windows 桌面 agent**，不是纯离线模型包：不包含 `.venv`、模型权重、wheels、日志、屏幕/录音数据。

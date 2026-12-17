@@ -2,6 +2,8 @@
 
 > **Git 仓库 / 推送 / 环境 / 测试说明**：[docs/GIT_WORKFLOW.md](docs/GIT_WORKFLOW.md)（含 `.env`、API Key、远程推送、大文件/密钥忽略规则）
 
+> **Windows 安装包**：GitHub Releases → `luozi-v2.3.1-dev-windows-installer.zip`。解压后双击 `install.cmd`（自动创建 `.venv`、安装依赖、隐私输入 API Key、创建桌面快捷方式），然后双击 `start.cmd`。详见 [INSTALL.md](INSTALL.md)。
+
 > **纯视觉 · 实时语音 · 快慢双模型 Windows Computer Use Agent**  
 > 目标形态接近 OpenAI Skydive：持续听你说话、持续看屏幕、直接操作电脑；不靠 UIA/DOM/OCR 作为主要定位方式，不需要语音播报。
 
