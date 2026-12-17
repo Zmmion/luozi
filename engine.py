@@ -303,11 +303,16 @@ class RealtimeDeckEngine:
             await self.broadcast({"type": "pong", "ts": time.time()})
 
     async def send_user_text(self, text: str) -> None:
-        if not self._running or self.qwen is None:
-            await self.broadcast({"type": "error", "message": "请先点击“开始实时监听”。"})
-            return
         text = text.strip()
         if not text:
+            return
+        # v0.6: explicit clipboard / window / URL instructions can run through
+        # the structured tools without needing the realtime voice session (and
+        # without asking a vision model to guess where things are on screen).
+        if await self._try_structured_text(text):
+            return
+        if not self._running or self.qwen is None:
+            await self.broadcast({"type": "error", "message": "请先点击“开始实时监听”。"})
             return
         self.finish_summary = None
         self._pointer_pixel = None
@@ -345,6 +350,132 @@ class RealtimeDeckEngine:
             await self.qwen.send_text(text)
         except Exception as exc:
             await self._fail(f"发送文字失败：{exc}")
+
+    # ----------------------------------------------------- v0.6 structured ops
+    @staticmethod
+    def _structured_result_text(name: str, result: dict[str, Any]) -> str:
+        """Turn a structured-tool result into a readable Chinese transcript."""
+        if not isinstance(result, dict):
+            return str(result)[:3000]
+        if result.get("ok") is False:
+            return f"系统操作未完成：{result.get('error') or '未知错误'}"
+        if name == "get_windows":
+            windows = result.get("windows") or []
+            if not windows:
+                return "当前没有找到可见的窗口。"
+            lines = [f"当前可见窗口（{len(windows)} 个）："]
+            for i, w in enumerate(windows[:20], 1):
+                title = str(w.get("title") or "").strip()
+                mark = "（前台）" if w.get("is_foreground") else ""
+                lines.append(f"{i}. {title}{mark}")
+            return "\n".join(lines)
+        if name == "focus_window":
+            w = result.get("window") if isinstance(result.get("window"), dict) else {}
+            title = w.get("title") or result.get("target") or "目标窗口"
+            return f"已切换到窗口：{title}"
+        if name == "read_clipboard":
+            content = str(result.get("text") or "")
+            if not content:
+                return "剪贴板当前为空。"
+            suffix = "\n…（已截断显示，完整内容见工具结果）" if len(content) > 3000 else ""
+            return "剪贴板内容：\n" + content[:3000] + suffix
+        if name == "write_clipboard":
+            return f"已写入剪贴板（{result.get('length', result.get('chars', 0))} 字）。"
+        if name == "read_window":
+            title = result.get("title") or "当前窗口"
+            content = str(result.get("text") or "")
+            source = result.get("source") or "uia"
+            if not content:
+                return f"窗口「{title}」没有读到可访问的文字（来源：{source}）。"
+            suffix = "\n…（已截断显示，完整内容见工具结果）" if len(content) > 3000 else ""
+            return f"窗口「{title}」文字（来源：{source}）：\n" + content[:3000] + suffix
+        if name == "open_url":
+            return f"已打开链接：{result.get('url')}"
+        return json.dumps(result, ensure_ascii=False)[:3000]
+
+    async def _try_structured_text(self, text: str) -> bool:
+        """Run explicit system commands locally before touching the voice model."""
+        try:
+            import system_tools
+        except Exception:
+            return False
+        try:
+            routed = await asyncio.to_thread(system_tools.try_structured_command, text)
+        except Exception:
+            return False
+        if not isinstance(routed, dict) or not routed.get("name"):
+            return False
+        name = str(routed.get("name") or "")
+        result = routed.get("result") if isinstance(routed.get("result"), dict) else {}
+        now = time.time()
+        user_key = f"structured-user:{time.time_ns()}"
+        self.transcripts[user_key] = {
+            "id": user_key,
+            "role": "user",
+            "text": text,
+            "final": True,
+            "ts": now,
+            "source": "typed",
+        }
+        await self.broadcast({"type": "transcript", **self.transcripts[user_key]})
+        answer = self._structured_result_text(name, result)
+        reply_key = f"structured-reply:{time.time_ns()}"
+        self.transcripts[reply_key] = {
+            "id": reply_key,
+            "role": "assistant",
+            "text": answer,
+            "final": True,
+            "ts": time.time(),
+            "source": "system",
+        }
+        await self.broadcast({"type": "transcript", **self.transcripts[reply_key]})
+        ok = bool(result.get("ok", True))
+        detail = answer.splitlines()[0][:200] if answer else name
+        entry = {"name": name, "ok": ok, "detail": detail, "ts": time.time(), "source": "structured"}
+        self.actions.append(entry)
+        self.actions = self.actions[-100:]
+        if ok:
+            self.last_action = detail
+        await self.broadcast({"type": "action", "action": entry})
+        return True
+
+    async def insert_text_to_active(self, text: str, *, delay: float = 0.0) -> dict[str, Any]:
+        """Paste long-form text into the current foreground window.
+
+        The dashboard "插入当前窗口" button lives in the browser, so a short
+        configurable delay gives the user time to focus the target app after
+        clicking. The executor's clipboard-paste path keeps Chinese and long
+        text intact and restores the previous clipboard afterwards.
+        """
+        value = str(text or "")
+        if not value.strip():
+            return {"ok": False, "error": "要插入的文本为空。"}
+        if len(value) > 100000:
+            return {"ok": False, "error": "要插入的文本过长（上限 100000 字符）。"}
+        wait = max(0.0, min(10.0, float(delay or 0.0)))
+        if wait:
+            await asyncio.sleep(wait)
+        try:
+            result = await asyncio.to_thread(
+                self.executor.run, "type_text", {"text": value}, threading.Event()
+            )
+        except Exception as exc:  # noqa: BLE001
+            return {"ok": False, "error": f"粘贴失败：{type(exc).__name__}: {exc}"[:300]}
+        if not isinstance(result, dict):
+            result = {"ok": False, "error": "执行器没有返回结果"}
+        ok = bool(result.get("ok"))
+        if ok:
+            detail = f"插入长文本 {len(value)} 字"
+            entry = {"name": "type_text", "ok": True, "detail": detail, "ts": time.time(), "source": "chat_insert"}
+            self.actions.append(entry)
+            self.actions = self.actions[-100:]
+            self.last_action = detail
+            await self.broadcast({"type": "action", "action": entry})
+        return {
+            "ok": ok,
+            "error": None if ok else str(result.get("error") or "粘贴失败")[:300],
+            "chars": len(value),
+        }
 
     # --------------------------------------------------------------- lifecycle
     async def start_session(self) -> None:

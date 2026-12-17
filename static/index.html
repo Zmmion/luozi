@@ -6,7 +6,7 @@
 <title>落子 Luozi · 实时桌面智能体</title>
   <link rel="stylesheet" href="/static/style.css">
 </head>
-<body>
+<body class="chat-enabled">
   <div class="app">
     <header class="topbar">
       <div class="brand">
@@ -27,6 +27,10 @@
           <span class="metaLabel">接入</span>
           <span class="metaValue">千问 AI · 北京</span>
         </div>
+        <button id="chatJumpBtn" class="metaChip chatJumpChip" type="button" title="跳到长文本对话">
+          <span class="chatJumpGlyph" aria-hidden="true"></span>
+          <span>长文本对话</span>
+        </button>
         <div id="statusPill" class="statusPill idle">
           <span class="statusDot"></span>
           <span id="statusText">待机</span>
@@ -172,6 +176,65 @@
       </section>
     </main>
 
+    <section id="chatPanel" class="panel chatPanel" aria-labelledby="chatTitle">
+      <div class="panelHead chatHead">
+        <div class="panelTitle">
+          <span class="titleIcon chatIcon" aria-hidden="true"></span>
+          <span id="chatTitle">长文本对话</span>
+          <span class="chatHeadHint">独立文本模型 · 流式输出 · 与实时语音互不影响</span>
+        </div>
+        <div class="chatHeadMeta">
+          <span id="chatModel" class="chatModel" title="当前长文本模型">模型 —</span>
+          <span id="chatStatus" class="chatStatus loading" role="status" aria-live="polite">
+            <span class="chatStatusDot" aria-hidden="true"></span><span id="chatStatusText">读取对话…</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="chatBody">
+        <div class="chatMessagesWrap">
+          <div id="chatMessages" class="chatMessages" role="log" aria-live="polite" aria-label="长文本对话记录" tabindex="0">
+            <div id="chatThread" class="chatThread"></div>
+            <div id="chatEmpty" class="chatEmpty">
+              <div class="emptyOrb" aria-hidden="true"><div class="orbRing"></div><div class="orbCore"></div></div>
+              <div class="chatEmptyTitle">把长文交给落子</div>
+              <div class="chatEmptyDesc">写长文、问问题、总结资料，回复会流式出现；满意后可直接「插入当前窗口」。对话历史自动保存，与实时语音监听互不影响。</div>
+              <div class="chatSamples" aria-label="示例提问">
+                <button type="button" class="chatSample" data-sample="帮我写一篇 800 字的产品发布短文，语气真诚、克制，面向中文互联网读者。">写一篇发布短文</button>
+                <button type="button" class="chatSample" data-sample="请把下面这段资料总结成 5 个要点，并给出 3 条可执行的建议：&#10;">总结资料</button>
+                <button type="button" class="chatSample" data-sample="请帮我润色下面这段产品介绍，让它更清晰、更有画面感，保留原意：&#10;">润色长文</button>
+              </div>
+            </div>
+          </div>
+          <button id="chatScrollBtn" class="chatScrollBtn" type="button" hidden>↓ 回到底部</button>
+        </div>
+
+        <div id="chatNotice" class="chatNotice" role="status" aria-live="polite" hidden>
+          <span id="chatNoticeIcon" class="chatNoticeIcon" aria-hidden="true">!</span>
+          <span id="chatNoticeText" class="chatNoticeText"></span>
+          <button id="chatNoticeRetry" class="chatNoticeAction" type="button" hidden>重试</button>
+          <button id="chatNoticeClose" class="chatNoticeClose" type="button" aria-label="关闭提示" title="关闭提示">×</button>
+        </div>
+
+        <form id="chatForm" class="chatComposer" autocomplete="off">
+          <div class="chatInputBox">
+            <textarea id="chatInput" class="chatInput" rows="3" placeholder="写长文、问问题、总结资料… Ctrl+Enter 发送" aria-label="输入长文本消息" aria-describedby="chatCount" spellcheck="false"></textarea>
+            <div class="chatComposerBar">
+              <div class="chatComposerInfo">
+                <span id="chatCount" class="chatCount">0 字</span>
+                <span class="chatHint"><kbd>Ctrl</kbd>+<kbd>Enter</kbd> 发送 · <kbd>Enter</kbd> 换行</span>
+              </div>
+              <div class="chatComposerActions">
+                <button id="chatStopBtn" class="btn ghost chatStopBtn" type="button" hidden>停止生成</button>
+                <button id="chatResetBtn" class="btn ghost chatResetBtn" type="button" title="清空当前对话并开始新对话">清空 / 新对话</button>
+                <button id="chatSendBtn" class="btn primary chatSendBtn" type="submit" disabled>发送</button>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+
     <footer class="bottomBar">
       <div class="timelineTitle">实时事件</div>
       <div id="eventLog" class="eventLog">
@@ -182,5 +245,6 @@
   </div>
   <div id="toast" class="toast" role="alert"></div>
   <script src="/static/app.js"></script>
+  <script src="/static/chat.js"></script>
 </body>
 </html>

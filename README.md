@@ -1,15 +1,21 @@
-# 落子 Luozi v0.5-snapshot
+# 落子 Luozi v0.6-snapshot
 
-> **版本策略（2026-12-17）**：当前对外发布版本为 **0.5-snapshot（快照版）**；正式版目标为 **1.0**。此前 `2.x-dev` 为内部开发迭代号，仅保留在 CHANGELOG / 历史文档中作为记录；当前安装包、桌面版本、Git 标签与 Release 统一使用 `v0.5-snapshot`。
+> **版本策略（2026-12-17）**：当前快照版本为 **0.6-snapshot**；正式版目标为 **1.0**。此前 `2.x-dev` 为内部开发迭代号、`0.5-snapshot` 为上一快照，仅保留在 CHANGELOG / 历史文档中作为记录；当前安装包、桌面版本、Git 标签与 Release 统一使用 `v0.6-snapshot`。
 
 > **Git 仓库 / 推送 / 环境 / 测试说明**：[docs/GIT_WORKFLOW.md](docs/GIT_WORKFLOW.md)（含 `.env`、API Key、远程推送、大文件/密钥忽略规则）
 
-> **Windows 安装包**：GitHub Releases → `luozi-v0.5-snapshot-windows-installer.zip`。解压后双击 `install.cmd`（自动创建 `.venv`、安装依赖、隐私输入 API Key、创建桌面快捷方式），然后双击 `start.cmd`。详见 [INSTALL.md](INSTALL.md)。
+> **Windows 安装包**：GitHub Releases → `luozi-v0.6-snapshot-windows-installer.zip`。解压后双击 `install.cmd`（自动创建 `.venv`、安装依赖、隐私输入 API Key、创建桌面快捷方式），然后双击 `start.cmd`。详见 [INSTALL.md](INSTALL.md)。
+
+> **v0.6 新增：长文本对话 + 长文本写入 + 结构化系统工具**：  
+> ① **长文本对话面板**：独立于实时语音的文本模型通道（`qwen3.8-omni-flash` / Chat Completions，流式输出，默认 `max_tokens=4096`，聊天记录本地保存，支持复制、停止生成、清空/新对话）；无需启动实时监听即可使用。  
+> ② **长文本写入当前窗口**：回复可一键插入当前前台窗口（默认 2.5 秒后粘贴，留时间切到目标输入框；保留中文/长文本并恢复原剪贴板）。  
+> ③ **结构化系统工具**：明确指令支持列出窗口、切换窗口、读/写剪贴板、读取当前窗口文字（Windows UIA，可降级）、打开 http(s) 链接；显式指令可走快速路由，无需实时语音会话。当前主要用于明确系统指令/接口，**尚未全部接入实时语音模型原生工具调用**；这属于下一阶段 v0.7 的混合感知工作。  
+> 全仓 **854 tests OK（3 skipped）**；长文本真实接口实测 984 字中文回答流式完成（13.2s，单次开发实测，不作为性能承诺）。详见 [docs/V06_CONVERSATION_AND_TOOLS.md](docs/V06_CONVERSATION_AND_TOOLS.md)。
 
 > **2026-12-17 恢复后：仅 API 快眼（API-only）**：本地快眼模型/权重、wheels、CUDA/torch 依赖与模型下载脚本已删除；`use-local.cmd`、`requirements-grounding.txt`、`research/grounding/{download_model,fetch_wheels,run_ablation,run_grounding_eval}.py` 不再存在。现在只使用在线 `qwen3-vl-plus` 快眼 + Qwen Realtime + 强制回退规划器；历史章节中的本地模式说明仅作研究归档。
 
 > **纯视觉 · 实时语音 · 快慢双模型 Windows Computer Use Agent**  
-> 目标形态接近 OpenAI Skydive：持续听你说话、持续看屏幕、直接操作电脑；不靠 UIA/DOM/OCR 作为主要定位方式，不需要语音播报。
+> 目标形态是“能听、能看、能动手”的 Windows 桌面操作助手：实时视觉定位仍是主通道；v0.6 起增加剪贴板/窗口/UIA 结构化系统工具与长文本通道，作为明确系统指令与长文场景的补充；不需要语音播报。
 
 ![落子 v2.0 悬浮窗](screenshots/overlay-v2.png)
 

@@ -215,3 +215,4 @@
 - v2.3.0-dev：不再催办，改为强制工具回退规划器——实时零工具文字回合→离线 qwen3.8-omni-flash `tool_choice=required`+截图/上下文→返回真实工具→引擎直接执行→通知实时模型继续/finish；每轮最多4步；旧催办删除；641 tests。
 - v2.3.1-dev：修复回退真实错误——扁平Realtime tools→Chat Completions嵌套function schema（normalize_tools）避免HTTP400；拒绝规划器误选Luozi悬浮窗/停止按钮；`_expected_launch_app`收紧防误启动；真实API带图+真机回退e2e成功；643 tests。
 - v0.5-snapshot：版本号重置为 0.5 快照版（正式版目标 1.0）；功能与上一版相同（API-only / Luozi 品牌 / 643 tests）。
+- v0.6-snapshot：新增长文本对话（独立文本模型/ChatBrain/流式/本地历史）、长文本写入当前窗口、结构化系统工具（窗口/剪贴板/UIA/URL）与聊天面板；854 tests OK。实时模型原生混合感知/技能/记忆留待 v0.7。

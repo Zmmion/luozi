@@ -1,4 +1,4 @@
-# Git 仓库与推送说明（v0.5-snapshot）
+# Git 仓库与推送说明（v0.6-snapshot）
 
 本目录（`luozi/`）是落子 Luozi 的产品源码根目录。本文说明如何把它作为独立 Git 仓库管理、测试、发布与推送到远程。
 
@@ -72,7 +72,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m unittest discover -s tests -p "test_*.py"
 ```
 
-当前基线（v0.5-snapshot）：**643 tests OK（2 skipped）**，约13s。2个 skipped 为需要真实桌面/交互的 opt-in smoke 测试，不会在普通单测中自动操作你的桌面。
+当前基线（v0.6-snapshot）：**854 tests OK（3 skipped）**，约15s。2个 skipped 为需要真实桌面/交互的 opt-in smoke 测试，不会在普通单测中自动操作你的桌面。
 
 重点模块：
 
@@ -82,7 +82,7 @@ python -m venv .venv
 
 ## 5. 当前版本与关键配置
 
-- `VERSION`：`0.5-snapshot`（见 `CHANGELOG.md` 顶部完整变更）
+- `VERSION`：`0.6-snapshot`（见 `CHANGELOG.md` 顶部完整变更）
 - 默认：API 快眼 `qwen3-vl-plus` + Realtime `qwen3.8-omni-flash-realtime`
 - `LUOZI_PLANNER_FASTPATH=0`（v2.2.4 起因真实高置信误点关闭）
 - `LUOZI_FALLBACK_PLANNER=1`：实时模型零工具文字回合 → `qwen3.8-omni-flash` Chat Completions `tool_choice=required`（`enable_thinking=false`）+ 截图/最近上下文 → 引擎直接执行工具；每轮最多4步
@@ -98,8 +98,8 @@ git config user.name "Luozi Dev"
 git config user.email "luozi-dev@users.noreply.github.com"
 git add .
 git status --short            # 检查：不应出现 .venv、models、*.zip、.env、日志
-git commit -m "feat: import Luozi v0.5-snapshot with forced fallback planner"
-git tag -a v0.5-snapshot -m "Luozi v0.5-snapshot"
+git commit -m "feat: import Luozi v0.6-snapshot with forced fallback planner"
+git tag -a v0.6-snapshot -m "Luozi v0.6-snapshot"
 ```
 
 提交前安全自查：
@@ -120,7 +120,7 @@ git ls-files | Select-String -Pattern "\.venv|models/|wheels/|\.zip$|\.env$|\.lo
 git remote add origin https://github.com/<your-account>/luozi.git
 # 或 git remote add origin git@github.com:<your-account>/luozi.git
 git push -u origin main
-git push origin v0.5-snapshot
+git push origin v0.6-snapshot
 ```
 
 3. 鉴权（任选其一，**不要把 token 写进仓库文件或提交信息**）：
@@ -149,13 +149,13 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\release_to_desktop.p
 
 ### 8.1 Windows 安装包（GitHub Release 资产）
 
-`v0.5-snapshot` 起提供可直接分发的安装包：
+`v0.6-snapshot` 起提供可直接分发的安装包：
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\package_installer.ps1
 ```
 
-产物（`D:\User\Desktop\luozi-v0.5-snapshot-windows-installer.zip`）包含全部源码 + `install.cmd` / `install.ps1` / `INSTALL.md`，不含 `.venv`/模型/密钥。最终用户解压后双击 `install.cmd`：
+产物（`D:\User\Desktop\luozi-v0.6-snapshot-windows-installer.zip`）包含全部源码 + `install.cmd` / `install.ps1` / `INSTALL.md`，不含 `.venv`/模型/密钥。最终用户解压后双击 `install.cmd`：
 
 - 查找 Python 3.12（找不到可自动下载安装官方 Python 3.12）
 - 创建 `.venv`、安装 `requirements.txt`
@@ -163,11 +163,11 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\package_installer.ps
 - 创建桌面快捷方式 `落子 Luozi.lnk`、设置 API 模式
 - 之后双击 `start.cmd` 使用
 
-GitHub Release `v0.5-snapshot` 附件：
+GitHub Release `v0.6-snapshot` 附件：
 
-- `luozi-v0.5-snapshot-windows-installer.zip`：推荐安装包（约5MB，需 Python+网络+自己的 API Key）
-- `luozi-v0.5-snapshot-source.zip`：纯源码包
-- `luozi-v0.5-snapshot.bundle`：完整 Git 仓库 bundle
+- `luozi-v0.6-snapshot-windows-installer.zip`：推荐安装包（约5MB，需 Python+网络+自己的 API Key）
+- `luozi-v0.6-snapshot-source.zip`：纯源码包
+- `luozi-v0.6-snapshot.bundle`：完整 Git 仓库 bundle
 - `SHA256SUMS.txt`：上面三个文件的 SHA-256
 
 说明：安装包/Release 资产不进 Git 历史（`.gitignore` 排除 `*.zip`、`*.bundle`）。
@@ -176,5 +176,5 @@ GitHub Release `v0.5-snapshot` 附件：
 
 - 本仓库是 **Windows 桌面 agent**，不是纯离线模型包：不包含 `.venv`、模型权重、wheels、日志、屏幕/录音数据。
 - 真实操作桌面无二次确认，仅应在受控环境运行；详见 [SECURITY.md](../SECURITY.md)。
-- 已知能力边界（应用启动窗口校验、强制回退规划器 schema/悬浮窗保护、fastpath 默认关闭、催办已删除等）见 `CHANGELOG.md` 顶部 v0.5-snapshot、[FORCED_FALLBACK_PLANNER.md](FORCED_FALLBACK_PLANNER.md)、[APP_LAUNCH_VERIFICATION.md](APP_LAUNCH_VERIFICATION.md)。
+- 已知能力边界（应用启动窗口校验、强制回退规划器 schema/悬浮窗保护、fastpath 默认关闭、催办已删除等）见 `CHANGELOG.md` 顶部 v0.6-snapshot、[FORCED_FALLBACK_PLANNER.md](FORCED_FALLBACK_PLANNER.md)、[APP_LAUNCH_VERIFICATION.md](APP_LAUNCH_VERIFICATION.md)。
 - 原始 README 包含大量实验数据与历史版本记录；快速使用看本文第2–5节即可。
