@@ -1,5 +1,12 @@
 # Changelog
 
+## v2.3.1-dev 恢复补充 — 2026-12-17 — requests 依赖 + 合成基准 LF 输出
+
+- 环境更新后工作区部分丢失：从桌面完整 bundle（`v2.3.1-dev`）恢复全部 231 个跟踪文件与 2 个提交；`.venv` 与 `research/grounding/{models,wheels}`、`research/freefall-src` 等未跟踪大文件需重建/重下。
+- `requirements.txt` 补上 `requests>=2.31`：API grounder 与 `action_planner.py` 都依赖 requests；此前新 venv 未安装导致 `test_action_planner` 导入失败、2 个 API keepalive 测试被 skip。
+- `experiments/make_synth_benchmark.py` 写 `ground_truth.json` / `README.md` 时强制 `newline="\\n"`，避免 `.gitattributes` 的 LF 规则与 Windows 默认 CRLF 造成逐字节比较失败。
+- 恢复后重建 API venv（仅 `requirements.txt`，不含本地 CUDA/torch/模型）；全仓 **643 tests OK（2 skipped）**。安装包/源码包/bundle/Release 同步重建（requests 已含）。
+
 ## v2.3.1-dev — 2026-12-17 — 修复强制规划器 HTTP400（工具 schema 格式）+ 悬浮窗误选/误启动保护
 
 ### 用户说“分析错误修复”时的真实错误

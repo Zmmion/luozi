@@ -1,6 +1,7 @@
 fastapi>=0.115
 uvicorn[standard]>=0.30
 websockets>=14
+requests>=2.31
 sounddevice>=0.5
 numpy>=2.0
 pillow>=11

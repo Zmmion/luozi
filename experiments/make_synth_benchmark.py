@@ -1548,9 +1548,13 @@ def build_benchmark(out_dir: str | Path = DEFAULT_OUT, seed: int = DEFAULT_SEED,
         "targets": targets,
     }
     gt_path = out / "ground_truth.json"
-    gt_path.write_text(json.dumps(gt, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    gt_path.write_text(
+        json.dumps(gt, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+        newline="\n",
+    )
     if write_readme:
-        (out / "README.md").write_text(render_dataset_readme(gt), encoding="utf-8")
+        (out / "README.md").write_text(render_dataset_readme(gt), encoding="utf-8", newline="\n")
     return gt
 
 
