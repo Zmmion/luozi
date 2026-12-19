@@ -1,5 +1,7 @@
 # 落子 Luozi v0.6.1-snapshot
 
+> **搜索关键词 / Search terms**：落子 Luozi v1 · luozi-v1 · Zmmion/luozi · 纯视觉 Computer Use · 实时语音 Windows 桌面 Agent · pure-vision realtime Computer Use
+
 > **开源说明（公开版，2026-12-19）**
 > 本仓库是 **Luozi v1** 的公开源码快照（`v0.6.1-snapshot`，纯视觉 + 实时语音的 Computer Use 路线，MIT 许可）。它是工具优先版 [Luozi v2](https://github.com/Zmmion/luozi-v2) 的前身；v2 的现代桌面小窗、设置系统、安装器与下载见 [v2 仓库](https://github.com/Zmmion/luozi-v2) / [v2 Release](https://github.com/Zmmion/luozi-v2/releases/tag/v0.2.0)。
 >
