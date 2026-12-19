@@ -1,5 +1,12 @@
 # 落子 Luozi v0.6.1-snapshot
 
+> **开源说明（公开版，2026-12-19）**
+> 本仓库是 **Luozi v1** 的公开源码快照（`v0.6.1-snapshot`，纯视觉 + 实时语音的 Computer Use 路线，MIT 许可）。它是工具优先版 [Luozi v2](https://github.com/Zmmion/luozi-v2) 的前身；v2 的现代桌面小窗、设置系统、安装器与下载见 [v2 仓库](https://github.com/Zmmion/luozi-v2) / [v2 Release](https://github.com/Zmmion/luozi-v2/releases/tag/v0.2.0)。
+>
+> - 本仓库及其 Git 历史**不包含任何真实 API Key、Token 或私钥**；`.env.example` 只是占位模板，请使用你自己的 `DASHSCOPE_API_KEY`。
+> - 早期文档中提到的 `luozi-v0.6.1-snapshot-windows-installer.zip` 安装包**未随本次开源上传**；本次提供源码与 `v0.6.1-snapshot` 源码归档。源码运行见 [INSTALL.md](INSTALL.md)；日常使用推荐 v2 安装版。
+> - 为保留历史快照原貌，旧代码、实验记录与下方旧文档内容保持原样（仅本说明为公开版新增）；其中版本号/测试数字/本地路径等为当时记录。
+
 > **版本策略（2026-12-17）**：当前快照版本为 **0.6.1-snapshot**；正式版目标为 **1.0**。此前 `2.x-dev` 为内部开发迭代号、`0.5-snapshot`/`0.6-snapshot` 为历史快照，仅保留在 CHANGELOG / 历史文档中作为记录；当前安装包、桌面版本、Git 标签与 Release 统一使用 `v0.6.1-snapshot`。
 
 > **Git 仓库 / 推送 / 环境 / 测试说明**：[docs/GIT_WORKFLOW.md](docs/GIT_WORKFLOW.md)（含 `.env`、API Key、远程推送、大文件/密钥忽略规则）
